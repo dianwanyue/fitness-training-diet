@@ -1,0 +1,48 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>设计输入与关键业务规则</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>总体设计回顾 · 32 FR / 12 NFR / 8 模块</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'column', gap:16 }}>
+  <Box style={{ height:96, flexDirection:'row', gap:16 }}>
+    {[['32', '项功能需求 FR-01～FR-32'], ['12', '项非功能需求 NFR-01～NFR-12'], ['8', '个功能模块，覆盖记录/统计/AI']].map(([n, t], i) => (
+      <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'12px 20px', flexDirection:'row', alignItems:'center', gap:16 }}>
+        <Text style={{ fontSize: 40, color:'#14563F', fontWeight:'bold', lineHeight: 1.1 }}>{n}</Text>
+        <Text style={{ fontSize: 15, color:'#1C2A24', lineHeight: 1.4 }}>{t}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ flex:1, flexDirection:'column', gap:16 }}>
+    <Box style={{ flex:1, flexDirection:'row', gap:16 }}>
+      <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 18px', flexDirection:'column', gap:6 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>营养换算</Text>
+        <Text style={{ fontSize: 15, color:'#1C2A24', lineHeight: 1.55 }}>单项 = 每 100 g 值 × 克重 ÷ 100；先全精度相乘，最后 HALF_UP 保留 2 位。</Text>
+      </Box>
+      <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 18px', flexDirection:'column', gap:6 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>营养快照</Text>
+        <Text style={{ fontSize: 15, color:'#1C2A24', lineHeight: 1.55 }}>新增保存四项快照 + 来源；改克重按原快照比例换算，不读最新食物库。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flex:1, flexDirection:'row', gap:16 }}>
+      <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 18px', flexDirection:'column', gap:6 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>完成率</Text>
+        <Text style={{ fontSize: 15, color:'#1C2A24', lineHeight: 1.55 }}>completed ÷ (planned − cancelled)；分母为 0 返回 null，取消计划不入分母。</Text>
+      </Box>
+      <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 18px', flexDirection:'column', gap:6 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>缺失不补零</Text>
+        <Text style={{ fontSize: 15, color:'#1C2A24', lineHeight: 1.55 }}>无记录 kcal=null、recorded=false；均值只除有效天数；七日窗口以 to 为锚。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>四条规则是详细设计中最容易实现偏差的部分，均有专项用例：TC-CAL-01～04、TC-DT-03、TC-PL-03、TC-NULL。</Text>
+</Box>
+</Slide>

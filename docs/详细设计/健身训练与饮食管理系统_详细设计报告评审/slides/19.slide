@@ -1,0 +1,54 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>参考资料</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>与详细设计报告第 1.5 节「引用文件」一致</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'row', gap:36 }}>
+  <Box style={{ flex:1, flexDirection:'column', gap:6 }}>
+    {[
+      ['[1]', 'GB/T 8567—2006 计算机软件文档编制规范', '2006-07-01 实施 · 文档结构与编制依据'],
+      ['[2]', 'GB/T 11457—2006 信息技术 软件工程术语', '2006 · 术语'],
+      ['[3]', '软件工程导论（第 6 版）第 6 章 详细设计', '教材 · 6.1 结构程序设计、6.2 人机界面设计'],
+      ['[4]', 'FTDMS 软件需求规格说明 SRS', 'V1.5 / 2026-11-14 · 32 FR、12 NFR'],
+      ['[5]', 'FTDMS 接口文档', 'V1.5 / 2026-11-14 · 8 族 43 接口'],
+      ['[6]', 'FTDMS 总体设计报告', 'V1.0 / 2026-11-14 · 模块与架构基线'],
+    ].map(([n,t,m],i)=>(
+      <Box key={i} style={{ height:70, flexDirection:'row', gap:12, alignItems:'flex-start', borderBottom:'1px solid #EDF1EE', paddingTop:4 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold', width:40 }}>{n}</Text>
+        <Box style={{ flexDirection:'column', gap:3 }}>
+          <Text style={{ fontSize: 14.5, color:'#1C2A24', fontWeight:'bold', lineHeight:1.35 }}>{t}</Text>
+          <Text style={{ fontSize: 12, color:'#5A6B61', lineHeight:1.35 }}>{m}</Text>
+        </Box>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ flex:1, flexDirection:'column', gap:6 }}>
+    {[
+      ['[7]', 'FTDMS 软件开发计划 SDP', 'V2.0 / 2026-11-22 · 阶段十 WBS 与 D2'],
+      ['[8]', 'FTDMS 高保真交互原型 index.html', 'v1.2 / 2026-11-08 · 8 屏与 7 项底栏'],
+      ['[9]', 'FTDMS 后端源码（com.g13.ftdms）', '2026-11-14 基线 · 类/异常/事务核对'],
+      ['[10]', 'FTDMS 前端源码（Vue 3）', '2026-11-04 联调基线 · 页面与仓储'],
+      ['[11]', 'Qwen3-4B-Instruct-2507 Model Card', '2025 · Apache-2.0 许可与模型能力'],
+      ['[12]', 'Ollama Chat API Documentation', '— · /api/chat 协议与超时'],
+    ].map(([n,t,m],i)=>(
+      <Box key={i} style={{ height:70, flexDirection:'row', gap:12, alignItems:'flex-start', borderBottom:'1px solid #EDF1EE', paddingTop:4 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold', width:40 }}>{n}</Text>
+        <Box style={{ flexDirection:'column', gap:3 }}>
+          <Text style={{ fontSize: 14.5, color:'#1C2A24', fontWeight:'bold', lineHeight:1.35 }}>{t}</Text>
+          <Text style={{ fontSize: 12, color:'#5A6B61', lineHeight:1.35 }}>{m}</Text>
+        </Box>
+      </Box>
+    ))}
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>教材提供方法，国标提供文档框架，项目文档与源码提供事实；三者口径不一致时以接口文档与 SRS 为契约。</Text>
+</Box>
+</Slide>

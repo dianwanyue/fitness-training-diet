@@ -1,0 +1,44 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>系统总体架构回顾</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>三层部署 · 五层逻辑 · 模型不碰数据库</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'column', gap:16 }}>
+  <Box style={{ height:40, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 18px' }}>
+    <Text style={{ fontSize: 16, color:'#1C2A24', lineHeight: 1.4 }}>手机端只依赖 HTTP 契约；后端统一鉴权、业务与统计；模型只接收摘要，不拥有数据库直连权限。</Text>
+  </Box>
+  <Box style={{ flex:1, flexDirection:'row', gap:16 }}>
+    <Box style={{ flex:1, flexDirection:'column', gap:8 }}>
+      {[
+        ['表现层', 'Vue 3 + Router + Axios + ECharts', 'Capacitor 封装 Android APK；页面只做交互与展示'],
+        ['接口层', 'Spring Security JWT + Controller', '认证鉴权、参数校验、统一响应封套、traceId'],
+        ['业务层', '8 模块 Service + 事务 + 统计 + AI 编排', '账户/训练/饮食/体重/统计/后台/AI/前端'],
+        ['数据层', 'Spring Data JPA + MySQL 8.4', '12 张表；H2 可零依赖试跑；ddl-auto=none'],
+        ['模型层', 'Ollama + Qwen3-4B-Instruct-2507', '只接收 ≤8 KB 摘要；超时/不可达降级 DEGRADED'],
+      ].map(([t, s, d], i) => (
+        <Box key={i} style={{ height:70, flexDirection:'row', alignItems:'center', gap:16, borderBottom:'1px solid #CFD9D2', padding:'0 6px' }}>
+          <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold', width:90 }}>{t}</Text>
+          <Text style={{ fontSize: 15, color:'#1C2A24', width:330, lineHeight: 1.4 }}>{s}</Text>
+          <Text style={{ fontSize: 14, color:'#5A6B61', flex:1, lineHeight: 1.4 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ width:250, background:'#F4F8F5', padding:'16px 18px', flexDirection:'column', gap:10 }}>
+      <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>外部接口</Text>
+      <Text style={{ fontSize: 14, color:'#1C2A24', lineHeight: 1.6 }}>HTTPS / JSON<br />Authorization: Bearer<br />JDBC → MySQL 8.4<br />HTTP → Ollama /api/chat</Text>
+      <Box style={{ height:1, background:'#CFD9D2' }}></Box>
+      <Text style={{ fontSize: 14, color:'#5A6B61', lineHeight: 1.6 }}>三条边界：<br />前端不算数<br />后端不信任前端<br />模型不碰数据库</Text>
+    </Box>
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>分层不是画图：每层都有明确的输入、输出与禁止事项，详细设计按层落类与方法。</Text>
+</Box>
+</Slide>

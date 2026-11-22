@@ -1,0 +1,53 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>异常、事务与安全</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>错误码 · 事务边界 · 越权防护</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'column', gap:16 }}>
+  <Box style={{ flex:1, flexDirection:'row', gap:16 }}>
+    <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 16px', flexDirection:'column', gap:6 }}>
+      <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>错误码与出口</Text>
+      {[
+        ['1001', '参数/字段校验失败'],
+        ['1002', '未认证或令牌失效'],
+        ['1003', '普通用户调用管理接口'],
+        ['1004', '不存在或不属于本人'],
+        ['1005', '状态冲突/停用自己'],
+        ['4001', '克重超出 1–2000 g'],
+        ['5001', '未授权 AI 分析'],
+        ['5003', '有效记录少于 3 天'],
+      ].map(([c,m],i)=>(
+        <Box key={i} style={{ height:36, flexDirection:'row', alignItems:'center', borderBottom:'1px solid #EDF1EE' }}>
+          <Text style={{ fontSize: 13, color:'#B4543C', fontWeight:'bold', width:56 }}>{c}</Text>
+          <Text style={{ fontSize: 13, color:'#1C2A24' }}>{m}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 16px', flexDirection:'column', gap:8 }}>
+      <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>事务边界</Text>
+      <Text style={{ fontSize: 14, color:'#1C2A24', lineHeight:1.7 }}>计划 + 明细：同一事务<br />记录 + 组：同一事务<br />授权 / 撤回：单行事务<br />AI 报告：模型调用不在事务<br />管理变更：单表更新，停用不删除</Text>
+      <Box style={{ height:1, background:'#CFD9D2' }}></Box>
+      <Text style={{ fontSize: 13, color:'#5A6B61', lineHeight:1.6 }}>AI 生成刻意不加 @Transactional：模型可能持续数十秒，不应占用数据库连接。</Text>
+    </Box>
+    <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 16px', flexDirection:'column', gap:8 }}>
+      <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>越权防护</Text>
+      <Text style={{ fontSize: 14, color:'#1C2A24', lineHeight:1.7 }}>JWT 无状态；每次请求回查账户状态与角色<br />私有查询 findByIdAndUserId<br />不存在与越权统一 1004<br />/admin/** 强制 ROLE_ADMIN<br />前端路由不是权限边界</Text>
+      <Box style={{ height:1, background:'#CFD9D2' }}></Box>
+      <Text style={{ fontSize: 13, color:'#5A6B61', lineHeight:1.6 }}>停用账户的旧令牌下一次请求即 401/1002；登出写内存黑名单，重启失效。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height:44, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 16px' }}>
+    <Text style={{ fontSize: 14, color:'#1C2A24', lineHeight:1.4 }}>业务失败通常仍是 HTTP 200 + code；1002/1003 由 Security 返回 401/403；未预期异常 9000，不返回堆栈。</Text>
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>异常设计的底线：业务失败可解释、系统故障可定位、私有数据不越权。</Text>
+</Box>
+</Slide>

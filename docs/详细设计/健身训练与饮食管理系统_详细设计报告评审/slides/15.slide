@@ -1,0 +1,63 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>八屏信息架构与一级导航</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>7 项底栏：今日 / 训练 / 饮食 / AI 分析（居中）/ 体重 / 统计 / 我的</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'row', gap:20 }}>
+  <Box style={{ width:230, flexDirection:'column', gap:6 }}>
+    <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold', marginBottom:4 }}>一级导航</Text>
+    {[
+      ['今日', '总览所选日期'],
+      ['训练', '计划与记录'],
+      ['饮食', '食物与餐次'],
+      ['AI 分析', '授权与报告'],
+      ['体重', '记录与趋势'],
+      ['统计', '区间与图表'],
+      ['我的', '资料与目标'],
+    ].map(([t,d],i)=>(
+      <Box key={i} style={{ height:52, background: i===3 ? '#14563F' : '#F4F8F5', padding:'8px 12px', flexDirection:'column', gap:2 }}>
+        <Text style={{ fontSize: 15, color: i===3 ? '#FFFFFF' : '#14563F', fontWeight:'bold' }}>{t}{i===3 ? ' · 居中凸起' : ''}</Text>
+        <Text style={{ fontSize: 12, color: i===3 ? '#E8F1EB' : '#5A6B61' }}>{d}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ flex:1, flexDirection:'column', gap:12 }}>
+    <Box style={{ flex:1, flexDirection:'row', gap:12 }}>
+      {[
+        ['登录 / 注册', '真实/演示模式；JWT 会话'],
+        ['今日', '能量环、训练卡、饮食与体重摘要'],
+        ['训练', '计划增改/取消/完成、实际记录'],
+        ['饮食', '食物检索、餐次、克重与快照'],
+      ].map(([t,d],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'12px 14px', flexDirection:'column', gap:6 }}>
+          <Text style={{ fontSize: 16, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize: 13, color:'#1C2A24', lineHeight:1.5 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex:1, flexDirection:'row', gap:12 }}>
+      {[
+        ['AI 分析', '授权、7/30 天、五段报告、历史'],
+        ['体重', '按日 upsert、30 日趋势'],
+        ['统计', '7/30/自定义、三项统计'],
+        ['我的', '资料、目标、目标历史、退出'],
+      ].map(([t,d],i)=>(
+        <Box key={i} style={{ flex:1, background: i===0 ? '#F4F8F5' : '#FFFFFF', border: i===0 ? '2px solid #14563F' : '1px solid #CFD9D2', padding:'12px 14px', flexDirection:'column', gap:6 }}>
+          <Text style={{ fontSize: 16, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize: 13, color:'#1C2A24', lineHeight:1.5 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>320 px 起单列适配，触控目标 ≥44 pt；今日可跳转训练/饮食/体重，统计可跳转体重。</Text>
+</Box>
+</Slide>

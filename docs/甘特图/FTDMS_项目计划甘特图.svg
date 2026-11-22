@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1742" viewBox="0 0 1780 1742">
-<rect width="1780" height="1742" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1958" viewBox="0 0 1780 1958">
+<rect width="1780" height="1958" fill="#FFFFFF"/>
 <text x="28" y="46" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#14563F">FTDMS 项目计划甘特图</text>
-<text x="28" y="70" font-family="Microsoft YaHei" font-size="11.5" fill="#5A6B61">健身训练与饮食管理系统　·　2026-09-28 ～ 2026-12-30（94 天 / 14 周）　·　9 阶段 / 65 任务 / 8 里程碑　·　依据 SDP V1.9 第 7 章</text>
+<text x="28" y="70" font-family="Microsoft YaHei" font-size="11.5" fill="#5A6B61">健身训练与饮食管理系统　·　2026-09-28 ～ 2026-12-30（94 天 / 14 周）　·　10 阶段 / 74 任务 / 9 里程碑　·　依据 SDP V2.0 第 7 章</text>
 <rect x="28" y="86" width="18" height="9" rx="2" fill="#2F7D5C"/>
 <text x="52" y="94" font-family="Microsoft YaHei" font-size="10.5" fill="#3C4A41">方文锦（需求 / 后端）</text>
 <rect x="206.39999999999998" y="86" width="18" height="9" rx="2" fill="#C08A3E"/>
@@ -15,27 +15,27 @@
 <text x="280" y="113" font-family="Microsoft YaHei" font-size="10" font-weight="700" fill="#14563F">开始</text>
 <text x="352" y="113" font-family="Microsoft YaHei" font-size="10" font-weight="700" fill="#14563F">工期</text>
 <text x="408" y="113" font-family="Microsoft YaHei" font-size="10" font-weight="700" fill="#14563F">责任</text>
-<line x1="470.0" y1="96" x2="470.0" y2="1682" stroke="#CFD9D2" stroke-width="1"/>
-<line x1="510.3" y1="96" x2="510.3" y2="1682" stroke="#CFD9D2" stroke-width="1"/>
+<line x1="470.0" y1="96" x2="470.0" y2="1898" stroke="#CFD9D2" stroke-width="1"/>
+<line x1="510.3" y1="96" x2="510.3" y2="1898" stroke="#CFD9D2" stroke-width="1"/>
 <text x="516.3" y="113" font-family="Microsoft YaHei" font-size="10" fill="#5A6B61">10 月</text>
-<line x1="927.0" y1="96" x2="927.0" y2="1682" stroke="#CFD9D2" stroke-width="1"/>
+<line x1="927.0" y1="96" x2="927.0" y2="1898" stroke="#CFD9D2" stroke-width="1"/>
 <text x="933.0" y="113" font-family="Microsoft YaHei" font-size="10" fill="#5A6B61">11 月</text>
-<line x1="1330.2" y1="96" x2="1330.2" y2="1682" stroke="#CFD9D2" stroke-width="1"/>
+<line x1="1330.2" y1="96" x2="1330.2" y2="1898" stroke="#CFD9D2" stroke-width="1"/>
 <text x="1336.2" y="113" font-family="Microsoft YaHei" font-size="10" fill="#5A6B61">12 月</text>
-<line x1="470.0" y1="96" x2="470.0" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="564.1" y1="96" x2="564.1" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="658.2" y1="96" x2="658.2" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="752.3" y1="96" x2="752.3" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="846.3" y1="96" x2="846.3" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="940.4" y1="96" x2="940.4" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1034.5" y1="96" x2="1034.5" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1128.6" y1="96" x2="1128.6" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1222.7" y1="96" x2="1222.7" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1316.8" y1="96" x2="1316.8" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1410.9" y1="96" x2="1410.9" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1504.9" y1="96" x2="1504.9" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1599.0" y1="96" x2="1599.0" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
-<line x1="1693.1" y1="96" x2="1693.1" y2="1682" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="470.0" y1="96" x2="470.0" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="564.1" y1="96" x2="564.1" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="658.2" y1="96" x2="658.2" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="752.3" y1="96" x2="752.3" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="846.3" y1="96" x2="846.3" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="940.4" y1="96" x2="940.4" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1034.5" y1="96" x2="1034.5" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1128.6" y1="96" x2="1128.6" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1222.7" y1="96" x2="1222.7" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1316.8" y1="96" x2="1316.8" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1410.9" y1="96" x2="1410.9" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1504.9" y1="96" x2="1504.9" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1599.0" y1="96" x2="1599.0" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1693.1" y1="96" x2="1693.1" y2="1898" stroke="#EDF2EE" stroke-width="1"/>
 <rect x="28" y="122" width="1724" height="24" fill="#FAFBFA"/>
 <text x="42" y="138" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#14563F">1 可行性分析</text>
 <text x="280" y="138" font-family="Consolas" font-size="9.6" fill="#5A6B61">09-28</text>
@@ -412,7 +412,58 @@
 <text x="352" y="1674" font-family="Consolas" font-size="9.6" fill="#5A6B61">—</text>
 <text x="404" y="1674" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">双方</text>
 <path d="M1209.2 1665 l7 7 l-7 7 l-7 -7 z" fill="#9A7B3F" stroke="#FFFFFF" stroke-width="1.2"/>
-<line x1="1101.7" y1="96" x2="1101.7" y2="1682" stroke="#B3471F" stroke-width="1.4" stroke-dasharray="5 4"/>
-<rect x="1069.7" y="1702" width="64" height="17" rx="3" fill="#B3471F"/>
-<text x="1101.7" y="1714" text-anchor="middle" font-family="Microsoft YaHei" font-size="9.5" fill="#FFFFFF">今天 11-14</text>
+<text x="42" y="1698" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#14563F">10 详细设计报告与评审</text>
+<text x="280" y="1698" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-22</text>
+<text x="352" y="1698" font-family="Consolas" font-size="9.6" fill="#5A6B61">5</text>
+<text x="404" y="1698" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41"></text>
+<rect x="1209.2" y="1689" width="67.2" height="9" rx="1.5" fill="#14563F"/>
+<path d="M1209.2 1698 l5 -5 v10 z" fill="#14563F"/>
+<path d="M1276.5 1698 l-5 -5 v10 z" fill="#14563F"/>
+<rect x="28" y="1706" width="1724" height="24" fill="#FAFBFA"/>
+<text x="56" y="1722" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.1 详细设计输入复核</text>
+<text x="280" y="1722" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-22</text>
+<text x="352" y="1722" font-family="Consolas" font-size="9.6" fill="#5A6B61">1</text>
+<text x="404" y="1722" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">方文锦</text>
+<rect x="1209.2" y="1712" width="13.4" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<text x="56" y="1746" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.2 结构程序设计与界面设计</text>
+<text x="280" y="1746" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-22</text>
+<text x="352" y="1746" font-family="Consolas" font-size="9.6" fill="#5A6B61">2</text>
+<text x="404" y="1746" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">双方</text>
+<rect x="1209.2" y="1736" width="26.9" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<rect x="28" y="1754" width="1724" height="24" fill="#FAFBFA"/>
+<text x="56" y="1770" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.3 模块 PDL 与程序流程图</text>
+<text x="280" y="1770" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-23</text>
+<text x="352" y="1770" font-family="Consolas" font-size="9.6" fill="#5A6B61">2</text>
+<text x="404" y="1770" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">双方</text>
+<rect x="1222.7" y="1760" width="26.9" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<text x="56" y="1794" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.4 数据/接口/异常详细设计</text>
+<text x="280" y="1794" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-24</text>
+<text x="352" y="1794" font-family="Consolas" font-size="9.6" fill="#5A6B61">1</text>
+<text x="404" y="1794" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">方文锦</text>
+<rect x="1236.1" y="1784" width="13.4" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<rect x="28" y="1802" width="1724" height="24" fill="#FAFBFA"/>
+<text x="56" y="1818" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.5 详细设计报告编制</text>
+<text x="280" y="1818" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-25</text>
+<text x="352" y="1818" font-family="Consolas" font-size="9.6" fill="#5A6B61">1</text>
+<text x="404" y="1818" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">方文锦</text>
+<rect x="1249.6" y="1808" width="13.4" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<text x="56" y="1842" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.6 评审 PPT 与一致性核对</text>
+<text x="280" y="1842" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-25</text>
+<text x="352" y="1842" font-family="Consolas" font-size="9.6" fill="#5A6B61">2</text>
+<text x="404" y="1842" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">陈智杰</text>
+<rect x="1249.6" y="1832" width="26.9" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<rect x="28" y="1850" width="1724" height="24" fill="#FAFBFA"/>
+<text x="56" y="1866" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">10.7 详细设计评审与基线发布</text>
+<text x="280" y="1866" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-26</text>
+<text x="352" y="1866" font-family="Consolas" font-size="9.6" fill="#5A6B61">1</text>
+<text x="404" y="1866" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">双方</text>
+<rect x="1263.0" y="1856" width="13.4" height="11" rx="2.5" fill="#2F7D5C" fill-opacity="0.92"/>
+<text x="56" y="1890" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#1C2A24">D2 详细设计基线</text>
+<text x="280" y="1890" font-family="Consolas" font-size="9.6" fill="#5A6B61">11-26</text>
+<text x="352" y="1890" font-family="Consolas" font-size="9.6" fill="#5A6B61">—</text>
+<text x="404" y="1890" font-family="Microsoft YaHei" font-size="9.4" fill="#3C4A41">双方</text>
+<path d="M1263.0 1881 l7 7 l-7 7 l-7 -7 z" fill="#9A7B3F" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="1101.7" y1="96" x2="1101.7" y2="1898" stroke="#B3471F" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="1069.7" y="1918" width="64" height="17" rx="3" fill="#B3471F"/>
+<text x="1101.7" y="1930" text-anchor="middle" font-family="Microsoft YaHei" font-size="9.5" fill="#FFFFFF">今天 11-14</text>
 </svg>

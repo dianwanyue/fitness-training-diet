@@ -1,0 +1,72 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>过程设计表示：PDL 与程序流程图</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>同一算法的两种视图：正文可评审，图形可核对</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'column', gap:16 }}>
+  <Box style={{ height:280, flexDirection:'row', gap:16 }}>
+    <Box style={{ flex:1, background:'#F4F8F5', padding:'16px 20px', flexDirection:'column', gap:8 }}>
+      <Text style={{ fontSize: 20, color: '#14563F', fontWeight: 'bold', lineHeight: 1.3 }}>PDL：关键字固定语法 + 自然语言</Text>
+      <Text style={{ fontSize: 12, color: '#1C2A24', lineHeight: 1.45, fontFamily: 'Consolas' }}>
+        PROCEDURE Login(username, password)<br />
+        {'  IF NOT Match(username, R_USERNAME) THEN'}<br />
+        {'     RETURN Fail(1001, "字段校验失败")'}<br />
+        {'  END IF'}<br />
+        {'  user ← UserRepository.FindByUsername(...)'}<br />
+        {'  IF NOT BCrypt.Matches(password, user.PasswordHash) THEN'}<br />
+        {'     RETURN Fail(2001, "账号或口令错误")'}<br />
+        {'  END IF'}<br />
+        {'  RETURN Success(Token = Jwt.Issue(...))'}<br />
+        END PROCEDURE
+      </Text>
+    </Box>
+    <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'16px 20px', flexDirection:'column', gap:6 }}>
+      <Text style={{ fontSize: 20, color: '#14563F', fontWeight: 'bold', lineHeight: 1.3 }}>程序流程图：控制流的图形核对</Text>
+      {[
+        ['#14563F', '圆角矩形', '开始 / 结束'],
+        ['#F4F8F5', '矩形', '处理步骤'],
+        ['#E8F1EB', '菱形', '判定，分支标「是/否」'],
+        ['#FBFCFA', '平行四边形', '输入 / 输出'],
+        ['#FBEFEC', '红色圆角', '异常出口，标错误码'],
+      ].map(([bg, shape, desc], i) => (
+        <Box key={i} style={{ height:28, flexDirection:'row', alignItems:'center', gap:10, borderBottom:'1px solid #EDF1EE' }}>
+          <Box style={{ width:24, height:12, background:bg, border:'1px solid #8FA79A' }}></Box>
+          <Text style={{ fontSize: 13, color:'#14563F', fontWeight:'bold', width:84 }}>{shape}</Text>
+          <Text style={{ fontSize: 13, color:'#1C2A24' }}>{desc}</Text>
+        </Box>
+      ))}
+      <Text style={{ fontSize: 12, color: '#5A6B61', lineHeight: 1.4 }}>循环回线走左侧，异常汇流走右侧，避免与主流程交叉。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height:100, flexDirection:'row', alignItems:'center', gap:0 }}>
+    {[
+      ['设计输入', 'SRS / 接口 / 原型'],
+      ['结构程序设计', '三结构 / 单入口单出口'],
+      ['PDL 描述', '过程与异常'],
+      ['程序流程图', '判定与汇流'],
+      ['走查与度量', 'V(G) ≤ 10'],
+    ].map(([t, s], i) => (
+      <Box key={i} style={{ flexDirection:'row', alignItems:'center' }}>
+        <Box style={{ width:200, height:70, background: i === 2 ? '#14563F' : '#F4F8F5', padding:'10px 14px', flexDirection:'column', gap:5 }}>
+          <Text style={{ fontSize: 15, fontWeight:'bold', color: i === 2 ? '#FFFFFF' : '#14563F', lineHeight: 1.3 }}>{t}</Text>
+          <Text style={{ fontSize: 13, color: i === 2 ? '#E8F1EB' : '#5A6B61', lineHeight: 1.4 }}>{s}</Text>
+        </Box>
+        {i < 4 ? <Text style={{ fontSize: 20, color: '#8FA79A', width: 30, textAlign: 'center' }}>→</Text> : null}
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ flex:1, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 18px' }}>
+    <Text style={{ fontSize: 15, color: '#1C2A24', lineHeight: 1.4 }}>PDL 与流程图必须逐节点对应：PDL 写清「做什么」，流程图核对「所有分支去哪里」；不一致即设计缺陷。</Text>
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>8 个核心流程均给出 PDL 与流程图；报告附录 A/B 可直接按编号索引到页。</Text>
+</Box>
+</Slide>

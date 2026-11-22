@@ -1,0 +1,53 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>数据设计：12 张业务表</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>76 个数据元素 → 12 张表 · 私有数据按 user_id 归属</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'row', gap:24 }}>
+  <Box style={{ width:480, flexDirection:'column', gap:12 }}>
+    {[
+      ['user_id 归属', '所有私有表带 user_id；查询与写入按令牌身份过滤；不存在与越权统一 1004。'],
+      ['日期联合索引', '(user_id, record_date)、(user_id, planned_date)、(user_id, log_date) 命中区间查询。'],
+      ['历史快照', 'diet_record 保存四项营养快照与来源；食物库改价、停用不影响历史汇总。'],
+    ].map(([t,d],i)=>(
+      <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+        <Text style={{ fontSize: 18, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+        <Text style={{ fontSize: 14, color:'#1C2A24', lineHeight:1.6 }}>{d}</Text>
+      </Box>
+    ))}
+    <Box style={{ height:44, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'0 14px', flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize: 13, color:'#5A6B61', lineHeight:1.4 }}>schema.sql 维护表结构；Hibernate ddl-auto=none</Text>
+    </Box>
+  </Box>
+  <Box style={{ flex:1, flexDirection:'column' }}>
+    <Box style={{ height:38, flexDirection:'row', alignItems:'center', background:'#14563F', padding:'0 12px' }}>
+      <Text style={{ fontSize: 14, color:'#FFFFFF', fontWeight:'bold', width:120 }}>分组</Text>
+      <Text style={{ fontSize: 14, color:'#FFFFFF', fontWeight:'bold', flex:1 }}>数据表</Text>
+      <Text style={{ fontSize: 14, color:'#FFFFFF', fontWeight:'bold', width:80 }}>数量</Text>
+    </Box>
+    {[
+      ['账户', 'user_account、daily_goal', '2'],
+      ['训练', 'exercise、training_plan、plan_item、workout_log、workout_set', '5'],
+      ['饮食', 'food、diet_record', '2'],
+      ['身体', 'body_record', '1'],
+      ['AI 分析', 'ai_consent、ai_report', '2'],
+    ].map(([g, tb, n], i) => (
+      <Box key={i} style={{ height:78, flexDirection:'row', alignItems:'center', background: i%2 ? '#F4F8F5' : '#FFFFFF', padding:'0 12px', borderBottom:'1px solid #CFD9D2' }}>
+        <Text style={{ fontSize: 15, color:'#14563F', fontWeight:'bold', width:120 }}>{g}</Text>
+        <Text style={{ fontSize: 14, color:'#1C2A24', flex:1, lineHeight:1.45 }}>{tb}</Text>
+        <Text style={{ fontSize: 16, color:'#1C2A24', width:80 }}>{n}</Text>
+      </Box>
+    ))}
+  </Box>
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>AI 报告保存 summary_json 与模型版本，支持追溯、降级标记与物理删除；授权与报告均按令牌身份隔离。</Text>
+</Box>
+</Slide>

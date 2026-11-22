@@ -369,6 +369,31 @@
             </task>
             <task id="165" uid="b0de4585a07f4c03b37e93a8d39c2e3d" name="D1 设计文档基线" color="#9A7B3F" meeting="false" start="2026-11-22" duration="0" complete="0" expand="true" />
         </task>
+        <task id="166" uid="569da475177c4b53b2915195b003b29e" name="10 详细设计报告与评审" color="#14563F" meeting="false" start="2026-11-22" duration="5" complete="0" expand="true">
+            <task id="167" uid="df0682491c5c40eab43c22e3b04fe92b" name="10.1 详细设计输入复核" color="#2F7D5C" meeting="false" start="2026-11-22" duration="1" complete="0" expand="true">
+                <depend id="168" type="1" difference="0" hardness="Strong" />
+            </task>
+            <task id="168" uid="c518c71d93c7419abab7647164d3b872" name="10.2 结构程序设计与界面设计" color="#2F7D5C" meeting="false" start="2026-11-22" duration="2" complete="0" expand="true">
+                <depend id="169" type="1" difference="1" hardness="Strong" />
+                <depend id="170" type="1" difference="2" hardness="Strong" />
+            </task>
+            <task id="169" uid="8f5e89898c65419cb971032c10f95f88" name="10.3 模块 PDL 与程序流程图" color="#2F7D5C" meeting="false" start="2026-11-23" duration="2" complete="0" expand="true">
+                <depend id="171" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="170" uid="08ce915a43d2438e8fd74549acd00352" name="10.4 数据/接口/异常详细设计" color="#2F7D5C" meeting="false" start="2026-11-24" duration="1" complete="0" expand="true">
+                <depend id="171" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="171" uid="76cd779cea2a4b7f91480b0b6b0f789d" name="10.5 详细设计报告编制" color="#2F7D5C" meeting="false" start="2026-11-25" duration="1" complete="0" expand="true">
+                <depend id="172" type="1" difference="0" hardness="Strong" />
+            </task>
+            <task id="172" uid="90e9d35e15834ec4b796391c553f1527" name="10.6 评审 PPT 与一致性核对" color="#2F7D5C" meeting="false" start="2026-11-25" duration="2" complete="0" expand="true">
+                <depend id="173" type="1" difference="1" hardness="Strong" />
+            </task>
+            <task id="173" uid="3730ee398e834faaa12907f844a1ea9b" name="10.7 详细设计评审与基线发布" color="#2F7D5C" meeting="false" start="2026-11-26" duration="1" complete="0" expand="true">
+                <depend id="174" type="1" difference="0" hardness="Strong" />
+            </task>
+            <task id="174" uid="79aa511b7b6f431997d3c44eba2e1dc9" name="D2 详细设计基线" color="#9A7B3F" meeting="false" start="2026-11-26" duration="0" complete="0" expand="true" />
+        </task>
     </tasks>
     <resources>
         <resource id="0" name="方文锦" function="0" contacts="" phone="">
@@ -441,6 +466,18 @@
         <allocation task-id="164" resource-id="1" function="1" responsible="true" load="100.0" />
         <allocation task-id="165" resource-id="0" function="0" responsible="true" load="0.0" />
         <allocation task-id="165" resource-id="1" function="1" responsible="true" load="0.0" />
+        <allocation task-id="167" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="168" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="168" resource-id="1" function="1" responsible="false" load="100.0" />
+        <allocation task-id="169" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="169" resource-id="1" function="1" responsible="false" load="100.0" />
+        <allocation task-id="170" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="171" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="172" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="173" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="173" resource-id="1" function="1" responsible="false" load="100.0" />
+        <allocation task-id="174" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="174" resource-id="1" function="1" responsible="false" load="100.0" />
     </allocations>
     <vacations />
     <previous />

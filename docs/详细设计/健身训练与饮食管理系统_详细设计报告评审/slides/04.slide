@@ -1,0 +1,34 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>结构程序设计：6.1 的落地</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>三种基本结构 · 单入口单出口 · 扩展的结构程序设计</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'column', gap:8 }}>
+  <Box style={{ height:70, flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 17, color: '#1C2A24', lineHeight: 1.4 }}>Dijkstra 1965 / Bohm 与 Jacopini 1966 / Mills 1972：只用顺序、选择、循环，就能实现任何单入口单出口的程序；本项目采用「扩展的结构程序设计」。</Text>
+  </Box>
+  {[
+    ['三种基本结构', '顺序 / 选择 / 循环；Java 用顺序语句、if/switch、for/while 实现，不引入第四种控制流'],
+    ['单入口单出口', '每个 Service 方法一个入口；正常 return，业务失败抛 BizException，统一异常出口'],
+    ['扩展的结构', '允许 DO-CASE 多分支与 DO-UNTIL 循环；餐次、状态、错误码用 switch/枚举映射'],
+    ['嵌套 ≤ 3 层', '超过 3 层拆分私有方法：applySnapshot、rescaleSnapshot、loadOwned、requireGrams'],
+    ['无 GO TO 语义', '不用带标签 break/continue；不用异常做正常流程；循环变量单调推进，循环有明确上界'],
+    ['纯函数优先', 'NutritionCalculator、DateGuard、AiContentGuard、AiSummaryBuilder 可独立测试'],
+  ].map(([k, v], i) => (
+    <Box key={i} style={{ height:57, flexDirection:'row', gap:20, alignItems:'center', borderBottom:'1px solid #CFD9D2', padding:'0 6px' }}>
+      <Text style={{ fontSize: 18, color: '#14563F', fontWeight: 'bold', lineHeight: 1.3, width: 170 }}>{k}</Text>
+      <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>{v}</Text>
+    </Box>
+  ))}
+</Box>
+<Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+  <Text style={{ fontSize: 16, color: '#1C2A24', lineHeight: 1.4 }}>结构程序设计的价值不在形式，而在于让每个判定都有去向、每个循环都能终止、每个异常都有出口。</Text>
+</Box>
+</Slide>

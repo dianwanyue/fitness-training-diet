@@ -1,0 +1,51 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ height: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 18 }}>
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#14563F' }}>目录</Text>
+            <Text style={{ fontSize: 16, color: '#5A6B61' }}>总体设计回顾 + 详细设计主线，共 18 项</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Text style={{ fontSize: 14, color: '#5A6B61' }}>FTDMS · 详细设计报告</Text>
+            <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+        </Box>
+    </Box>
+    <Box style={{ height: 1, background: '#CFD9D2', marginTop: 8, marginBottom: 22 }} />
+    <Box style={{ height: 492, flexDirection: 'row', gap: 60 }}>
+        <Box style={{ width: 550, flexDirection: 'column', gap: 20 }}>
+            {[
+                ['01', '报告定位与详细设计基线'],
+                ['02', '结构程序设计：6.1 的落地'],
+                ['03', '过程设计表示：PDL 与流程图'],
+                ['04', '设计输入与关键业务规则'],
+                ['05', '系统总体架构回顾'],
+                ['06', '软件结构与模块划分'],
+                ['07', '接口设计：8 族 43 个'],
+                ['08', '数据设计：12 张业务表'],
+                ['09', '模块详细设计：A–D'],
+            ].map(([n, t], i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 18, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#14563F', width: 42 }}>{n}</Text>
+                    <Text style={{ fontSize: 18, color: '#1C2A24' }}>{t}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ width: 550, flexDirection: 'column', gap: 20 }}>
+            {[
+                ['10', '模块详细设计：E–H'],
+                ['11', 'AI 分析：先算后解释'],
+                ['12', '人机界面设计：6.2'],
+                ['13', '八屏信息架构与一级导航'],
+                ['14', '异常、事务与安全'],
+                ['15', '复杂度度量与设计质量'],
+                ['16', '追踪、基线与交付物'],
+                ['17', '参考资料'],
+                ['18', '小组成员分工与评价'],
+            ].map(([n, t], i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 18, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#14563F', width: 42 }}>{n}</Text>
+                    <Text style={{ fontSize: 18, color: '#1C2A24' }}>{t}</Text>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+</Slide>

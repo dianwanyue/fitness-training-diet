@@ -1,0 +1,63 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+<Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+  <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+    <Text style={{ fontSize: 32, color: '#14563F', fontWeight: 'bold', lineHeight: 1.2 }}>软件结构与模块划分</Text>
+    <Text style={{ fontSize: 16, color: '#5A6B61', lineHeight: 1.4 }}>四层结构 · 深度 4 / 宽度 8 / 扇出 ≤6</Text>
+  </Box>
+  <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+    <Text style={{ fontSize: 14, color: '#5A6B61', lineHeight: 1.4 }}>FTDMS · 详细设计报告</Text>
+    <Image src="assets/logo_icon.png" style={{ width: 36, height: 36, objectFit: 'contain' }} />
+  </Box>
+</Box>
+<Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+<Box style={{ height:462, flexDirection:'row', gap:24 }}>
+  <Box style={{ width:500, flexDirection:'column', gap:12 }}>
+    <Text style={{ fontSize: 20, color:'#14563F', fontWeight:'bold' }}>结构度量与边界</Text>
+    <Box style={{ flexDirection:'row', gap:12 }}>
+      {[['4', '结构深度', '系统→模块→工作包→类'], ['8', '结构宽度', '8 个功能模块']].map(([n,t,d],i)=>(
+        <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+          <Text style={{ fontSize: 32, color:'#14563F', fontWeight:'bold', lineHeight:1.1 }}>{n}</Text>
+          <Text style={{ fontSize: 15, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize: 13, color:'#5A6B61', lineHeight:1.4 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection:'row', gap:12 }}>
+      {[['≤6', '扇出', '单模块依赖的 Service/Repository'], ['≤3', '扇入', '统计被 A/B/C/D 复用']].map(([n,t,d],i)=>(
+        <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+          <Text style={{ fontSize: 32, color:'#14563F', fontWeight:'bold', lineHeight:1.1 }}>{n}</Text>
+          <Text style={{ fontSize: 15, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize: 13, color:'#5A6B61', lineHeight:1.4 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'14px 16px', flexDirection:'column', gap:8 }}>
+      <Text style={{ fontSize: 16, color:'#14563F', fontWeight:'bold' }}>模块边界</Text>
+      <Text style={{ fontSize: 14, color:'#1C2A24', lineHeight: 1.6 }}>模块之间不直接持有对方实体，只通过 Service 方法与 DTO 通信；统计只读业务表，不写事实；AI 模型调用隔离在 AiModelClient。</Text>
+    </Box>
+  </Box>
+  <Box style={{ flex:1, flexDirection:'column' }}>
+    <Box style={{ height:38, flexDirection:'row', alignItems:'center', background:'#14563F', padding:'0 12px' }}>
+      <Text style={{ fontSize: 14, color:'#FFFFFF', fontWeight:'bold', width:170 }}>模块</Text>
+      <Text style={{ fontSize: 14, color:'#FFFFFF', fontWeight:'bold', width:90 }}>接口</Text>
+      <Text style={{ fontSize: 14, color:'#FFFFFF', fontWeight:'bold', flex:1 }}>主要数据表</Text>
+    </Box>
+    {[
+      ['A 账户与目标', 'A/B', 'user_account、daily_goal'],
+      ['B 训练管理', 'C', 'exercise、training_plan、plan_item、workout_log、workout_set'],
+      ['C 饮食管理', 'D', 'food、diet_record'],
+      ['D 身体数据', 'E', 'body_record'],
+      ['E 统计分析', 'F', '聚合 D4/D6/D9/D10'],
+      ['F AI 分析', 'G', 'ai_consent、ai_report'],
+      ['G 后台管理', 'H', 'exercise、food、user_account'],
+      ['H 移动端/前端', '—', '—'],
+    ].map(([m, api, tb], i) => (
+      <Box key={i} style={{ height:44, flexDirection:'row', alignItems:'center', background: i%2 ? '#F4F8F5' : '#FFFFFF', padding:'0 12px', borderBottom:'1px solid #CFD9D2' }}>
+        <Text style={{ fontSize: 14, color:'#14563F', fontWeight:'bold', width:170 }}>{m}</Text>
+        <Text style={{ fontSize: 14, color:'#1C2A24', width:90 }}>{api}</Text>
+        <Text style={{ fontSize: 13, color:'#1C2A24', flex:1, lineHeight:1.35 }}>{tb}</Text>
+      </Box>
+    ))}
+  </Box>
+</Box>
+</Slide>
