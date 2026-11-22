@@ -14,8 +14,14 @@ import java.util.Optional;
  */
 public interface AiReportRepository extends JpaRepository<AiReport, Long> {
 
-    /** 本人报告分页列表（生成时间倒序） */
-    Page<AiReport> findByUserIdOrderByCreatedAtDesc(Long userId, Pageable pageable);
+    /**
+     * 本人报告分页列表。
+     *
+     * <p>排序由调用方通过 {@link Pageable} 传入（生成时间倒序 + 主键倒序），
+     * 不在方法名里写死 OrderBy：方法名排序会与 Pageable 排序叠加，
+     * 且仅有 createdAt 时同一秒内的多条报告顺序不稳定，分页可能出现重复或遗漏。</p>
+     */
+    Page<AiReport> findByUserId(Long userId, Pageable pageable);
 
     /** 按主键 + 归属查询 */
     Optional<AiReport> findByIdAndUserId(Long id, Long userId);

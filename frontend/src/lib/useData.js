@@ -136,8 +136,22 @@ export function createDataStore(options = {}) {
     try { const result = await repo().getStats(from, to); check(version); return result; }
     catch (cause) { fail(cause, version); throw cause; }
   }
-  async function localCommit(mutator) {
-    const version = generation, username = user.value.username;
+  // AI 调用不占用全局 busy：模型可能耗时数十秒，期间仍允许浏览与记录。
+  // 也只在认证类失败时写入全局错误，5001/5003 属于业务状态，由页面就地提示。
+  async function aiRequest(work) {
+    requireData();
+    if (mode.value === "demo") throw new Error("本地演示模式不调用 AI 模型");
+    const version = generation;
+    try {
+      const result = await work(repo());
+      check(version);
+      return result;
+    } catch (cause) {
+      if (cause.status === 401 || cause.code === 1002 || cause.code === 2002) fail(cause, version);
+      throw cause;
+    }
+  }
+  async function localCommit(mutator) {    const version = generation, username = user.value.username;
     const source = repo();
     const next = clone(data.value);
     await mutator(next);
@@ -188,6 +202,14 @@ export function createDataStore(options = {}) {
     data, user, ready, error, busy, loading, mode, foods, exercises, refresh, setMode, loadRange, getStats, logout,
     login: (username, password) => authenticate("login", username, password),
     register: (username, password) => authenticate("register", username, password),
+    // G 族：AI 分析。演示模式由页面改用本地统计值，不会调用这些方法。
+    aiConsent: () => aiRequest((source) => source.aiConsent()),
+    grantAiConsent: (scope) => aiRequest((source) => source.grantAiConsent(scope)),
+    revokeAiConsent: () => aiRequest((source) => source.revokeAiConsent()),
+    generateAiReport: (periodDays) => aiRequest((source) => source.generateAiReport(periodDays)),
+    listAiReports: (page, size) => aiRequest((source) => source.listAiReports(page, size)),
+    getAiReport: (reportId) => aiRequest((source) => source.getAiReport(reportId)),
+    deleteAiReport: (reportId) => aiRequest((source) => source.deleteAiReport(reportId)),
     // Legacy mutators are strictly demo-only. Real pages use explicit endpoint operations.
     commit: (mutator) => operation(async () => {
       requireData(); if (mode.value !== "demo") throw new Error("真实模式不能直接修改本地数据");

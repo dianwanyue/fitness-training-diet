@@ -214,6 +214,9 @@ public class AiService {
         report.setModelName(properties.getModelName());
         report.setModelVersion(modelVersion);
         report.setStatus(status);
+        // 生成时间显式取业务时钟：实体默认用系统时区，服务器部署在 UTC 时会与
+        // 《接口文档》约定的 Asia/Shanghai 时间相差 8 小时，历史列表会显示错位。
+        report.setCreatedAt(LocalDateTime.now(clock));
         AiReport saved = reportRepository.save(report);
 
         log.info("AI 报告生成 userId={} reportId={} status={} validDays={}",
@@ -232,8 +235,8 @@ public class AiService {
     @Transactional(readOnly = true)
     public PageResult<AiDtos.ReportSummary> list(Long userId, int page, int size) {
         PageRequest pageRequest = PageRequest.of(page - 1, size,
-                Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.DESC, "id")));
-        Page<AiReport> result = reportRepository.findByUserIdOrderByCreatedAtDesc(userId, pageRequest);
+                Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
+        Page<AiReport> result = reportRepository.findByUserId(userId, pageRequest);
         List<AiDtos.ReportSummary> list = result.getContent().stream()
                 .map(r -> new AiDtos.ReportSummary(r.getId(), r.getPeriodStart(), r.getPeriodEnd(),
                         periodDays(r), r.getStatus(), validDays(r), r.getCreatedAt()))

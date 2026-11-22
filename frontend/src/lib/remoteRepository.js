@@ -229,5 +229,13 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
     deleteDiet: (recordId) => request("DELETE", `/diets/${recordId}`),
     saveBody: (value) => request("PUT", "/body-records", { recordDate: value.date, weightKg: value.weight }),
     deleteBody: (recordId) => request("DELETE", `/body-records/${recordId}`),
+    // G 族：AI 分析。授权与报告均按令牌身份隔离，前端不传 userId。
+    aiConsent: () => get("/ai/consent"),
+    grantAiConsent: (scope) => request("POST", "/ai/consent", { scope }),
+    revokeAiConsent: () => request("DELETE", "/ai/consent"),
+    generateAiReport: (periodDays) => request("POST", "/ai/reports", { periodDays }),
+    listAiReports: (page, size) => get("/ai/reports", { page, size }),
+    getAiReport: (reportId) => get(`/ai/reports/${reportId}`),
+    deleteAiReport: (reportId) => request("DELETE", `/ai/reports/${reportId}`),
   };
 }

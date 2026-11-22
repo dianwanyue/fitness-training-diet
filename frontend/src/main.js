@@ -8,6 +8,7 @@ const router = createRouter({
     { path: "/", component: () => import("./views/HomeView.vue") },
     { path: "/training", component: () => import("./views/TrainingView.vue") },
     { path: "/diet", component: () => import("./views/DietView.vue") },
+    { path: "/ai", component: () => import("./views/AiView.vue") },
     { path: "/body", component: () => import("./views/BodyView.vue") },
     { path: "/stats", component: () => import("./views/StatsView.vue") },
     { path: "/profile", component: () => import("./views/ProfileView.vue") },

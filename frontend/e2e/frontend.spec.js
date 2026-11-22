@@ -38,6 +38,7 @@ test("desktop and 320px navigation render without overflow or runtime errors", a
       "/",
       "/training",
       "/diet",
+      "/ai",
       "/body",
       "/stats",
       "/profile",

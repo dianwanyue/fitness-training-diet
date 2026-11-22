@@ -10,7 +10,7 @@ async function reloadData() {
   try { await refresh(); reloadVersion.value++; }
   catch (cause) { message.value = cause.message; }
 }
-const links = [["/", "◈", "今日"], ["/training", "↗", "训练"], ["/diet", "◒", "饮食"], ["/stats", "▥", "统计"], ["/profile", "○", "我的"]];
+const links = [["/", "◈", "今日"], ["/training", "↗", "训练"], ["/diet", "◒", "饮食"], ["/ai", "✧", "AI"], ["/body", "◇", "体重"], ["/stats", "▥", "统计"], ["/profile", "○", "我的"]];
 onMounted(() => refresh().catch(() => {}));
 async function changeConnection(next) {
   try {
@@ -77,7 +77,7 @@ async function submit(demo = false) {
   <div v-else class="app-layout">
     <aside class="sidebar">
       <RouterLink to="/" class="brand"><span class="brand-mark">循</span><span>循练<small>TRAIN · EAT · REPEAT</small></span></RouterLink>
-      <nav aria-label="主导航"><RouterLink v-for="[path, icon, name] in links" :key="path" :to="path" :class="{ active: $route.path === path }"><span aria-hidden="true">{{ icon }}</span>{{ name }}</RouterLink></nav>
+      <nav aria-label="主导航"><RouterLink v-for="[path, icon, name] in links" :key="path" :to="path" :class="{ active: $route.path === path, ai: path === '/ai' }"><span aria-hidden="true">{{ icon }}</span>{{ name }}</RouterLink></nav>
       <div class="sidebar-note"><b>小小坚持，慢慢发生。</b><p>记录事实，而不是评价自己。</p><span>FTDMS · {{ connectionMode === 'remote' ? '前后端联调版' : '本地演示版' }}</span></div>
     </aside>
     <div class="workspace">
@@ -88,6 +88,6 @@ async function submit(demo = false) {
       <main id="main" tabindex="-1"><RouterView :key="connectionMode + ':' + user.username + ':' + reloadVersion" /></main>
       <footer class="disclaimer">循练仅用于个人记录，营养数据为估算，不构成医疗建议。</footer>
     </div>
-    <nav class="bottom-nav" aria-label="移动端导航"><RouterLink v-for="[path, icon, name] in links" :key="path" :to="path" :class="{ active: $route.path === path }"><span aria-hidden="true">{{ icon }}</span>{{ name }}</RouterLink></nav>
+    <nav class="bottom-nav" aria-label="移动端导航"><RouterLink v-for="[path, icon, name] in links" :key="path" :to="path" :class="{ active: $route.path === path, ai: path === '/ai' }"><span aria-hidden="true">{{ icon }}</span>{{ name }}</RouterLink></nav>
   </div>
 </template>

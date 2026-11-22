@@ -160,6 +160,9 @@ const fmt = (n) => Number(n).toFixed(0);
           ><br />有效体重 {{ week.weightDays }} 天 · 饮食 {{ week.dietDays }} 天
         </p>
         <RouterLink to="/stats" class="caption">看看自己的节奏 →</RouterLink>
+        <p class="caption">
+          <RouterLink to="/ai">把这一周读成一句话 →</RouterLink>
+        </p>
       </section>
     </div>
   </div>

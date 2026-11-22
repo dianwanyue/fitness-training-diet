@@ -36,7 +36,7 @@ mysql -uroot -p -e "CREATE USER 'fitness_app'@'%' IDENTIFIED BY 'fitness_app_pwd
 mvn spring-boot:run
 ```
 
-默认连接 `127.0.0.1:3306/fitness_db`，账号 `fitness_app / fitness_app_pwd`。建表脚本使用 `utf8mb4_unicode_ci`，MySQL 5.7 与 8.x 均可直接执行（已在 5.7.44 上验证）。
+默认连接 `127.0.0.1:3306/fitness_db`，账号 `fitness_app / fitness_app_pwd`。建表脚本使用 `utf8mb4_unicode_ci`，MySQL 5.7 与 8.x 均可直接执行（已在 5.7.44、8.0.46 上验证；8.0.46 的部署与测试记录见 [MySQL 本地部署与验收](../docs/部署/2026-11-22_MySQL8.0本地部署与验收.md)）。
 可用环境变量覆盖：`DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET`、`SERVER_PORT`。
 
 ### 方式三：打包后运行
@@ -99,7 +99,9 @@ mvn package
 
 集成测试使用独立的内存 H2 数据库 `api-integration`，不清空演示 profile 的文件数据库。测试覆盖真实 JWT、资源归属、提交后重新查询、日期规则、计划与实际记录关系及统计口径；AI 摘要构建与模型客户端另有用例，不依赖真实模型进程；不等价于 MySQL/Android 真机验收。
 
-2026-11-14 在 Windows / JDK 17.0.20 / Maven 3.9.16 下执行：**33 项自动化测试通过，0 失败、0 错误、0 跳过**（15 项 `ApiIntegrationTest`、5 项 `DateGuardTest`、5 项 `NutritionCalculatorTest`、3 项 `AiModelClientTest`、2 项 `AiSummaryBuilderTest`、3 项 `AiContentGuardTest`）。该数字不与历史 README 的 55 项手工自测混算。
+2026-11-22 增加 `AiApiIntegrationTest`：用独立内存库 + Mockito 替换模型客户端，在接口层验证 G1–G7（授权幂等/撤回、未授权 5001、区间非法 1001、不足 3 天 5003、成功五段正文、模型失败 DEGRADED、历史/详情/删除、跨账号 1004），并确认失败路径不落库。
+
+2026-11-22 在 Windows / JDK 17.0.20 / Maven 3.9.16 下执行：**37 项自动化测试通过，0 失败、0 错误、0 跳过**（15 项 `ApiIntegrationTest`、4 项 `AiApiIntegrationTest`、5 项 `DateGuardTest`、5 项 `NutritionCalculatorTest`、3 项 `AiModelClientTest`、2 项 `AiSummaryBuilderTest`、3 项 `AiContentGuardTest`）。该数字不与历史 README 的 55 项手工自测混算。
 
 2026-11-14 新增 AI 分析：G1–G3 授权/撤回、G4 生成、G5 历史、G6 详情、G7 删除；摘要≤8 KB、有效记录<3 天返回 5003、模型不可用按 DEGRADED 落库、跨账号统一 1004。另将摄入克重越界从通用 1001 改为 4001，与接口文档错误码表一致。
 
