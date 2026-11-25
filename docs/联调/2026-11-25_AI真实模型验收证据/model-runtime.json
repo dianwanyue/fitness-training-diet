@@ -1,0 +1,15 @@
+{
+    "modelApiCalls":  [
+                          "[GIN] 2026/11/25 - 14:06:23 | 200 |   55.54s |       127.0.0.1 | POST     \"/api/chat\"",
+                          "[GIN] 2026/11/25 - 14:06:46 | 200 |    5.18s |       127.0.0.1 | POST     \"/api/chat\""
+                      ],
+    "runtimeStats":  [
+                         "load_tensors: offloaded 37/37 layers to GPU",
+                         "time=2026-11-25T14:05:51.699+08:00 level=INFO source=llama_server.go:1467 msg=\"llama-server started in 23.36 seconds\"",
+                         "time=2026-11-25T14:05:51.700+08:00 level=INFO source=llama_server.go:1467 msg=\"llama-server started in 23.36 seconds\"",
+                         "slot print_timing: id  0 | task 0 | prompt eval time =   24539.15 ms /   480 tokens (   51.12 ms per token,    19.56 tokens per second)",
+                         "slot print_timing: id  0 | task 0 |       total time =   31609.21 ms /   841 tokens",
+                         "slot print_timing: id  0 | task 362 | prompt eval time =      87.47 ms /   211 tokens (    0.41 ms per token,  2412.17 tokens per second)",
+                         "slot print_timing: id  0 | task 362 |       total time =    5145.17 ms /   529 tokens"
+                     ]
+}

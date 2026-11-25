@@ -1,0 +1,17 @@
+{
+  "scenario": "synthetic persisted history, independent isolated MySQL demo",
+  "rows": 1000,
+  "result": "PASS",
+  "latency": {
+    "samples": 50,
+    "p50Seconds": 0.004,
+    "p95Seconds": 0.028,
+    "maxSeconds": 0.028
+  },
+  "strictOrder": true,
+  "legacyTextSuppressed": true,
+  "legacySummaryRetained": true,
+  "ownerOnly": true,
+  "physicalDeletion": true,
+  "fixtureRowsCleaned": true
+}

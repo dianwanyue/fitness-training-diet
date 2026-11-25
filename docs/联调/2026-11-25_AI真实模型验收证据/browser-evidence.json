@@ -1,0 +1,69 @@
+{
+  "app": "http://127.0.0.1:15173",
+  "browser": "Microsoft Edge (headless)",
+  "outcome": "success",
+  "checks": {
+    "guiRegistrationAndLogin": true,
+    "unauthorizedButtonDisabled": true,
+    "consentGranted": true,
+    "periodSelection": true,
+    "renderedMetrics": {
+      "有效记录": "3天",
+      "计划完成率": "100%",
+      "实际训练": "2次",
+      "日均摄入": "133kcal",
+      "体重变化": "-0.3kg",
+      "近七日体重均值": "73.2kg"
+    },
+    "bodyRendered": true,
+    "sectionCount": 5,
+    "standardSectionsInOrder": true,
+    "modelContentCharacters": 478,
+    "initialResultVerified": true,
+    "historyReopenedAfterReload": true,
+    "summaryMatchesSeed": true,
+    "pageErrors": 0
+  },
+  "generation": {
+    "uiElapsedMs": 5457,
+    "httpStatus": 200,
+    "apiCode": 0,
+    "directResult": true,
+    "browserTimedOut": false,
+    "report": {
+      "status": "SUCCESS",
+      "modelName": "Qwen3-4B-Instruct-2507",
+      "modelVersion": "qwen3:4b-instruct-2507-q4_K_M",
+      "periodStart": "2026-11-19",
+      "periodEnd": "2026-11-25",
+      "backendNoticeRecommendsCheckingMetrics": false
+    }
+  },
+  "startedAt": "2026-11-25T06:06:40.125Z",
+  "seed": {
+    "weightDays": 3,
+    "workouts": 2,
+    "dailyKcal": 133,
+    "days": [
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ]
+  },
+  "manualReview": {
+    "modelTextFactCheckPassed": false,
+    "accuracyWarningVisibleInUi": false,
+    "findings": [
+      {
+        "section": "数据概况",
+        "issue": "正文称统计覆盖 2026 年 11 月 19 日至 21 日，但服务端报告区间为 11 月 19 日至 25 日，三天合成记录实际为 11 月 22 日至 24 日。后端未就该差异给出准确性警告。"
+      },
+      {
+        "section": "营养摄入／可采取的调整",
+        "issue": "133 kcal 是已录入的单餐日均值，不代表全天实际摄入；正文据此断言总体摄入极低，超出了记录所能支持的结论。"
+      }
+    ]
+  },
+  "screenshot": "browser-success.png",
+  "finishedAt": "2026-11-25T06:06:46.939Z"
+}

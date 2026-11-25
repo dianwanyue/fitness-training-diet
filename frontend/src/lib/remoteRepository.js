@@ -2,6 +2,8 @@ import { api, apiError } from "./http.js";
 import { dateRange, isBusinessDate, today } from "./domain.js";
 
 const SESSION = "ftdms.remote.v1.session";
+// G4 waits for the model (server budget 60 s) as well as statistics and persistence.
+const AI_GENERATION_TIMEOUT_MS = 85_000;
 const meals = { 早餐: "BREAKFAST", 午餐: "LUNCH", 晚餐: "DINNER", 加餐: "SNACK" };
 const mealNames = Object.fromEntries(Object.entries(meals).map(([name, code]) => [code, name]));
 const statuses = { PLANNED: "pending", COMPLETED: "completed", CANCELLED: "cancelled" };
@@ -82,11 +84,12 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
     }
     return value;
   }
-  async function request(method, url, data, params, authenticated = true) {
+  async function request(method, url, data, params, authenticated = true, timeout) {
     const current = authenticated ? session() : null;
     if (authenticated && !current) throw apiError("请先登录", { code: 1002, status: 401 });
     try {
       return await client.request({ method, url, data, params,
+        ...(timeout == null ? {} : { timeout }),
         headers: current ? { Authorization: `Bearer ${current.token}` } : {} });
     } catch (cause) {
       if (authenticated && (cause.status === 401 || cause.code === 1002 || cause.code === 2002)) {
@@ -233,7 +236,7 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
     aiConsent: () => get("/ai/consent"),
     grantAiConsent: (scope) => request("POST", "/ai/consent", { scope }),
     revokeAiConsent: () => request("DELETE", "/ai/consent"),
-    generateAiReport: (periodDays) => request("POST", "/ai/reports", { periodDays }),
+    generateAiReport: (periodDays) => request("POST", "/ai/reports", { periodDays }, undefined, true, AI_GENERATION_TIMEOUT_MS),
     listAiReports: (page, size) => get("/ai/reports", { page, size }),
     getAiReport: (reportId) => get(`/ai/reports/${reportId}`),
     deleteAiReport: (reportId) => request("DELETE", `/ai/reports/${reportId}`),

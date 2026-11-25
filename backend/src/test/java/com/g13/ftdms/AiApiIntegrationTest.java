@@ -2,6 +2,8 @@ package com.g13.ftdms;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.g13.ftdms.entity.AiReport;
+import com.g13.ftdms.repository.AiReportRepository;
 import com.g13.ftdms.service.ai.AiModelClient;
 import com.g13.ftdms.service.ai.AiModelException;
 import org.junit.jupiter.api.DisplayName;
@@ -23,6 +25,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -50,20 +53,16 @@ class AiApiIntegrationTest {
     private static final String SCOPE = "BODY_DIET_TRAINING_30D";
     private static final String PASSWORD = "Passw0rd123";
 
-    /** 五段式正文，数字与摘要一致，便于内容核对 */
-    private static final String MODEL_TEXT = """
-            【数据概况】过去 7 天有效记录 3 天。
-            【训练执行】计划 0 个，完成 0 个，实际训练 0 次。
-            【营养摄入】暂无可用的摄入均值。
-            【体重趋势】体重记录 3 次。
-            【可采取的调整】保持每天记录体重。
-            """;
+    private static final String MODEL_SELECTION = "{\"suggestionId\":\"LOG_MEALS\"}";
 
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private AiReportRepository reports;
 
     @MockBean
     private AiModelClient modelClient;
@@ -208,8 +207,8 @@ class AiApiIntegrationTest {
     @Test
     @DisplayName("G4–G6：成功生成五段正文，历史与详情可读且带输入摘要")
     void generateSuccessThenListAndDetail() throws Exception {
-        when(modelClient.chat(anyString(), anyString()))
-                .thenReturn(new AiModelClient.Result(MODEL_TEXT, "qwen3:test"));
+        when(modelClient.selectSuggestion(anyString(), anyList()))
+                .thenReturn(new AiModelClient.Result(MODEL_SELECTION, "qwen3:test"));
 
         String token = newUser();
         mockMvc.perform(post("/api/v1/ai/consent")
@@ -233,7 +232,11 @@ class AiApiIntegrationTest {
 
         long id = created.path("id").asLong();
         assertTrue(id > 0);
-        assertTrue(created.path("content").asText().contains("【数据概况】"));
+        String body = created.path("content").asText();
+        assertTrue(body.contains("统计区间：" + created.path("periodStart").asText() + " 至 " + created.path("periodEnd").asText()));
+        assertTrue(body.contains("可以优先补齐餐次和份量记录"));
+        assertFalse(body.contains("FTDMS:ADVICE"));
+        assertTrue(reports.findById(id).orElseThrow().getContent().startsWith("\u001fFTDMS:ADVICE:1:"));
 
         mockMvc.perform(get("/api/v1/ai/reports").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
@@ -254,12 +257,68 @@ class AiApiIntegrationTest {
         assertTrue(detail.path("summaryJson").path("notices").isArray());
         // 摘要不含身份信息
         assertFalse(detail.path("summaryJson").toString().contains("username"));
+        assertEquals(body, detail.path("content").asText());
+        assertEquals(created.path("createdAt"), detail.path("createdAt"));
+
+        // 模拟旧数据库中的自由正文（包括可伪装成旧 trim 后标记的字符串）。
+        AiReport legacy = reports.findById(id).orElseThrow();
+        legacy.setContent("FTDMS:ADVICE:1:LOG_MEALS\n【训练执行】完成率 50%。");
+        reports.saveAndFlush(legacy);
+        mockMvc.perform(get("/api/v1/ai/reports").header("Authorization", "Bearer " + token))
+                .andExpect(jsonPath("$.data.list[0].status").value("DEGRADED"));
+        JsonNode legacyDetail = read(mockMvc.perform(get("/api/v1/ai/reports/" + id)
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(jsonPath("$.data.status").value("DEGRADED"))
+                .andExpect(jsonPath("$.data.content").value(""))).path("data");
+        assertTrue(legacyDetail.path("notice").asText().contains("不展示原有解释"));
+        assertEquals(detail.path("summaryJson"), legacyDetail.path("summaryJson"));
+        mockMvc.perform(delete("/api/v1/ai/reports/" + id).header("Authorization", "Bearer " + token))
+                .andExpect(jsonPath("$.code").value(0));
+    }
+
+    @Test
+    void invalidSuggestionDegradesWithoutRenderingOrStoringAnyModelOutput() throws Exception {
+        when(modelClient.selectSuggestion(anyString(), anyList())).thenReturn(new AiModelClient.Result(
+                "{\"suggestionId\":\"LOG_MEALS\",\"text\":\"错误解释\"}", "qwen3:test"));
+        String owner = newUser();
+        grant(owner);
+        seedThreeDays(owner);
+        JsonNode created = read(mockMvc.perform(post("/api/v1/ai/reports").header("Authorization", "Bearer " + owner))
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.status").value("DEGRADED"))
+                .andExpect(jsonPath("$.data.content").value(""))).path("data");
+        assertEquals("", reports.findById(created.path("id").asLong()).orElseThrow().getContent());
+        mockMvc.perform(get("/api/v1/ai/reports/" + created.path("id").asLong()).header("Authorization", "Bearer " + owner))
+                .andExpect(jsonPath("$.data.summaryJson.validDays").value(3));
+    }
+
+    @Test
+    void revokingAndRegrantingDuringModelCallDoesNotAllowOldRequestToSave() throws Exception {
+        String owner = newUser();
+        grant(owner);
+        seedThreeDays(owner);
+        when(modelClient.selectSuggestion(anyString(), anyList())).thenAnswer(ignored -> {
+            mockMvc.perform(delete("/api/v1/ai/consent").header("Authorization", "Bearer " + owner))
+                    .andExpect(jsonPath("$.code").value(0));
+            grant(owner);
+            return new AiModelClient.Result(MODEL_SELECTION, "qwen3:test");
+        });
+        mockMvc.perform(post("/api/v1/ai/reports").header("Authorization", "Bearer " + owner))
+                .andExpect(jsonPath("$.code").value(5001));
+        mockMvc.perform(get("/api/v1/ai/reports").header("Authorization", "Bearer " + owner))
+                .andExpect(jsonPath("$.data.total").value(0));
+    }
+
+    private void grant(String token) throws Exception {
+        mockMvc.perform(post("/api/v1/ai/consent").header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json(Map.of("scope", SCOPE))))
+                .andExpect(jsonPath("$.code").value(0));
     }
 
     @Test
     @DisplayName("模型失败按 DEGRADED 落库；删除后不可见；跨账号返回 1004")
     void degradedDeleteAndIsolation() throws Exception {
-        when(modelClient.chat(anyString(), anyString()))
+        when(modelClient.selectSuggestion(anyString(), anyList()))
                 .thenThrow(new AiModelException("connect timed out"));
 
         String owner = newUser();

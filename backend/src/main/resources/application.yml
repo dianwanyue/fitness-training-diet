@@ -95,10 +95,9 @@ app:
     timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
     connect-timeout-seconds: ${AI_CONNECT_TIMEOUT_SECONDS:3}
     max-summary-bytes: 8192
-    max-content-chars: 4096
     min-valid-days: 3
-    temperature: 0.2
-    num-predict: 900
+    temperature: 0.0
+    num-predict: 64
 
 # ---------------- 日志 ----------------
 logging:

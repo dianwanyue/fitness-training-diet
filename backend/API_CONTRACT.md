@@ -127,12 +127,12 @@ weightKg20–300。列表仅有效日，不补零；note不在当前读DTO中。
 `periodDays` 可省略，缺省30，只接受7或30。报告视图：
 `{id,periodStart,periodEnd,periodDays,status,content,modelName,modelVersion,validDays,createdAt,notice}`。
 
-- `status`：`SUCCESS` 或 `DEGRADED`。模型不可达/超时/输出为空时仍返回 HTTP200 + code0，`status=DEGRADED`、`content=""`，`summaryJson` 保留统计值；不返回5002。
-- 模型只接收摘要：区间、基础档案（性别/年龄/身高/体重）、目标、训练/营养/体重统计与口径说明；不含姓名、手机号、用户名。
-- 有效天数 = 饮食记录日 ∪ 训练记录日 ∪ 体重记录日；缺失日不补零、不参与均值。
-- 正文五段：【数据概况】【训练执行】【营养摄入】【体重趋势】【可采取的调整】。后端会核对五段标题与关键数值；不一致时不改写正文，但在 `notice` 中提示“请以统计值为准”。
-- `summaryJson` 为生成时快照，序列化≤8KB；`validDays` 与报告列表同源。
-- 服务端配置：`OLLAMA_BASE_URL`（默认 `http://127.0.0.1:11434`）、`OLLAMA_MODEL`、`AI_TIMEOUT_SECONDS`（默认60）、`AI_ENABLED`。模型进程未启动时连接快速失败并降级，不阻塞统计接口。
+- `status`：`SUCCESS` 或 `DEGRADED`。`SUCCESS` 表示本地模型选择了本次允许的预设建议，且服务端从 DS15 渲染了正文；不可达、超时、空响应或非允许建议 JSON 均返回 HTTP200 + code0、`status=DEGRADED`、`content=""`，详情保留 `summaryJson`；不返回5002。
+- 模型只接收后端统计摘要和本次允许的候选建议，不接收姓名、手机号、用户名等身份标识；模型只选择一个建议 ID，其自由文字、数字、日期或多余字段不会进入正文。
+- 有效天数 = 饮食记录日 ∪ 实际训练记录日 ∪ 体重记录日；缺失日不补零、不参与均值。饮食仅为已记录的摄入，不代表全天实际摄入。训练完成率分母排除取消计划，无可用分母时不显示为 0%。
+- 正文五段：【数据概况】【训练执行】【营养摄入】【体重趋势】【可采取的调整】。区间、覆盖天数、训练、营养和体重事实直接从摘要确定性渲染；最后一段由服务端输出已审核的建议模板，不用模型正文。旧版未验证正文不再向用户展示，历史列表/详情仍可查看统计并删除旧报告。
+- `summaryJson` 为生成时快照，序列化≤8KB；`validDays` 与报告列表同源；公开接口路径及字段不变。
+- 服务端配置：`OLLAMA_BASE_URL`（默认 `http://127.0.0.1:11434`）、`OLLAMA_MODEL`、`AI_TIMEOUT_SECONDS`（默认 60 秒）、`AI_ENABLED`。生成接口等待模型时不占用数据库连接；模型进程未启动时连接快速失败并降级。
 
 ## H 管理（仅 ADMIN）
 - POST `/admin/exercises`：`{name,muscleGroup?,equipment?}`。

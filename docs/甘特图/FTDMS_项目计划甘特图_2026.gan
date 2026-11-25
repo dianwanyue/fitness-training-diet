@@ -226,40 +226,41 @@
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
         </task>
-        <task id="134" uid="579fd3b52926479fae844dddd9f7c401" name="5 AI 分析模块" color="#14563f" meeting="false" start="2026-11-09" duration="21" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
-            <notes>阶段 5：2026-11-09 ～ 2026-11-29</notes>
+        <task id="134" uid="579fd3b52926479fae844dddd9f7c401" name="5 AI 分析模块" color="#14563f" meeting="false" start="2026-11-09" duration="21" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
+            <notes>阶段 5：计划 2026-11-09 ～ 2026-11-29，实际 2026-11-25 在隔离演示环境完成验收。</notes>
             <customproperty taskproperty-id="tpc0" value="false" />
-            <task id="135" uid="7bde26aeb6f14400ba902a24344bd928" name="5.1 授权与撤回" color="#2f7d5c" meeting="false" start="2026-11-09" duration="4" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
+            <task id="135" uid="7bde26aeb6f14400ba902a24344bd928" name="5.1 授权与撤回" color="#2f7d5c" meeting="false" start="2026-11-09" duration="4" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
                 <notes>WBS 5.1　责任人：方文锦
 交付：ai_consent 状态机、scope=BODY_DIET_TRAINING_30D、撤回留痕</notes>
                 <depend id="136" type="2" difference="0" hardness="Strong" />
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
-            <task id="136" uid="f88ddf337e2b4bbcb609e2d1d56357e1" name="5.2 数据汇总与摘要" color="#2f7d5c" meeting="false" start="2026-11-13" duration="4" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
+            <task id="136" uid="f88ddf337e2b4bbcb609e2d1d56357e1" name="5.2 数据汇总与摘要" color="#2f7d5c" meeting="false" start="2026-11-13" duration="4" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
                 <notes>WBS 5.2　责任人：方文锦
 交付：统计汇总与 ≤8 KB 摘要 JSON、身份字段剔除</notes>
                 <depend id="137" type="2" difference="0" hardness="Strong" />
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
-            <task id="137" uid="df1a362550b54cef84f81318075e9218" name="5.3 模型接入" color="#2f7d5c" meeting="false" start="2026-11-17" duration="5" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
+            <task id="137" uid="df1a362550b54cef84f81318075e9218" name="5.3 模型接入" color="#2f7d5c" meeting="false" start="2026-11-17" duration="5" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
                 <notes>WBS 5.3　责任人：方文锦
-交付：Ollama + Qwen3-4B-Instruct-2507 接入、固定模板与超时控制</notes>
+交付：Ollama + Qwen3-4B-Instruct-2507、结构化预设建议与超时控制</notes>
                 <depend id="138" type="2" difference="0" hardness="Strong" />
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
-            <task id="138" uid="d9477cc98a8e4515af2fe84c49485439" name="5.4 报告生成与历史" color="#4f7c8c" meeting="false" start="2026-11-22" duration="4" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
+            <task id="138" uid="d9477cc98a8e4515af2fe84c49485439" name="5.4 报告生成与历史" color="#4f7c8c" meeting="false" start="2026-11-22" duration="4" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
                 <notes>WBS 5.4　责任人：方文锦、陈智杰
 交付：G 族接口、五段式报告页与历史列表、物理删除</notes>
                 <depend id="139" type="2" difference="0" hardness="Strong" />
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
-            <task id="139" uid="988868a890df4415b1aceb95f47348ea" name="5.5 一致性核对与降级" color="#c08a3e" meeting="false" start="2026-11-26" duration="4" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
+            <task id="139" uid="988868a890df4415b1aceb95f47348ea" name="5.5 一致性核对与降级" color="#c08a3e" meeting="false" start="2026-11-26" duration="4" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
                 <notes>WBS 5.5　责任人：陈智杰
-交付：输出与 summary_json 核对、DEGRADED 降级与免责提示</notes>
+交付：从 summary_json 渲染正文事实、校验建议 ID、DEGRADED 降级与免责提示</notes>
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
-            <task id="140" uid="804efdd415f84b178272cb7962201a7f" name="M4 AI 分析全链路打通" color="#14563f" meeting="true" start="2026-11-29" duration="0" complete="0" expand="true" cost-manual-value="0" cost-calculated="false">
-                <notes>里程碑：M4 AI 分析全链路打通（计划 2026-11-29）</notes>
+            <task id="140" uid="804efdd415f84b178272cb7962201a7f" name="M4 AI 分析全链路打通" color="#14563f" meeting="true" start="2026-11-29" duration="0" complete="100" expand="true" cost-manual-value="0" cost-calculated="false">
+                <notes>里程碑：M4 AI 分析全链路打通（计划 2026-11-29，实际 2026-11-25 验收完成）
+证据：docs/联调/2026-11-25_M4里程碑验收报告.md</notes>
                 <customproperty taskproperty-id="tpc0" value="false" />
             </task>
         </task>

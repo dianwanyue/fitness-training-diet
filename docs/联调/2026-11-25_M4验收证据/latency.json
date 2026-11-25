@@ -1,0 +1,276 @@
+{
+  "scope": "isolated Windows demo, warmed GPU and real loopback MySQL/Ollama; no production SLA assertion",
+  "warmSeries": [
+    {
+      "seconds": 0.178,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.22,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.177,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.181,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.191,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.176,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.18,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.178,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.186,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.189,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.184,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.19,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.189,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.212,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.2,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.184,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.188,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.178,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.219,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.181,
+      "status": "SUCCESS",
+      "periodDays": 30
+    }
+  ],
+  "parallelSeries": [
+    {
+      "seconds": 0.508,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 1.311,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.856,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 1.636,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 1.472,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 1.163,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 1.81,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 1.017,
+      "status": "SUCCESS",
+      "periodDays": 30
+    },
+    {
+      "seconds": 0.336,
+      "status": "SUCCESS",
+      "periodDays": 7
+    },
+    {
+      "seconds": 0.679,
+      "status": "SUCCESS",
+      "periodDays": 30
+    }
+  ],
+  "errors": [],
+  "baselineProbe": {
+    "statistics": [
+      0.032,
+      0.005,
+      0.02,
+      0.004,
+      0.004,
+      0.022,
+      0.006,
+      0.004,
+      0.019,
+      0.019,
+      0.019,
+      0.005,
+      0.018,
+      0.03,
+      0.005,
+      0.02,
+      0.006,
+      0.006,
+      0.023,
+      0.006
+    ],
+    "consent": [
+      0.028,
+      0.003,
+      0.004,
+      0.003,
+      0.023,
+      0.003,
+      0.029,
+      0.002,
+      0.003,
+      0.003,
+      0.003,
+      0.002,
+      0.003,
+      0.003,
+      0.029,
+      0.005,
+      0.003,
+      0.02,
+      0.002,
+      0.003
+    ]
+  },
+  "concurrentProbe": {
+    "statistics": [
+      0.007,
+      0.028,
+      0.004,
+      0.027,
+      0.005,
+      0.02,
+      0.029,
+      0.004,
+      0.029,
+      0.017,
+      0.004
+    ],
+    "consent": [
+      0.005,
+      0.004,
+      0.002,
+      0.016,
+      0.029,
+      0.004,
+      0.003,
+      0.003,
+      0.002,
+      0.002,
+      0.002
+    ]
+  },
+  "warm": {
+    "samples": 20,
+    "p50Seconds": 0.184,
+    "p95Seconds": 0.219,
+    "maxSeconds": 0.22
+  },
+  "parallel": {
+    "samples": 10,
+    "p50Seconds": 1.017,
+    "p95Seconds": 1.81,
+    "maxSeconds": 1.81
+  },
+  "probes": {
+    "baselineProbe": {
+      "statistics": {
+        "samples": 20,
+        "p50Seconds": 0.006,
+        "p95Seconds": 0.03,
+        "maxSeconds": 0.032
+      },
+      "consent": {
+        "samples": 20,
+        "p50Seconds": 0.003,
+        "p95Seconds": 0.029,
+        "maxSeconds": 0.029
+      }
+    },
+    "concurrentProbe": {
+      "statistics": {
+        "samples": 11,
+        "p50Seconds": 0.017,
+        "p95Seconds": 0.029,
+        "maxSeconds": 0.029
+      },
+      "consent": {
+        "samples": 11,
+        "p50Seconds": 0.003,
+        "p95Seconds": 0.029,
+        "maxSeconds": 0.029
+      }
+    }
+  },
+  "allGenerationsSucceeded": true,
+  "warmP95AtMost45Seconds": true
+}

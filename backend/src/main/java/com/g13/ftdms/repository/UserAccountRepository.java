@@ -1,7 +1,9 @@
 package com.g13.ftdms.repository;
 
 import com.g13.ftdms.entity.UserAccount;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 
 import java.util.Optional;
 
@@ -12,6 +14,10 @@ import java.util.Optional;
  * 方法名即查询语义（Spring Data 派生查询），无需手写 SQL，降低出错面。</p>
  */
 public interface UserAccountRepository extends JpaRepository<UserAccount, Long> {
+
+    /** AI 授予、撤回和报告落库共用此短事务锁；锁定用户而非可能不存在的授权记录。 */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<UserAccount> findLockedById(Long id);
 
     /** 按用户名查询（登录、注册查重） */
     Optional<UserAccount> findByUsername(String username);
