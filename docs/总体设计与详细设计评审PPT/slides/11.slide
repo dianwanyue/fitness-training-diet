@@ -1,0 +1,59 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>接口设计：8 族 43 个</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.5　REST / HTTPS + JSON · 统一前缀 /api/v1</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:16 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:12 }}>
+    <Box style={{ height:300, flexDirection:'column', gap:12 }}>
+      <Box style={{ height:144, flexDirection:'row', gap:12 }}>
+        {[
+          ['A','账户与资料','6','注册/登录/登出/资料/改密'],
+          ['B','目标','3','当前/设置/历史'],
+          ['C','训练','9','动作库/计划/记录/状态'],
+          ['D','饮食','7','食物库/记录/汇总'],
+        ].map(([k,t,n,d],i)=>(
+          <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+            <Box style={{ flexDirection:'row', alignItems:'baseline', gap:8 }}>
+              <Text style={{ fontSize:24, color:'#14563F', fontWeight:'bold' }}>{k}</Text>
+              <Text style={{ fontSize:16, color:'#1C2A24', fontWeight:'bold' }}>{t}</Text>
+              <Text style={{ fontSize:20, color:'#2F7D5C', fontWeight:'bold' }}>{n}</Text>
+            </Box>
+            <Text style={{ fontSize:12, color:'#5A6B61', lineHeight:1.45 }}>{d}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ height:144, flexDirection:'row', gap:12 }}>
+        {[
+          ['E','身体','3','体重 upsert/列表/删除'],
+          ['F','统计','3','完成率/摄入/体重'],
+          ['G','AI 分析','7','授权/生成/历史/详情/删除'],
+          ['H','后台管理','5','动作/食物/账户状态'],
+        ].map(([k,t,n,d],i)=>(
+          <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+            <Box style={{ flexDirection:'row', alignItems:'baseline', gap:8 }}>
+              <Text style={{ fontSize:24, color:'#14563F', fontWeight:'bold' }}>{k}</Text>
+              <Text style={{ fontSize:16, color:'#1C2A24', fontWeight:'bold' }}>{t}</Text>
+              <Text style={{ fontSize:20, color:'#2F7D5C', fontWeight:'bold' }}>{n}</Text>
+            </Box>
+            <Text style={{ fontSize:12, color:'#5A6B61', lineHeight:1.45 }}>{d}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ flex:1, background:'#14563F', padding:'12px 18px', flexDirection:'column', gap:6 }}>
+      <Text style={{ fontSize:14, color:'#FFFFFF', fontWeight:'bold' }}>统一响应封套</Text>
+      <Text style={{ fontSize:15, color:'#E8F1EB', lineHeight:1.4 }}>{'{ code, message, data, timestamp, traceId }'}　·　成功 code=0；业务错误通常 HTTP 200，必须检查 code。</Text>
+      <Text style={{ fontSize:11.5, color:'#CFE0D6', lineHeight:1.4 }}>1001 参数 · 1002 未认证 · 1003 无权限 · 1004 资源不存在/非本人 · 1005 状态冲突 · 2001 口令错误 · 4001 克重越界 · 5001 未授权 · 5003 记录不足 · 9000 内部错误</Text>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>接口不是“能调通”就算完成：封套、错误码、分页、日期与归属校验都是契约的一部分。</Text>
+  </Box>
+</Slide>

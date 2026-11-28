@@ -1,0 +1,33 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>总体 HIPO 图</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.4　H 图三级编号：系统 → 8 模块 → 40 子功能</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:16 }}>
+    <Image src="assets/hipo_overview.png" style={{ width:930, height:459, objectFit:'contain' }} />
+    <Box style={{ flex:1, flexDirection:'column', gap:10 }}>
+      <Box style={{ background:'#F4F8F5', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+        <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>编号规则</Text>
+        <Text style={{ fontSize:12, color:'#1C2A24', lineHeight:1.55 }}>顶层不编号；模块 x.0；子功能 x.y。任一框都能反查 IPO 图/表。</Text>
+      </Box>
+      <Box style={{ background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+        <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>分解规模</Text>
+        <Text style={{ fontSize:12, color:'#1C2A24', lineHeight:1.55 }}>8 个模块、40 个子功能；最多的是 AI 7 项与前端 8 项。</Text>
+      </Box>
+      <Box style={{ background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'12px 14px', flexDirection:'column', gap:4 }}>
+        <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>评审用法</Text>
+        <Text style={{ fontSize:12, color:'#1C2A24', lineHeight:1.55 }}>先看层次是否按业务域划分，再看每个框的输入/处理/输出是否完整。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>HIPO 不是“多画一层”：每个框都要能落到一张 IPO 图或一行 IPO 表，否则分解没有评审价值。</Text>
+  </Box>
+</Slide>

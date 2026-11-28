@@ -1,0 +1,45 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>人机界面设计：6.2 的四类问题</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>2.3　响应时间 · 帮助设施 · 出错信息 · 命令交互</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:12 }}>
+    <Box style={{ height:32, flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize:14, color:'#1C2A24' }}>设计问题不是抽象原则：响应时间有 P95 指标，帮助有入口，出错信息有恢复动作，命令有一致动词。</Text>
+    </Box>
+    <Box style={{ height:202, flexDirection:'row', gap:12 }}>
+      {[
+        ['系统响应时间','登录 ≤300 ms、统计 ≤800 ms、AI 45–60 s；骨架屏与 busy 态降低“易变性”。','落到页面：生成中不阻塞其他页面；超时提示先查历史，不自动重发。'],
+        ['用户帮助设施','字段提示 + 空状态引导 + FAQ + 附加文档；不建独立帮助中心，避免淹没主任务。','落到页面：AI 未授权、无历史、无目标均有就地说明。'],
+      ].map(([t,d,e],i)=>(
+        <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+          <Text style={{ fontSize:20, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize:13.5, color:'#1C2A24', lineHeight:1.6 }}>{d}</Text>
+          <Text style={{ fontSize:11.5, color:'#5A6B61', lineHeight:1.5 }}>{e}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ height:202, flexDirection:'row', gap:12 }}>
+      {[
+        ['出错信息处理','可理解、建设性、说明后果、不指责；前端把 code 翻译成用户文案，保留 traceId。','落到页面：1001 字段级提示；5001/5003 就地提示；网络失败保留草稿。'],
+        ['命令交互','移动触控，无命令行；每页一个主行动，动词一致，破坏性动作二次确认。','落到页面：保存/记录/生成/删除；按钮禁用态与 busy 态明确。'],
+      ].map(([t,d,e],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'3px solid #14563F', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+          <Text style={{ fontSize:20, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize:13.5, color:'#1C2A24', lineHeight:1.6 }}>{d}</Text>
+          <Text style={{ fontSize:11.5, color:'#5A6B61', lineHeight:1.5 }}>{e}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>界面设计不是配色：四类问题都要能落到页面状态、文案与恢复动作，评审可按表逐项核对。</Text>
+  </Box>
+</Slide>

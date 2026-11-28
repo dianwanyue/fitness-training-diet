@@ -1,0 +1,36 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>模块过程设计：E–H</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>2.4　统计 / AI / 后台 / 前端 · 复杂点在降级与回读</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:12 }}>
+    {[
+      ['E','统计分析','StatsService / GoalService','完成率剔除取消；摄入按日聚合；体重首末+七日窗口。','V(G) 2 · IntakeStats'],
+      ['F','AI 分析','AiService / AiSummaryBuilder / AiModelClient / AiContentGuard','授权→DS15→有效≥3 天→模型→核对→落库；失败 DEGRADED。','V(G) 4 · GenerateReport'],
+      ['G','后台管理','AdminService / AdminController','ADMIN 鉴权；动作/食物维护；账户状态不能停用自己。','V(G) 3 · ChangeCatalogItem'],
+      ['H','移动端 / 前端','App.vue / views/* / useData / remoteRepository','请求→HTTP+code 检查→写后回读；失败不落演示数据。','V(G) 5 · SubmitPageOperation'],
+    ].map(([k,name,cls,proc,vg],i)=>(
+      <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'4px solid #14563F', padding:'14px 16px', flexDirection:'column', gap:10 }}>
+        <Box style={{ flexDirection:'row', alignItems:'baseline', gap:8 }}>
+          <Text style={{ fontSize:26, color:'#14563F', fontWeight:'bold' }}>{k}</Text>
+          <Text style={{ fontSize:16, color:'#1C2A24', fontWeight:'bold' }}>{name}</Text>
+        </Box>
+        <Box style={{ height:1, background:'#CFD9D2' }}></Box>
+        <Text style={{ fontSize:10.5, color:'#5A6B61', lineHeight:1.5 }}>关键类：{cls}</Text>
+        <Text style={{ fontSize:12.5, color:'#1C2A24', lineHeight:1.55 }}>处理：{proc}</Text>
+        <Box style={{ flex:1 }}></Box>
+        <Text style={{ fontSize:11.5, color:'#14563F', fontWeight:'bold' }}>{vg}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>E–H 的共同点：统计只读、AI 可降级、后台单独鉴权、前端只编排请求；失败路径都有明确出口。</Text>
+  </Box>
+</Slide>

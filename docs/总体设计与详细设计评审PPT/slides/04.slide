@@ -1,0 +1,47 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>设计目标与约束</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.1　六条目标 · 四条约束 · 一条底线</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:18 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:14 }}>
+    <Box style={{ height:36, flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize:16, color:'#1C2A24' }}>目标不是“功能多”，而是“记录可信、统计可复算、AI 不编造、移动可用、权限隔离、文档可评审”。</Text>
+    </Box>
+    <Box style={{ height:412, flexDirection:'column', gap:14 }}>
+      <Box style={{ height:199, flexDirection:'row', gap:14 }}>
+        {[
+          ['记录可信', '饮食保存营养快照；计划与实际训练独立；体重同日唯一。'],
+          ['统计可复算', '完成率剔除取消计划；缺失不补零；同时显示有效天数。'],
+          ['AI 不编造', '先算后解释；模型只接收摘要；失败 DEGRADED，保留统计值。'],
+        ].map(([t,d],i)=>(
+          <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+            <Text style={{ fontSize:20, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+            <Text style={{ fontSize:14.5, color:'#1C2A24', lineHeight:1.6 }}>{d}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ height:199, flexDirection:'row', gap:14 }}>
+        {[
+          ['移动可用', '八屏、7 项底栏、AI 居中；320 px 起单列，触控 ≥44 pt。'],
+          ['权限隔离', 'JWT 只认令牌；私有记录按 user_id 归属；管理接口单独鉴权。'],
+          ['可评审', '三级 H 图、40 项 IPO、10 PDL/8 流程图、FR—模块—接口—表追踪。'],
+        ].map(([t,d],i)=>(
+          <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'3px solid #14563F', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+            <Text style={{ fontSize:20, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+            <Text style={{ fontSize:14.5, color:'#1C2A24', lineHeight:1.6 }}>{d}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>约束：2 人 / 约 280 人时；JDK 17 + Spring Boot 3.3 + Vue 3.5 + MySQL 8.4 + Capacitor 7；模型部署受本机资源约束；12-02 APK 硬节点。</Text>
+  </Box>
+</Slide>

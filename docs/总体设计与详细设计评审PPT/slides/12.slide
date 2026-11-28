@@ -1,0 +1,54 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>数据设计：12 张业务表</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.5　76 个数据元素 → 12 张表 · 私有数据按 user_id 归属</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:10 }}>
+    <Box style={{ height:330, flexDirection:'column', gap:10 }}>
+      {[
+        [
+          ['user_account','账户与角色','role/status；用户名唯一'],
+          ['daily_goal','目标历史','effective_date 保留历史'],
+          ['exercise','动作库','管理员维护；公开/停用'],
+          ['food','食物库','每 100 g + 来源 + 生熟'],
+        ],
+        [
+          ['training_plan','训练计划','状态单向；计划可取消'],
+          ['plan_item','计划动作','目标组数/次数/重量'],
+          ['workout_log','训练记录','计划可选；临时训练'],
+          ['workout_set','训练组明细','重量 + 次数'],
+        ],
+        [
+          ['diet_record','饮食记录','营养快照；不随食物库变'],
+          ['body_record','体重记录','(user_id, record_date) 唯一'],
+          ['ai_consent','AI 授权','授权/撤回可追溯'],
+          ['ai_report','AI 报告','摘要 + 正文 + 模型版本'],
+        ],
+      ].map((row,ri)=>(
+        <Box key={ri} style={{ height:103, flexDirection:'row', gap:10 }}>
+          {row.map(([t,sub,d],ci)=>(
+            <Box key={ci} style={{ flex:1, background:ci%2===0?'#F4F8F5':'#FFFFFF', border:'1px solid #CFD9D2', padding:'9px 12px', flexDirection:'column', gap:3 }}>
+              <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+              <Text style={{ fontSize:11.5, color:'#1C2A24', fontWeight:'bold' }}>{sub}</Text>
+              <Text style={{ fontSize:10.5, color:'#5A6B61', lineHeight:1.35 }}>{d}</Text>
+            </Box>
+          ))}
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex:1, background:'#14563F', padding:'10px 18px', flexDirection:'row', alignItems:'center', gap:24 }}>
+      <Text style={{ fontSize:14, color:'#FFFFFF', fontWeight:'bold' }}>三条设计重点</Text>
+      <Text style={{ fontSize:12, color:'#E8F1EB', lineHeight:1.5 }}>① 饮食保存“实际摄入快照”，食物库变更不影响历史；② 体重同日唯一，缺失不补零；③ 所有私有表带 user_id，查询先校验归属。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>12 张表不是按“实体”堆出来的：每张表都能回到一个模块、一组接口与一条业务规则。</Text>
+  </Box>
+</Slide>

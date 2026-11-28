@@ -1,0 +1,32 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>主要业务流程</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.6　三条闭环：计划—记录—统计 / AI / 账户与目标</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:10 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:6 }}>
+    <Text style={{ fontSize:13, color:'#5A6B61' }}>业务流程图按“用户动作—系统响应”展示主流程与关键分支，不展开数据存储与加工编号；对应 FR-01～FR-29。</Text>
+    <Box style={{ height:384, flexDirection:'row', gap:16, justifyContent:'center' }}>
+      {[
+        ['biz_record.png','计划—记录—统计','计划与实际记录独立；饮食快照；体重同日 upsert；统计不补零。'],
+        ['biz_ai.png','AI 分析','显式授权；7/30 天；有效记录 ≥3 天；失败 DEGRADED 保留统计。'],
+        ['biz_goal.png','账户与目标','目标按生效日保留历史；同日覆盖；统计用区间末目标。'],
+      ].map(([img,t,d],i)=>(
+        <Box key={i} style={{ width:350, flexDirection:'column', gap:4 }}>
+          <Image src={`assets/${img}`} style={{ width:350, height:340, objectFit:'contain' }} />
+          <Text style={{ fontSize:13.5, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize:10.5, color:'#5A6B61', lineHeight:1.35 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>三条流程覆盖“记录—分析—调整”的主闭环；异常分支（5001/5003/DEGRADED/4001）在图中都有明确去向。</Text>
+  </Box>
+</Slide>

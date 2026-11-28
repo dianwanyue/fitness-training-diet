@@ -1,0 +1,44 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>HIPO 分解与 IPO 规范</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.4　三级编号 · 3.7.3 的八字段 · 40 项子功能</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:12 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:18 }}>
+    <Box style={{ width:370, flexDirection:'column', gap:6 }}>
+      <Image src="assets/ipo_a.png" style={{ width:370, height:453, objectFit:'contain' }} />
+    </Box>
+    <Box style={{ flex:1, flexDirection:'column', gap:12 }}>
+      <Box style={{ height:110, background:'#F4F8F5', padding:'12px 16px', flexDirection:'column', gap:5 }}>
+        <Text style={{ fontSize:15, color:'#14563F', fontWeight:'bold' }}>H 图怎么编号（5.4.1）</Text>
+        <Text style={{ fontSize:12.5, color:'#1C2A24', lineHeight:1.55 }}>顶层不编号；第二层模块 x.0；第三层子功能 x.y。编号与 IPO 图/表一一对应，不能出现“有框无 IPO”的叶子。</Text>
+      </Box>
+      <Box style={{ height:180, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'12px 16px', flexDirection:'column', gap:5 }}>
+        <Text style={{ fontSize:15, color:'#14563F', fontWeight:'bold' }}>IPO 图八字段（3.7.3）</Text>
+        <Box style={{ flexDirection:'row', gap:10 }}>
+          <Box style={{ flex:1, flexDirection:'column', gap:3 }}>
+            {['模块编号与名称','调用者 / 被调用者','输入（Input）','处理（Process）'].map((t,i)=>(<Text key={i} style={{ fontSize:12, color:'#1C2A24' }}>• {t}</Text>))}
+          </Box>
+          <Box style={{ flex:1, flexDirection:'column', gap:3 }}>
+            {['输出（Output）','局部数据','备注 / 约束','与 H 图编号对应'].map((t,i)=>(<Text key={i} style={{ fontSize:12, color:'#1C2A24' }}>• {t}</Text>))}
+          </Box>
+        </Box>
+        <Text style={{ fontSize:11.5, color:'#5A6B61', lineHeight:1.4 }}>左图为模块 1.0 的 IPO 图；8 张模块图见报告图 E-2～E-3。</Text>
+      </Box>
+      <Box style={{ flex:1, background:'#F4F8F5', padding:'12px 16px', flexDirection:'column', gap:5 }}>
+        <Text style={{ fontSize:15, color:'#14563F', fontWeight:'bold' }}>40 项子功能的分布</Text>
+        <Text style={{ fontSize:12.5, color:'#1C2A24', lineHeight:1.6 }}>账户 5 · 训练 5 · 饮食 5 · 身体 3 · 统计 4 · AI 7 · 后台 3 · 前端 8；逐项 IPO 见报告表 E-2。</Text>
+        <Text style={{ fontSize:11.5, color:'#5A6B61', lineHeight:1.4 }}>评审时可从 H 图任一框反查表 E-2 的输入/处理/输出，不需要翻代码。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>HIPO 的细化标准：每个叶子都有编号、有 IPO、有接口/数据去向；三者缺一，分解就不完整。</Text>
+  </Box>
+</Slide>

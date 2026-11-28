@@ -1,0 +1,50 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>评审范围与基线</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>D1 → D2 → 本次材料完善 → M5</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:20 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:14 }}>
+    <Box style={{ height:40, background:'#F4F8F5', padding:'0 16px', flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize:15, color:'#1C2A24' }}>本次评审把“设计文档是否可评审”与“项目进度”分开：文档看分解与可追溯，进度看 M5 的 12-02 硬节点。</Text>
+    </Box>
+    <Box style={{ height:190, flexDirection:'row', gap:14 }}>
+      {[
+        ['评审对象', '总体设计报告 V1.1', '详细设计报告 V1.1 · SDP V2.1 · 原型 v1.2 · 合并评审 PPT'],
+        ['三条主线', '总体：九步 / 8 模块 / HIPO', '详细：6.1 结构、PDL/流程图、6.2 界面；原型：八屏与 7 项底栏'],
+        ['本次判断', 'HIPO 是否支撑模块评审', 'WBS 是否可执行；界面是否有可检查落点；V(G) 是否可控'],
+      ].map(([t,a,b],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'4px solid #14563F', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+          <Text style={{ fontSize:19, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize:14.5, color:'#1C2A24', lineHeight:1.55 }}>{a}</Text>
+          <Text style={{ fontSize:13, color:'#5A6B61', lineHeight:1.55 }}>{b}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ height:96, flexDirection:'row', alignItems:'center', gap:8 }}>
+      {[
+        ['D1', '11-22', '总体设计基线', '#E8F1EB'],
+        ['D2', '11-26', '详细设计基线', '#E8F1EB'],
+        ['本次', '11-28', 'HIPO/WBS/PPT 完善', '#14563F'],
+        ['M5', '12-02', 'Android 安装包', '#F7F0E2'],
+      ].map(([k,d,t,c],i)=>(
+        <Box key={i} style={{ flex:1, flexDirection:'row', alignItems:'center', gap:8 }}>
+          <Box style={{ flex:1, background:c, padding:'10px 12px', flexDirection:'column', gap:3 }}>
+            <Text style={{ fontSize:16, color:i===2?'#FFFFFF':'#14563F', fontWeight:'bold' }}>{k} · {d}</Text>
+            <Text style={{ fontSize:12, color:i===2?'#E8F1EB':'#5A6B61' }}>{t}</Text>
+          </Box>
+          {i<3 ? <Text style={{ fontSize:18, color:'#9DB3A5' }}>→</Text> : null}
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>本次不改变 D1/D2 与 M4/M5 的计划日期；只补强 HIPO、WBS 与评审材料的可读性。</Text>
+  </Box>
+</Slide>

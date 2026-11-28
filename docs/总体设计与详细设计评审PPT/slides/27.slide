@@ -1,0 +1,54 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>小组成员分工与评价</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>4.3　本里程碑绩效 · 与项目进度会议纪要第九章一致</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:12 }}>
+    <Box style={{ height:212, flexDirection:'row', gap:14 }}>
+      {[
+        ['方文锦','95','项目负责人 · 需求 / 后端 / 总体设计','总体设计报告主体、九步 WBS、H 图/IPO、模块 A–G 与 AI 分析、SDP V2.1 与甘特图同步；主持评审与一致性核对。','结构与 SRS、接口、详细设计口径一致；九步分解可执行，HIPO 可逐框核对。'],
+        ['陈智杰','90','前端开发 · 用户对接 / 文档审查','详细设计第 3 章人机界面、八屏信息架构、模块 H 前端流程、评审 PPT 与文档审查；用户代表沟通与走查闭环。','界面指南逐条有落地证据；失败路径与写后回读描述准确；文档审查覆盖版本与交叉引用。'],
+      ].map(([name,score,role,work,evalText],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'4px solid #14563F', padding:'14px 18px', flexDirection:'column', gap:6 }}>
+          <Box style={{ flexDirection:'row', alignItems:'flex-end', justifyContent:'space-between' }}>
+            <Box style={{ flexDirection:'column', gap:2 }}>
+              <Text style={{ fontSize:22, color:'#14563F', fontWeight:'bold' }}>{name}</Text>
+              <Text style={{ fontSize:12, color:'#5A6B61' }}>{role}</Text>
+            </Box>
+            <Text style={{ fontSize:40, color:'#14563F', fontWeight:'bold', lineHeight:1 }}>{score}</Text>
+          </Box>
+          <Box style={{ height:1, background:'#CFD9D2' }}></Box>
+          <Text style={{ fontSize:11.5, color:'#1C2A24', lineHeight:1.5 }}><span style={{ color:'#14563F', fontWeight:'bold' }}>主要交付：</span>{work}</Text>
+          <Text style={{ fontSize:11.5, color:'#1C2A24', lineHeight:1.5 }}><span style={{ color:'#14563F', fontWeight:'bold' }}>评价：</span>{evalText}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ height:76, background:'#F4F8F5', padding:'10px 16px', flexDirection:'column', gap:4 }}>
+      <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>评价口径</Text>
+      <Text style={{ fontSize:11.5, color:'#1C2A24', lineHeight:1.45 }}>分工与贡献 40% · 交付物完成度 30% · 质量与返工 20% · 协作与响应 10%；两人绩效结论均为达标，无未闭环返工项。</Text>
+    </Box>
+    <Box style={{ flex:1, flexDirection:'row', gap:12 }}>
+      {[
+        ['方文锦','需求/后端/总体设计','95'],
+        ['陈智杰','前端/交互/文档','90'],
+        ['共同','评审与一致性核对','—'],
+      ].map(([n,t,s],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'8px 12px', flexDirection:'column', gap:2 }}>
+          <Text style={{ fontSize:13, color:'#14563F', fontWeight:'bold' }}>{n}</Text>
+          <Text style={{ fontSize:10.5, color:'#5A6B61' }}>{t}</Text>
+          <Text style={{ fontSize:12, color:'#14563F', fontWeight:'bold' }}>{s}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>分工互补：一人保证过程、数据与计划口径，一人保证界面、失败路径与文档审查。</Text>
+  </Box>
+</Slide>

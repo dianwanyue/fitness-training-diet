@@ -1,0 +1,30 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>设计原型展示（二）</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>3.2　AI 分析 / 体重 / 统计 / 我的 · 按原型实拍，不改版式</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:12 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:28, justifyContent:'center', alignItems:'flex-start' }}>
+    {[
+      ['screen_05.png','AI 分析','授权、7/30 天、五段报告与统计核对'],
+      ['screen_06.png','体重','按日 upsert；30 日趋势'],
+      ['screen_07.png','统计','7/30/自定义；完成率/摄入/体重'],
+      ['screen_08.png','我的','资料、目标、目标历史与退出'],
+    ].map(([img,t,d],i)=>(
+      <Box key={i} style={{ width:230, flexDirection:'column', alignItems:'center', gap:6 }}>
+        <Image src={`assets/${img}`} style={{ width:200, height:400, objectFit:'cover', border:'6px solid #1D241F', borderRadius:24 }} />
+        <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+        <Text style={{ fontSize:10.5, color:'#5A6B61', textAlign:'center', lineHeight:1.35 }}>{d}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>AI 页在底栏正中；报告页固定显示区间、有效天数、生成时间与统计卡，DEGRADED 只展示统计值。</Text>
+  </Box>
+</Slide>

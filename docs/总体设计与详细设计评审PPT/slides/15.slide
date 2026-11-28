@@ -1,0 +1,70 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>结构化落地与复杂度</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>2.1　六条规则 · V(G) 最大 5 · 8 模块逐项核对</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:16 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:20 }}>
+    <Box style={{ width:470, flexDirection:'column' }}>
+      <Text style={{ fontSize:18, color:'#14563F', fontWeight:'bold', marginBottom:8 }}>六条落地规则</Text>
+      {[
+        ['单入口单出口','每个 Service 方法一个入口；正常 return，业务失败抛 BizException。'],
+        ['嵌套 ≤3 层','超过 3 层拆私有方法：applySnapshot、rescaleSnapshot、loadOwned。'],
+        ['循环有界','for/while 的边界来自参数校验；不使用无界循环等待外部状态。'],
+        ['不用 GO TO','不用带标签 break/continue；不用异常做正常流程。'],
+        ['纯函数优先','NutritionCalculator、DateGuard、AiContentGuard、AiSummaryBuilder 可独立测试。'],
+        ['判定完备','每个 if 都有 else 或提前 return；每个错误码都有触发条件与恢复动作。'],
+      ].map(([t,d],i)=>(
+        <Box key={i} style={{ height:58, flexDirection:'row', alignItems:'center', gap:12, borderBottom:'1px solid #CFD9D2' }}>
+          <Text style={{ fontSize:13, color:'#14563F', fontWeight:'bold', width:92 }}>{t}</Text>
+          <Text style={{ fontSize:11.5, color:'#1C2A24', flex:1, lineHeight:1.4 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex:1, flexDirection:'column', gap:10 }}>
+      <Box style={{ height:90, flexDirection:'row', gap:10 }}>
+        {[['5','最大 V(G)'],['8','模块'],['10','PDL'],['8','流程图']].map(([n,t],i)=>(
+          <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'8px 6px', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
+            <Text style={{ fontSize:28, color:'#14563F', fontWeight:'bold', lineHeight:1.1 }}>{n}</Text>
+            <Text style={{ fontSize:11, color:'#5A6B61' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ height:34, flexDirection:'row', alignItems:'center', background:'#14563F', padding:'0 10px' }}>
+        <Text style={{ fontSize:12.5, color:'#FFFFFF', fontWeight:'bold', width:150 }}>模块</Text>
+        <Text style={{ fontSize:12.5, color:'#FFFFFF', fontWeight:'bold', width:170 }}>核心流程</Text>
+        <Text style={{ fontSize:12.5, color:'#FFFFFF', fontWeight:'bold', width:70 }}>判定 P</Text>
+        <Text style={{ fontSize:12.5, color:'#FFFFFF', fontWeight:'bold', width:60 }}>V(G)</Text>
+      </Box>
+      <Box style={{ flexDirection:'column' }}>
+        {[
+          ['账户与目标','Login','4','5'],
+          ['训练管理','CreateWorkout','3','4'],
+          ['饮食管理','CreateDiet','2','3'],
+          ['身体数据','UpsertBody','2','3'],
+          ['统计分析','IntakeStats','1','2'],
+          ['AI 分析','GenerateReport','3','4'],
+          ['后台管理','ChangeCatalogItem','2','3'],
+          ['移动端/前端','SubmitPageOperation','4','5'],
+        ].map(([m,f,p,v],i)=>(
+          <Box key={i} style={{ height:34, flexDirection:'row', alignItems:'center', background:i%2?'#F4F8F5':'#FFFFFF', padding:'0 10px', borderBottom:'1px solid #CFD9D2' }}>
+            <Text style={{ fontSize:12, color:'#14563F', fontWeight:'bold', width:150 }}>{m}</Text>
+            <Text style={{ fontSize:11.5, color:'#1C2A24', width:170 }}>{f}</Text>
+            <Text style={{ fontSize:11.5, color:'#1C2A24', width:70 }}>{p}</Text>
+            <Text style={{ fontSize:13, color:'#14563F', fontWeight:'bold', width:60 }}>{v}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Text style={{ fontSize:10.5, color:'#5A6B61', lineHeight:1.35 }}>V(G) = 判定节点数 + 1；8 个核心流程均 ≤5，远低于 10 的阈值。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>复杂度集中在前置校验与异常分支，而不是深层嵌套；这使 PDL 与流程图可以逐节点对应。</Text>
+  </Box>
+</Slide>

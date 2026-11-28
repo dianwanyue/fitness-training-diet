@@ -1,0 +1,55 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>过程设计表示：PDL 与流程图</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>2.2　10 个 PDL · 8 张流程图 · 同一算法的两种视图</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:12 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:18 }}>
+    <Box style={{ width:360, flexDirection:'column', gap:6 }}>
+      <Image src="assets/diet_flow.png" style={{ width:360, height:410, objectFit:'contain' }} />
+      <Text style={{ fontSize:11.5, color:'#5A6B61', lineHeight:1.4 }}>图 4-3　饮食记录新增与营养快照程序流程图；判定分支与错误码一一对应。</Text>
+    </Box>
+    <Box style={{ flex:1, flexDirection:'column', gap:10 }}>
+      <Box style={{ height:30, flexDirection:'row', alignItems:'center', gap:12 }}>
+        <Text style={{ fontSize:18, color:'#14563F', fontWeight:'bold' }}>PDL：正文可评审</Text>
+        <Text style={{ fontSize:12, color:'#5A6B61' }}>固定关键字 + 缩进 + 判定分支；与流程图逐节点对应。</Text>
+      </Box>
+      <Box style={{ height:260, background:'#0F2A20', padding:'14px 16px', flexDirection:'column', gap:2 }}>
+        <Text style={{ fontSize:11.5, color:'#9FD3B8', fontFamily:'Consolas' }}>PROCEDURE CreateDiet(recordDate, meal, foodId, grams)</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  IF date &lt; today-365 OR date &gt; today+7 THEN</Text>
+        <Text style={{ fontSize:11.5, color:'#F2C9BE', fontFamily:'Consolas' }}>    RETURN 1001</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  END IF</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  IF grams &lt; 1 OR grams &gt; 2000 THEN</Text>
+        <Text style={{ fontSize:11.5, color:'#F2C9BE', fontFamily:'Consolas' }}>    RETURN 4001</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  END IF</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  food ← loadVisible(userId, foodId)</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  snapshot ← food.per100g × grams ÷ 100</Text>
+        <Text style={{ fontSize:11.5, color:'#E8F1EB', fontFamily:'Consolas' }}>  SAVE diet_record WITH snapshot</Text>
+        <Text style={{ fontSize:11.5, color:'#9FD3B8', fontFamily:'Consolas' }}>  RETURN recordId, snapshot</Text>
+        <Text style={{ fontSize:11.5, color:'#9FD3B8', fontFamily:'Consolas' }}>END PROCEDURE</Text>
+      </Box>
+      <Box style={{ flex:1, flexDirection:'row', gap:10 }}>
+        {[
+          ['10','PDL 过程','覆盖 A–H 全部模块'],
+          ['8','程序流程图','与 PDL 逐节点对应'],
+          ['≤5','V(G)','判定完备、出口明确'],
+        ].map(([n,t,d],i)=>(
+          <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'8px 10px', flexDirection:'column', gap:2 }}>
+            <Text style={{ fontSize:24, color:'#14563F', fontWeight:'bold', lineHeight:1.1 }}>{n}</Text>
+            <Text style={{ fontSize:12.5, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+            <Text style={{ fontSize:10.5, color:'#5A6B61' }}>{d}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>PDL 让评审者读得懂过程，流程图让评审者看得见分支；两者编号一致，才能互相核对。</Text>
+  </Box>
+</Slide>

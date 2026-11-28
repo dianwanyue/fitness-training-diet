@@ -1,0 +1,20 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>系统总体架构</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.4　三层部署 · 五层逻辑 · 模型不碰数据库</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:18 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:8 }}>
+    <Image src="assets/architecture.png" style={{ width:1160, height:430, objectFit:'contain' }} />
+    <Text style={{ fontSize:12.5, color:'#5A6B61', lineHeight:1.4 }}>图 4-1　分层与部署边界：手机端只依赖 HTTPS/JSON 契约；后端统一鉴权、业务与统计；模型只接收摘要，不拥有数据库直连权限。</Text>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>三条边界：前端不算数、后端不信任前端、模型不碰数据库；每条边界都能在详细设计找到类与异常出口。</Text>
+  </Box>
+</Slide>

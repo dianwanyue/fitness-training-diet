@@ -1,0 +1,36 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>模块过程设计：A–D</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>2.4　账户 / 训练 / 饮食 / 身体 · PDL 与流程图见报告第 4 章</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:12 }}>
+    {[
+      ['A','账户与目标','AuthService / UserService / GoalService / JwtService','注册→登录→JWT；目标按生效日 upsert；资料字段缺省表示不修改。','V(G) 5 · Login · PDL A'],
+      ['B','训练管理','PlanService / WorkoutService / ExerciseService','计划与实际记录独立；状态单向；同事务写计划+明细或记录+组。','V(G) 4 · CreateWorkout'],
+      ['C','饮食管理','DietService / FoodService / NutritionCalculator','可见性→四项快照→汇总；改克重按原快照比例，不读最新食物库。','V(G) 3 · CreateDiet'],
+      ['D','身体数据','BodyService / BodyController','20–300 kg 校验；同用户同日 upsert；区间按日期升序。','V(G) 3 · UpsertBody'],
+    ].map(([k,name,cls,proc,vg],i)=>(
+      <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'4px solid #14563F', padding:'14px 16px', flexDirection:'column', gap:10 }}>
+        <Box style={{ flexDirection:'row', alignItems:'baseline', gap:8 }}>
+          <Text style={{ fontSize:26, color:'#14563F', fontWeight:'bold' }}>{k}</Text>
+          <Text style={{ fontSize:16, color:'#1C2A24', fontWeight:'bold' }}>{name}</Text>
+        </Box>
+        <Box style={{ height:1, background:'#CFD9D2' }}></Box>
+        <Text style={{ fontSize:10.5, color:'#5A6B61', lineHeight:1.5 }}>关键类：{cls}</Text>
+        <Text style={{ fontSize:12.5, color:'#1C2A24', lineHeight:1.55 }}>处理：{proc}</Text>
+        <Box style={{ flex:1 }}></Box>
+        <Text style={{ fontSize:11.5, color:'#14563F', fontWeight:'bold' }}>{vg}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>A–D 的共同点：把“校验、归属、事务、快照”放在 Service，不让 Controller 或前端承担业务规则。</Text>
+  </Box>
+</Slide>

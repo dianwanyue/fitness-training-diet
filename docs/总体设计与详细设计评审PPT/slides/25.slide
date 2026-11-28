@@ -1,0 +1,47 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>基线与交付物</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>4.1　D1/D2 · 文档/代码/原型 · M5 仍是硬节点</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:14 }}>
+    <Box style={{ height:32, flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize:14, color:'#1C2A24' }}>D1 看“总体设计能否指导详细设计”，D2 看“详细设计能否直接编码”；本次 11-28 只做材料完善，不改基线日期。</Text>
+    </Box>
+    <Box style={{ height:250, flexDirection:'row', gap:14 }}>
+      <Box style={{ flex:1, background:'#F4F8F5', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+        <Text style={{ fontSize:19, color:'#14563F', fontWeight:'bold' }}>D1 · 总体设计基线</Text>
+        <Text style={{ fontSize:12.5, color:'#1C2A24', lineHeight:1.6 }}>总体设计报告 V1.1（HIPO 细化）<br />SDP V2.1 · 图 7-1 九步 WBS<br />原型 v1.2 · 8 屏 / 7 项底栏<br />日期：2026-11-22</Text>
+      </Box>
+      <Box style={{ flex:1, background:'#F4F8F5', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+        <Text style={{ fontSize:19, color:'#14563F', fontWeight:'bold' }}>D2 · 详细设计基线</Text>
+        <Text style={{ fontSize:12.5, color:'#1C2A24', lineHeight:1.6 }}>详细设计报告 V1.1<br />SDP V2.1 · 图 7-2 / 表 7-6<br />10 PDL · 8 流程图 · V(G)≤5<br />日期：2026-11-26</Text>
+      </Box>
+      <Box style={{ flex:1, background:'#14563F', padding:'14px 18px', flexDirection:'column', gap:8 }}>
+        <Text style={{ fontSize:19, color:'#FFFFFF', fontWeight:'bold' }}>下一硬节点 · M5</Text>
+        <Text style={{ fontSize:12.5, color:'#E8F1EB', lineHeight:1.6 }}>Android APK · 2026-12-02<br />可安装、可登录、主流程可用<br />Capacitor 工程与真机测试<br />Web 访问作为演示兜底</Text>
+      </Box>
+    </Box>
+    <Box style={{ flex:1, flexDirection:'row', gap:12 }}>
+      {[
+        ['文档','SRS V1.5 / 接口 V1.5 / 总体 V1.1 / 详细 V1.1 / SDP V2.1 / 评审 PPT / 评审辅助提示'],
+        ['代码','后端 8 族 43 接口 + 前端 7 页面；37 项后端与 56 项前端测试（11-22 基线）'],
+        ['原型','高保真 v1.2：8 屏、7 项底栏、AI 居中；本 PPT 只展示、不重绘'],
+      ].map(([t,d],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', padding:'10px 14px', flexDirection:'column', gap:4 }}>
+          <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize:11, color:'#5A6B61', lineHeight:1.45 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>文档符合不等于项目完成：M5 的 APK、正式 HTTPS 部署与真机验收仍按 SDP 后续阶段推进。</Text>
+  </Box>
+</Slide>

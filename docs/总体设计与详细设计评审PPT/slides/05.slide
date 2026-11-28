@@ -1,0 +1,53 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>设计过程：九步法</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.2　教材 5.1 的九步，在 SDP 中逐项落到人、时间与交付物</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:14 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:8 }}>
+    <Box style={{ height:24, flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>阶段九 11-14—11-22 · 9 个步骤 · D1 于 11-22 发布；图为 SDP 图 7-1 的页面化摘要，完整表见 SDP 表 7-5。</Text>
+    </Box>
+    <Box style={{ height:430, flexDirection:'column', gap:8 }}>
+      {[
+        [
+          ['9.1','设想供选择的方案','3 套候选方案','方文锦 · 11-14'],
+          ['9.2','选取合理的方案','五项筛选准则','方文锦、陈智杰 · 11-15'],
+          ['9.3','推荐最佳方案','C1–C5 加权评分','方文锦 · 11-15—16'],
+        ],
+        [
+          ['9.4','功能分解','32 FR → 8 模块/43 接口','方文锦、陈智杰 · 11-16—17'],
+          ['9.5','设计软件结构','层次图/结构图/度量','方文锦 · 11-18—19'],
+          ['9.6','设计数据库','E-R/12 表/索引','方文锦 · 11-18—19'],
+        ],
+        [
+          ['9.7','制定测试计划','测试策略/用例骨架','陈智杰 · 11-20'],
+          ['9.8','书写文档','报告/用户文档','方文锦、陈智杰 · 11-20—21'],
+          ['9.9','审查和复审','评审记录/D1','小组 · 11-22'],
+        ],
+      ].map((row,ri)=>(
+        <Box key={ri} style={{ height:138, flexDirection:'row', gap:10 }}>
+          {row.map(([code,name,out,owner],ci)=>(
+            <Box key={ci} style={{ flex:1, background: ri===1 && ci===0 ? '#E8F1EB' : '#F4F8F5', padding:'12px 14px', flexDirection:'column', gap:5, borderLeft:'3px solid #14563F' }}>
+              <Box style={{ flexDirection:'row', alignItems:'baseline', gap:8 }}>
+                <Text style={{ fontSize:13, color:'#14563F', fontWeight:'bold' }}>{code}</Text>
+                <Text style={{ fontSize:16, color:'#1C2A24', fontWeight:'bold' }}>{name}</Text>
+              </Box>
+              <Text style={{ fontSize:13, color:'#1C2A24', lineHeight:1.45 }}>交付：{out}</Text>
+              <Text style={{ fontSize:12, color:'#5A6B61', lineHeight:1.4 }}>{owner}</Text>
+            </Box>
+          ))}
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>九步不是“文档目录”：9.1–9.3 先做方案选择，9.4–9.7 才展开设计；阶段十 10.2/10.3 的 13 个子任务见 SDP 表 7-6。</Text>
+  </Box>
+</Slide>

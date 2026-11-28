@@ -1,0 +1,54 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>软件结构与模块划分</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>1.4　四层结构 · 深度 4 / 宽度 8 / 扇出 ≤6</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:16 }}></Box>
+  <Box style={{ height:462, flexDirection:'row', gap:20 }}>
+    <Box style={{ width:740, flexDirection:'column', gap:10 }}>
+      <Image src="assets/structure.png" style={{ width:740, height:265, objectFit:'contain' }} />
+      <Text style={{ fontSize:12, color:'#5A6B61' }}>图 4-3　后端分层结构与关键类职责：controller → service → repository → entity</Text>
+      <Box style={{ height:90, flexDirection:'row', gap:10 }}>
+        {[
+          ['4','结构深度','页面→Controller→Service→Repository'],
+          ['8','结构宽度','8 个功能模块'],
+          ['≤6','扇出','单模块直接依赖的仓储/客户端'],
+        ].map(([n,t,d],i)=>(
+          <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'8px 12px', flexDirection:'column', gap:2 }}>
+            <Text style={{ fontSize:24, color:'#14563F', fontWeight:'bold', lineHeight:1.1 }}>{n}</Text>
+            <Text style={{ fontSize:13, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+            <Text style={{ fontSize:11, color:'#5A6B61', lineHeight:1.35 }}>{d}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ flex:1, flexDirection:'column', gap:10 }}>
+      <Text style={{ fontSize:18, color:'#14563F', fontWeight:'bold' }}>结构度量</Text>
+      {[
+        ['深度','4 层','页面 → Controller → Service → Repository/Entity'],
+        ['宽度','8 模块','同一层次模块数最大值，对应 8 个功能域'],
+        ['扇入','≤3','Repository 被多个 Service 复用的最大值'],
+        ['接口复杂度','低','DTO 字段扁平，参数 ≤6，复杂请求用嵌套列表'],
+      ].map(([t,n,d],i)=>(
+        <Box key={i} style={{ height:58, flexDirection:'row', alignItems:'center', gap:10, borderBottom:'1px solid #CFD9D2' }}>
+          <Text style={{ fontSize:13.5, color:'#14563F', fontWeight:'bold', width:76 }}>{t}</Text>
+          <Text style={{ fontSize:16, color:'#14563F', fontWeight:'bold', width:60 }}>{n}</Text>
+          <Text style={{ fontSize:11.5, color:'#5A6B61', flex:1, lineHeight:1.35 }}>{d}</Text>
+        </Box>
+      ))}
+      <Box style={{ flex:1, background:'#F4F8F5', padding:'12px 14px', flexDirection:'column', gap:5 }}>
+        <Text style={{ fontSize:14, color:'#14563F', fontWeight:'bold' }}>模块边界</Text>
+        <Text style={{ fontSize:12, color:'#1C2A24', lineHeight:1.55 }}>模块之间不直接持有对方实体，只通过 Service 方法与 DTO 通信；统计只读业务表，不写事实；AI 模型调用隔离在 AiModelClient。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>结构度量的作用是提前发现“模块太宽、扇出太大、接口太复杂”，而不是事后解释代码为什么难改。</Text>
+  </Box>
+</Slide>

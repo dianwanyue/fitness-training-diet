@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1276" viewBox="0 0 1500 1276">
+<rect width="1500" height="1276" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1500" height="74" fill="#14563F"/>
+<text x="34" y="35" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#FFFFFF">阶段九 / 阶段十 修订甘特图</text>
+<text x="34" y="60" font-family="Microsoft YaHei" font-size="11.5" fill="#E1EFE7">9.1–9.9 九步 · 10.2.1–10.2.4 / 10.3.1–10.3.8 子任务 · D1/D2 · 2026-11-28 · 依据 SDP V2.1 表 7-5 / 7-6</text>
+<text x="1250" y="60" font-family="Microsoft YaHei" font-size="11" fill="#CFE0D6">浅绿底 = 本次修订范围</text>
+<rect x="24" y="114" width="1452" height="25" fill="#F2F6F3"/>
+<text x="36" y="132" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#14563F">任务</text>
+<text x="350" y="132" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#14563F">开始</text>
+<text x="405" y="132" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#14563F">工期</text>
+<text x="450" y="132" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#14563F">责任</text>
+<line x1="500.0" y1="114" x2="500.0" y2="1198" stroke="#CFD9D2" stroke-width="1"/>
+<text x="506.0" y="132" font-family="Microsoft YaHei" font-size="11" fill="#5A6B61">11 月</text>
+<line x1="1440.0" y1="114" x2="1440.0" y2="1198" stroke="#CFD9D2" stroke-width="1"/>
+<text x="1446.0" y="132" font-family="Microsoft YaHei" font-size="11" fill="#5A6B61">12 月</text>
+<line x1="768.6" y1="114" x2="768.6" y2="1198" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1081.9" y1="114" x2="1081.9" y2="1198" stroke="#EDF2EE" stroke-width="1"/>
+<line x1="1395.2" y1="114" x2="1395.2" y2="1198" stroke="#EDF2EE" stroke-width="1"/>
+<rect x="24" y="142" width="1452" height="33" fill="#F0F7F2"/>
+<rect x="24" y="142" width="3" height="33" fill="#2F7D5C"/>
+<text x="38" y="163" font-family="Microsoft YaHei" font-size="12.5" font-weight="700" fill="#14563F">9 总体设计报告与设计基线</text>
+<text x="350" y="163" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-14</text>
+<text x="405" y="163" font-family="Consolas" font-size="10.5" fill="#5A6B61">9</text>
+<text x="445" y="163" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41"></text>
+<rect x="679.0" y="153" width="402.9" height="10" rx="2" fill="#14563F"/>
+<rect x="24" y="175" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="196" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.1 设想供选择的方案</text>
+<text x="350" y="196" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-14</text>
+<text x="405" y="196" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="196" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="679.0" y="184" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="208" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="229" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.2 选取合理的方案</text>
+<text x="350" y="229" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-15</text>
+<text x="405" y="229" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="229" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="723.8" y="217" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="241" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="262" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.3 推荐最佳方案</text>
+<text x="350" y="262" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-15</text>
+<text x="405" y="262" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="262" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="723.8" y="250" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="274" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="295" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.4 功能分解</text>
+<text x="350" y="295" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-16</text>
+<text x="405" y="295" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="295" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="768.6" y="283" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="307" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="328" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.5 设计软件结构</text>
+<text x="350" y="328" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-18</text>
+<text x="405" y="328" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="328" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="858.1" y="316" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="340" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="361" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.6 设计数据库</text>
+<text x="350" y="361" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-18</text>
+<text x="405" y="361" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="361" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="858.1" y="349" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="373" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="394" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.7 制定测试计划</text>
+<text x="350" y="394" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-20</text>
+<text x="405" y="394" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="394" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="947.6" y="382" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="406" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="427" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.8 书写文档</text>
+<text x="350" y="427" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-20</text>
+<text x="405" y="427" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="427" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="947.6" y="415" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="439" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="460" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">9.9 审查和复审</text>
+<text x="350" y="460" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="460" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="460" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="1037.1" y="448" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="472" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="493" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">D1 设计文档基线</text>
+<text x="350" y="493" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="493" font-family="Consolas" font-size="10.5" fill="#5A6B61">—</text>
+<text x="445" y="493" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41"></text>
+<path d="M1037.1 482 l8 7 l-8 7 l-8 -7 z" fill="#14563F" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="24" y="505" width="1452" height="33" fill="#F0F7F2"/>
+<rect x="24" y="505" width="3" height="33" fill="#2F7D5C"/>
+<text x="38" y="526" font-family="Microsoft YaHei" font-size="12.5" font-weight="700" fill="#14563F">10 详细设计报告与评审</text>
+<text x="350" y="526" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="526" font-family="Consolas" font-size="10.5" fill="#5A6B61">5</text>
+<text x="445" y="526" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41"></text>
+<rect x="1037.1" y="516" width="223.8" height="10" rx="2" fill="#14563F"/>
+<rect x="24" y="538" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="559" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.1 详细设计输入复核</text>
+<text x="350" y="559" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="559" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="559" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="1037.1" y="547" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="571" width="1452" height="33" fill="#F0F7F2"/>
+<rect x="24" y="571" width="3" height="33" fill="#2F7D5C"/>
+<text x="38" y="592" font-family="Microsoft YaHei" font-size="12.5" font-weight="700" fill="#14563F">10.2 结构程序设计</text>
+<text x="350" y="592" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="592" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="592" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="1037.1" y="582" width="89.5" height="10" rx="2" fill="#14563F"/>
+<rect x="24" y="604" width="1452" height="33" fill="#FAFBFA"/>
+<text x="56" y="625" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.2.1 三种基本结构与单入口单出口</text>
+<text x="350" y="625" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="625" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="625" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="1037.1" y="613" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="637" width="1452" height="33" fill="#FFFFFF"/>
+<text x="56" y="658" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.2.2 经典、扩展与修正的结构程序设计</text>
+<text x="350" y="658" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-22</text>
+<text x="405" y="658" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="658" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="1037.1" y="646" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="670" width="1452" height="33" fill="#FAFBFA"/>
+<text x="56" y="691" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.2.3 逐步细化与模块 PDL 编写</text>
+<text x="350" y="691" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="691" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="691" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="1081.9" y="679" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="703" width="1452" height="33" fill="#FFFFFF"/>
+<text x="56" y="724" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.2.4 程序流程图绘制与 V(G) 计算</text>
+<text x="350" y="724" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="724" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="724" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="1081.9" y="712" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="736" width="1452" height="33" fill="#F0F7F2"/>
+<rect x="24" y="736" width="3" height="33" fill="#2F7D5C"/>
+<text x="38" y="757" font-family="Microsoft YaHei" font-size="12.5" font-weight="700" fill="#14563F">10.3 人机界面设计</text>
+<text x="350" y="757" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="757" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="757" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1081.9" y="747" width="89.5" height="10" rx="2" fill="#14563F"/>
+<rect x="24" y="769" width="1452" height="33" fill="#FFFFFF"/>
+<text x="56" y="790" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.1 系统响应时间</text>
+<text x="350" y="790" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="790" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="790" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1081.9" y="778" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="802" width="1452" height="33" fill="#FAFBFA"/>
+<text x="56" y="823" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.2 用户帮助设施</text>
+<text x="350" y="823" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="823" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="823" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1081.9" y="811" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="835" width="1452" height="33" fill="#FFFFFF"/>
+<text x="56" y="856" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.3 出错信息处理</text>
+<text x="350" y="856" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="856" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="856" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1081.9" y="844" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="868" width="1452" height="33" fill="#FAFBFA"/>
+<text x="56" y="889" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.4 命令交互</text>
+<text x="350" y="889" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-23</text>
+<text x="405" y="889" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="889" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1081.9" y="877" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="901" width="1452" height="33" fill="#FFFFFF"/>
+<text x="56" y="922" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.5 一般交互指南</text>
+<text x="350" y="922" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-24</text>
+<text x="405" y="922" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="922" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1126.7" y="910" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="934" width="1452" height="33" fill="#FAFBFA"/>
+<text x="56" y="955" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.6 信息显示指南</text>
+<text x="350" y="955" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-24</text>
+<text x="405" y="955" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="955" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1126.7" y="943" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="967" width="1452" height="33" fill="#FFFFFF"/>
+<text x="56" y="988" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.7 数据输入指南</text>
+<text x="350" y="988" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-24</text>
+<text x="405" y="988" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="988" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1126.7" y="976" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="1000" width="1452" height="33" fill="#FAFBFA"/>
+<text x="56" y="1021" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.3.8 八屏原型与 7 项底栏核对</text>
+<text x="350" y="1021" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-24</text>
+<text x="405" y="1021" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="1021" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="1126.7" y="1009" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="1033" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="1054" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.4 数据、接口与异常详细设计</text>
+<text x="350" y="1054" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-24</text>
+<text x="405" y="1054" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="1054" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">方文锦</text>
+<rect x="1126.7" y="1042" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="1066" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="1087" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.5 详细设计报告编制</text>
+<text x="350" y="1087" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-25</text>
+<text x="405" y="1087" font-family="Consolas" font-size="10.5" fill="#5A6B61">2</text>
+<text x="445" y="1087" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="1171.4" y="1075" width="89.5" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="1099" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="1120" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.6 评审 PPT 与一致性核对</text>
+<text x="350" y="1120" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-26</text>
+<text x="405" y="1120" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="1120" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">陈智杰</text>
+<rect x="1216.2" y="1108" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="1132" width="1452" height="33" fill="#FAFBFA"/>
+<text x="38" y="1153" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">10.7 详细设计评审与基线发布</text>
+<text x="350" y="1153" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-26</text>
+<text x="405" y="1153" font-family="Consolas" font-size="10.5" fill="#5A6B61">1</text>
+<text x="445" y="1153" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41">双方</text>
+<rect x="1216.2" y="1141" width="44.8" height="14" rx="3" fill="#8cb6ce" fill-opacity="0.9"/>
+<rect x="24" y="1165" width="1452" height="33" fill="#FFFFFF"/>
+<text x="38" y="1186" font-family="Microsoft YaHei" font-size="11.6" font-weight="400" fill="#1C2A24">D2 详细设计基线</text>
+<text x="350" y="1186" font-family="Consolas" font-size="10.5" fill="#5A6B61">11-26</text>
+<text x="405" y="1186" font-family="Consolas" font-size="10.5" fill="#5A6B61">—</text>
+<text x="445" y="1186" font-family="Microsoft YaHei" font-size="10.2" fill="#3C4A41"></text>
+<path d="M1216.2 1175 l8 7 l-8 7 l-8 -7 z" fill="#14563F" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="1305.7" y1="114" x2="1305.7" y2="1198" stroke="#B3471F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="1271.7" y="1214" width="68" height="18" rx="3" fill="#B3471F"/>
+<text x="1305.7" y="1227" text-anchor="middle" font-family="Microsoft YaHei" font-size="10" fill="#FFFFFF">今天 11-28</text>
+<text x="24" y="1260" font-family="Microsoft YaHei" font-size="10.5" fill="#5A6B61">读图：阶段九 9.1–9.9 对应教材 5.1 九步；阶段十 10.2.1–10.2.4 为结构程序设计，10.3.1–10.3.8 为人机界面设计；D1/D2 为设计基线。</text>
+</svg>

@@ -1,0 +1,52 @@
+<Slide style={{ width:'1280px', height:'720px', padding:'60px', background:'#FFFFFF', fontFamily:'Microsoft YaHei', display:'flex', flexDirection:'column' }}>
+  <Box style={{ height:46, flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
+    <Box style={{ flexDirection:'row', alignItems:'baseline', gap:18 }}>
+      <Text style={{ fontSize:32, color:'#14563F', fontWeight:'bold', lineHeight:1.2 }}>结构程序设计：6.1 的落地</Text>
+      <Text style={{ fontSize:16, color:'#5A6B61', lineHeight:1.4 }}>2.1　三种基本结构 · 单入口单出口 · 经典/扩展/修正</Text>
+    </Box>
+    <Box style={{ flexDirection:'row', alignItems:'center', gap:12 }}>
+      <Text style={{ fontSize:14, color:'#5A6B61' }}>FTDMS · 总体设计与详细设计评审</Text>
+      <Image src="assets/logo_icon.png" style={{ width:36, height:36, objectFit:'contain' }} />
+    </Box>
+  </Box>
+  <Box style={{ height:1, background:'#CFD9D2', marginTop:8, marginBottom:12 }}></Box>
+  <Box style={{ height:462, flexDirection:'column', gap:10 }}>
+    <Box style={{ height:22, flexDirection:'row', alignItems:'center' }}>
+      <Text style={{ fontSize:13.5, color:'#1C2A24' }}>Dijkstra 1965 / Bohm 与 Jacopini 1966 / Mills 1972：只用顺序、选择、循环，就能实现任何单入口单出口的程序。</Text>
+    </Box>
+    <Box style={{ height:170, flexDirection:'row', gap:12 }}>
+      {[
+        ['顺序结构','A → B → C','语句按先后执行，无分支、无回跳'],
+        ['选择结构','条件? 是/否','if/switch；两条分支最终汇合到单出口'],
+        ['循环结构','条件? 循环体 ↺','for/while；循环变量单调推进，有明确上界'],
+      ].map(([t,s,d],i)=>(
+        <Box key={i} style={{ flex:1, background:'#F4F8F5', padding:'12px 16px', flexDirection:'column', gap:6 }}>
+          <Text style={{ fontSize:18, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Box style={{ height:50, flexDirection:'row', alignItems:'center', gap:8 }}>
+            <Text style={{ fontSize:13, color:'#14563F', fontWeight:'bold' }}>{s}</Text>
+          </Box>
+          <Text style={{ fontSize:11.5, color:'#5A6B61', lineHeight:1.4 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ height:140, flexDirection:'row', gap:12 }}>
+      {[
+        ['经典的结构程序设计','只用顺序、选择、循环三种基本结构；本项目所有 Service 方法均可用这三种结构表达。'],
+        ['扩展的结构程序设计','允许 DO-CASE 多分支与 DO-UNTIL 循环；餐次、状态、错误码用 switch/枚举映射。'],
+        ['修正的结构程序设计','允许有限制的转移（如提前 return）；禁止带标签 break/continue 与任意 GO TO。'],
+      ].map(([t,d],i)=>(
+        <Box key={i} style={{ flex:1, background:'#FFFFFF', border:'1px solid #CFD9D2', borderTop:'3px solid #14563F', padding:'12px 16px', flexDirection:'column', gap:6 }}>
+          <Text style={{ fontSize:16, color:'#14563F', fontWeight:'bold' }}>{t}</Text>
+          <Text style={{ fontSize:12, color:'#1C2A24', lineHeight:1.55 }}>{d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex:1, background:'#14563F', padding:'10px 18px', flexDirection:'row', alignItems:'center', gap:20 }}>
+      <Text style={{ fontSize:14, color:'#FFFFFF', fontWeight:'bold' }}>本项目四条硬规则</Text>
+      <Text style={{ fontSize:12, color:'#E8F1EB', lineHeight:1.5 }}>单入口单出口 · 嵌套 ≤3 层 · 循环有界 · 不用异常做正常流程；V(G) 最大 5。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height:50, marginTop:9, background:'#F4F8F5', flexDirection:'row', alignItems:'center', padding:'0 20px' }}>
+    <Text style={{ fontSize:16, color:'#1C2A24' }}>结构程序设计的价值不在形式，而在于让每个判定都有去向、每个循环都能终止、每个异常都有出口。</Text>
+  </Box>
+</Slide>
