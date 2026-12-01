@@ -1,0 +1,73 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.1.1　选择程序设计语言
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        语言选型是约束下的折中
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 24 }}>
+      <Box style={{ flexDirection: 'row', gap: 48, height: 415 }}>
+        <Box style={{ width: 420, flexDirection: 'column', gap: 20 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F766E' }}>
+            理想标准：语言本身够不够好
+          </Text>
+          {[
+            '有理想的模块化机制，可读性好的控制结构与数据结构',
+            '能让编译程序尽可能多地发现程序中的错误',
+            '有良好的独立编译机制',
+          ].map((t, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 18, fontFamily: 'Consolas', color: '#94A3B8', width: 22, lineHeight: 1.6 }}>0{i + 1}</Text>
+              <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
+            </Box>
+          ))}
+          <Box style={{ height: 1, background: '#E2E8F0', marginTop: 4 }} />
+          <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+            高级语言相对汇编：编码更容易、生产率提高数倍，程序易读、易测、易调试、易维护。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F766E' }}>
+            实用标准：工程给不给得起
+          </Text>
+          <Box style={{ flexDirection: 'column', gap: 10 }}>
+            {[
+              ['系统用户的要求', '客户指定了技术栈就不必再论证'],
+              ['可以使用的编译程序', '目标平台上有无成熟编译器'],
+              ['可以得到的软件工具', '调试、测试、构建工具是否齐备'],
+              ['工程规模', '规模越大越依赖语言的模块化能力'],
+              ['程序员的知识', '学习成本直接换算成工期风险'],
+              ['软件可移植性要求', '要不要跨平台交付'],
+              ['软件的应用领域', '实时、数值计算、Web 后端各有偏好'],
+            ].map((row, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A', width: 168, lineHeight: 1.5 }}>{row[0]}</Text>
+                <Text style={{ fontSize: 18, color: '#94A3B8', lineHeight: 1.5, flex: 1 }}>{row[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF' }}>
+          本项目的选择：Java 17 + Spring Boot 3.3.5 —— 七条实用标准里，可移植性、工具链、团队知识、应用领域四条同时成立。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>04 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

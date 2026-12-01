@@ -1,0 +1,93 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        案例 · 1 / 4　被测单元
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        案例：一段真实的"改克重"分支
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 12 }}>
+      <Box style={{ flexDirection: 'row', gap: 36, height: 436 }}>
+        <CodeBlock
+          width={676}
+          fontSize={12}
+          language='java'
+          theme='github-light'
+          macHeader={false}
+          code={`// DietService.update() 节选：只改克重时才重算四项快照
+if (req.grams() != null
+        && req.grams().compareTo(old) != 0) {          // D1
+    requireGrams(req.grams());                        // S1
+    record.setSnapshotKcal(rescale(kcal, old, g));    // S2
+    record.setSnapshotProteinG(rescale(pro, old, g)); // S3
+    record.setSnapshotCarbG(rescale(carb, old, g));   // S4
+    record.setSnapshotFatG(rescale(fat, old, g));     // S5
+    record.setGrams(g);                               // S6
+}
+repo.save(record);                                    // S7
+log.info("修改饮食记录 userId={} id={}", userId, id); // S8
+return toWriteResponse(saved);                        // S9
+// requireGrams()：克重区间校验
+if (grams == null) throw param("摄入克重不能为空");    // D2, S10
+if (grams.compareTo(ONE) < 0
+        || grams.compareTo(MAX) > 0)                  // D3
+    throw new BizException(GRAMS_OUT_OF_RANGE);       // S11`}
+        />
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>先把"分子分母"数清楚</Text>
+          <Box style={{ flexDirection: 'row', gap: 24 }}>
+            <Box style={{ flexDirection: 'column' }}>
+              <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>11</Text>
+              <Text style={{ fontSize: 11, color: '#94A3B8' }}>条语句</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column' }}>
+              <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>3</Text>
+              <Text style={{ fontSize: 11, color: '#94A3B8' }}>个判定</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column' }}>
+              <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#14B8A6', lineHeight: 1.2 }}>5</Text>
+              <Text style={{ fontSize: 11, color: '#94A3B8' }}>个条件</Text>
+            </Box>
+          </Box>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Box style={{ flexDirection: 'column', gap: 5 }}>
+            {[
+              ['c1', 'req.grams() != null（本次要改克重）'],
+              ['c2', '新克重 ≠ 原克重（compareTo）'],
+              ['c3', '内部：grams == null'],
+              ['c4', '内部：grams < 1 g'],
+              ['c5', '内部：grams > 2000 g'],
+            ].map((r, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 10 }}>
+                <Text style={{ fontSize: 14, fontFamily: 'Consolas', color: '#14B8A6', width: 22 }}>{r[0]}</Text>
+                <Text style={{ fontSize: 14, color: '#475569', flex: 1, lineHeight: 1.4 }}>{r[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Text style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.5 }}>
+            选它的理由：一个请求里既有正常分支、又有两道异常出口，还跨了 Service 与工具类两层，是我们改得最频繁的一段代码。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16, border: { left: { width: 2, color: '#14B8A6' } }, paddingLeft: 16 }}>
+        <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.5, fontWeight: 'bold' }}>
+          先猜一个：这段代码能做到 100% 语句覆盖吗？—— 下一页给答案，答案是"不能"。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>20 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

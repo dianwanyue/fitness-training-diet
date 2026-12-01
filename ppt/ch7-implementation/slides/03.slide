@@ -1,0 +1,28 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'flex-end', height: 30 }}>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 0 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginBottom: 18 }}>
+        <Box style={{ width: 4, height: 26, background: '#F97316' }} />
+        <Text style={{ fontSize: 13, color: '#0EA5E9', letterSpacing: 2 }}>PART ONE　·　7.1 – 7.2</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 32 }}>
+        <Text style={{ fontSize: 96, fontWeight: 'bold', color: '#E2E8F0', lineHeight: 1 }}>
+          01
+        </Text>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.25 }}>
+          编码与测试基础
+        </Text>
+      </Box>
+      <Box style={{ width: 1160, height: 1, background: '#E2E8F0', marginTop: 32, marginBottom: 26 }} />
+      <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.7 }}>
+        实现阶段只做两件事：把设计写成程序，再用尽可能少的用例把程序里的错误逼出来。这一部分先立规矩，再谈方法。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 30 }} />
+  </Box>
+</Slide>

@@ -1,0 +1,72 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.8.1 – 7.8.2　调试
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        调试不是测试，它是把症状追成原因
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      <Box style={{ flexDirection: 'row', gap: 48, height: 400 }}>
+        <Box style={{ width: 520, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+            测试发现"实际结果 ≠ 预期结果"，这个不一致就是<Text style={{ fontWeight: 'bold', color: '#0F172A' }}>症状</Text>；调试（纠错）负责把症状变成原因，再改掉它。它出现在成功测试之后。
+          </Text>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, background: '#F1F5F9', padding: '12px 16px' }}>
+            <Text style={{ fontSize: 16, fontFamily: 'Consolas', color: '#0F172A' }}>症状 → 假设原因 → 设计用例验证 → 改正</Text>
+            <Text style={{ fontSize: 11, color: '#94A3B8' }}>循环</Text>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#94A3B8', lineHeight: 1.5 }}>
+            两条出口：找到原因并改正；没找到就猜一个原因、再验证，直到找到。
+          </Text>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0F172A' }}>为什么难（教材列的八条，取三条）</Text>
+          {[
+            '症状与原因可能在程序中相距很远，紧耦合的结构会加重这一点',
+            '改掉另一个错误后，这个症状可能暂时消失',
+            '症状未必由错误引起，例如舍入误差、定时问题',
+          ].map((t, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 15, color: '#14B8A6', width: 12, lineHeight: 1.5 }}>·</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5, flex: 1 }}>{t}</Text>
+            </Box>
+          ))}
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>三条排查路线怎么选</Text>
+          {[
+            ['蛮干法', '印内存、开跟踪、到处加输出，指望撞见线索 —— 最低效，其他都失败时才用'],
+            ['回溯法', '从症状处沿控制流人工往回追源码 —— 只适合小程序，规模一大路径就爆'],
+            ['原因排除法', '对分查找注入正确值缩范围、归纳从现象推结论、演绎列尽原因再逐个排除 —— 有明确假设时最有效'],
+          ].map((r, i) => (
+            <Box key={i} style={{ flexDirection: 'column', gap: 4, paddingBottom: 12, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+              <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.3 }}>{r[0]}</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5 }}>{r[1]}</Text>
+            </Box>
+          ))}
+          <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.5 }}>
+            例子：AI 摘要的"有效天数"算少了。先怀疑 SQL 去重（猜错），改用对分：在统计入口打印 validDays，发现"饮食∪训练∪体重"的并集被写成了交集。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.5, fontWeight: 'bold' }}>
+        调试的产出不只是补丁，还应该有一条"为什么之前没测到它" —— 这条才决定下次要不要补用例。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>27 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

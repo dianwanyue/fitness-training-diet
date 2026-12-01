@@ -1,0 +1,58 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.6　白盒测试技术
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        穷举不可能，所以覆盖率是一条停止规则
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 56 }}>
+      <Box style={{ width: 400, flexDirection: 'column', justifyContent: 'center', gap: 10 }}>
+        <Text style={{ fontSize: 108, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#14B8A6', lineHeight: 1 }}>
+          1024
+        </Text>
+        <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.5 }}>
+          10 个判定串起来的路径条数（2¹⁰）
+        </Text>
+        <Text style={{ fontSize: 16, color: '#94A3B8', lineHeight: 1.6 }}>
+          只要出现一个循环，路径数就趋于无穷；真实的业务方法轻易就有十几个判定。
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 18, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.65 }}>
+          白盒测试按程序内部逻辑设计用例，检查主要执行通路是否都按预定要求工作。既然不可能走遍所有路径，就只能选"最有效"的那部分数据 —— 用什么标准来判断"够不够"，就是逻辑覆盖要回答的问题。
+        </Text>
+        <Box style={{ height: 1, background: '#E2E8F0' }} />
+        <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'baseline' }}>
+          <Text style={{ fontSize: 16, color: '#94A3B8', width: 88 }}>测试用例</Text>
+          <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.6 }}>
+            测试数据 ＋ 预期输出。不同的测试数据发现错误的能力差别很大。
+          </Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'baseline' }}>
+          <Text style={{ fontSize: 16, color: '#94A3B8', width: 88 }}>覆盖率</Text>
+          <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.6 }}>
+            已覆盖项 ÷ 应覆盖项。换一条覆盖准则，就是换一个分母。
+          </Text>
+        </Box>
+        <Box style={{ height: 1, background: '#E2E8F0' }} />
+        <Text style={{ fontSize: 20, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+          覆盖率不能证明程序对，它只告诉你：还有哪些地方一次都没走进去。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>15 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

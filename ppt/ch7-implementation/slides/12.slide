@@ -1,0 +1,93 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.4.1 – 7.4.4　集成测试
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        先选组装策略，再谈回归
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      <Table
+        style={{ width: 1160, height: 252 }}
+        defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '策略', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '怎么组装', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '要写的辅助模块', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '优点', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '代价', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: '自顶向下', textStyle: { bold: true, color: '#0F172A' } },
+            '从主控模块起，沿控制层次向下：深度优先（先打通一条主控通路）或广度优先（逐层横推），每次用一个真实模块换掉一个存根',
+            '存根程序',
+            '早期就能验证主要控制与关键抉择，不需要驱动',
+            '低层关键模块的错误发现得晚，早期难以展开人力',
+          ],
+          [
+            { text: '自底向上', textStyle: { bold: true, color: '#0F172A' } },
+            '从最底层的"原子模块"起：先组成实现某个子功能的族，用驱动测，再去掉驱动向上合并',
+            '驱动程序',
+            '下层功能总是齐备，不需要存根',
+            '主控逻辑要到最后一刻才被验证',
+          ],
+          [
+            { text: '混合（三明治）', textStyle: { bold: true, color: '#0F172A' } },
+            '上层用自顶向下，下层用自底向上，在中间会合',
+            '驱动 + 存根',
+            '关键模块较多时，是最实用的折衷',
+            '两套辅助模块都要维护',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Box style={{ width: 320, flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>回归测试：改一处，验一片</Text>
+          <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5 }}>
+            每接进一个模块，就会出现新的数据流路径、新的 I/O 与控制逻辑；回归测试就是重跑已做测试的一个子集，确认没带来非预期副作用。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'row', gap: 24 }}>
+          {[
+            ['代表性用例', '覆盖全部主要功能，保证没把大盘弄崩'],
+            ['受影响的附加测试', '专门针对可能被本次修改波及的功能'],
+            ['被改成分的测试', '针对刚改过的那段代码本身'],
+          ].map((it, i) => (
+            <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+              <Text style={{ fontSize: 15, fontFamily: 'Consolas', color: '#14B8A6' }}>{`0${i + 1}`}</Text>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{it[0]}</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5 }}>{it[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Text style={{ fontSize: 17, color: '#0F172A', lineHeight: 1.6 }}>
+        我们的做法：饮食 / 训练 / 统计 / AI 四条子系统自底向上组装，用 H2 起全栈；改快照口径那次回归跑了 37 + 54 个用例。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>12 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

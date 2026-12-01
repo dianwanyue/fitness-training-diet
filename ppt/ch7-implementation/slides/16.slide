@@ -1,0 +1,104 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.6.1　逻辑覆盖之一　① 语句覆盖
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        语句覆盖：每条语句至少执行一次
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 48 }}>
+      <Box style={{ width: 330, flexDirection: 'column', gap: 12 }}>
+        <svg width={316} height={402} viewBox='0 0 320 460'>
+          <circle cx='160' cy='16' r='10' fill='#0F172A' />
+          <text x='176' y='21' fontSize='13' fill='#475569'>s</text>
+
+          <polygon points='160,44 258,84 160,124 62,84' fill='#0F172A' stroke='#0F172A' strokeWidth='1' />
+          <text x='160' y='89' fontSize='12' fill='#FFFFFF' textAnchor='middle'>A&gt;1 且 B=0</text>
+
+          <rect x='85' y='154' width='150' height='44' fill='#FFFFFF' stroke='#14B8A6' strokeWidth='2' />
+          <text x='160' y='181' fontSize='13' fill='#0F172A' textAnchor='middle'>X = X / A</text>
+
+          <polygon points='160,224 268,270 160,316 52,270' fill='#0F172A' stroke='#0F172A' strokeWidth='1' />
+          <text x='160' y='275' fontSize='12' fill='#FFFFFF' textAnchor='middle'>A=2 或 X&gt;1</text>
+
+          <rect x='85' y='352' width='150' height='44' fill='#FFFFFF' stroke='#14B8A6' strokeWidth='2' />
+          <text x='160' y='379' fontSize='13' fill='#0F172A' textAnchor='middle'>X = X + 1</text>
+
+          <circle cx='160' cy='436' r='11' fill='#0F172A' />
+          <text x='177' y='441' fontSize='13' fill='#475569'>d</text>
+
+          <path d='M160 26 L160 40' stroke='#14B8A6' strokeWidth='2' />
+          <path d='M156 36 L160 44 L164 36' fill='none' stroke='#14B8A6' strokeWidth='2' />
+
+          <path d='M160 124 L160 150' stroke='#14B8A6' strokeWidth='2' />
+          <path d='M156 146 L160 154 L164 146' fill='none' stroke='#14B8A6' strokeWidth='2' />
+          <text x='168' y='142' fontSize='12' fill='#14B8A6'>真</text>
+
+          <path d='M160 198 L160 220' stroke='#14B8A6' strokeWidth='2' />
+          <path d='M156 216 L160 224 L164 216' fill='none' stroke='#14B8A6' strokeWidth='2' />
+
+          <path d='M258 84 L296 84 L296 270 L274 270' fill='#94A3B8' stroke='#94A3B8' strokeWidth='1.5' />
+          <path d='M278 266 L270 270 L278 274' fill='none' stroke='#94A3B8' strokeWidth='1.5' />
+          <text x='256' y='76' fontSize='12' fill='#94A3B8'>假</text>
+
+          <path d='M160 316 L160 348' stroke='#14B8A6' strokeWidth='2' />
+          <path d='M156 344 L160 352 L164 344' fill='none' stroke='#14B8A6' strokeWidth='2' />
+          <text x='168' y='338' fontSize='12' fill='#14B8A6'>真</text>
+
+          <path d='M160 396 L160 421' stroke='#14B8A6' strokeWidth='2' />
+          <path d='M156 417 L160 425 L164 417' fill='none' stroke='#14B8A6' strokeWidth='2' />
+
+          <path d='M52 270 L20 270 L20 436 L145 436' fill='#94A3B8' stroke='#94A3B8' strokeWidth='1.5' />
+          <path d='M149 432 L141 436 L149 440' fill='none' stroke='#94A3B8' strokeWidth='1.5' />
+          <text x='24' y='258' fontSize='12' fill='#94A3B8'>假</text>
+        </svg>
+        <Text style={{ fontSize: 15, color: '#94A3B8', lineHeight: 1.5 }}>
+          教材例：两个判定、两条语句，共 4 条路径（sacbed / sacbd / sabed / sabd）
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.65 }}>
+          选择足够多的测试数据，使被测程序中<Text style={{ fontWeight: 'bold', color: '#0F172A' }}>每个语句至少执行一次</Text>。
+        </Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, background: '#F1F5F9', padding: '12px 18px' }}>
+          <Text style={{ fontSize: 15, color: '#94A3B8' }}>一组数据即可</Text>
+          <Text style={{ fontSize: 17, fontFamily: 'Consolas', color: '#0F172A' }}>A=2, B=0, X=4</Text>
+          <Text style={{ fontSize: 15, color: '#14B8A6' }}>→ 路径 sacbed</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 40 }}>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 15, color: '#94A3B8' }}>语句覆盖率</Text>
+            <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#0F172A' }}>2 / 2 = 100%</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 15, color: '#94A3B8' }}>路径覆盖率</Text>
+            <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#14B8A6' }}>1 / 4 = 25%</Text>
+          </Box>
+        </Box>
+        <Box style={{ height: 1, background: '#E2E8F0' }} />
+        <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+          弱点一：两个判定都只测到"真"，条件为假时处理错了发现不了。
+        </Text>
+        <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+          弱点二：只关心判定表达式的值，不分别验证每个条件 —— 把 AND 误写成 OR、把 X&gt;1 误写成 X&lt;1，这组数据都查不出来。
+        </Text>
+        <Text style={{ fontSize: 19, color: '#0F172A', lineHeight: 1.5, fontWeight: 'bold' }}>
+          所以教材的结论是：语句覆盖是很弱的逻辑覆盖标准。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>16 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

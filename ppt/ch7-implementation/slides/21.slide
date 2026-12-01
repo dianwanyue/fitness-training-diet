@@ -1,0 +1,91 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        案例 · 2 / 4　语句覆盖与判定覆盖
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        三组数据，覆盖率到顶了
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.55 }}>
+        原克重固定为 200 g，只改克重、不改餐次。按"正常改 / 不改 / 越界"三种意图各取一组：
+      </Text>
+
+      <Table
+        style={{ width: 1160, height: 196 }}
+        defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '用例', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '克重 原 → 新', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '执行到的语句', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'D1', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'D2', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'D3', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '预期结果', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: 'T1', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '200 → 150', 'S1 … S9', '真', '假', '假', '保存成功，四项快照按 150/200 等比缩放',
+          ],
+          [
+            { text: 'T2', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '200 → 200', 'S7 S8 S9', '假', '—', '—', '不重算，直接保存原记录',
+          ],
+          [
+            { text: 'T3', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '200 → 0.5', 'S1、S11', '真', '假', '真', '返回 4001，提示克重需在 1–2000 g',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Box style={{ width: 400, flexDirection: 'row', gap: 32 }}>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 15, color: '#94A3B8' }}>语句覆盖率</Text>
+            <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0F172A' }}>10 / 11</Text>
+            <Text style={{ fontSize: 16, color: '#14B8A6' }}>= 90.9%</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 15, color: '#94A3B8' }}>判定覆盖率</Text>
+            <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0F172A' }}>5 / 6</Text>
+            <Text style={{ fontSize: 16, color: '#14B8A6' }}>= 83.3%</Text>
+          </Box>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+            S10（"克重不能为空"的抛错）永远走不到：D1 里已经要求 grams 不为 null，进到 requireGrams 时 c3 必然为假。
+          </Text>
+          <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.5, fontWeight: 'bold' }}>
+            所以 90.9% 和 83.3% 不是"测得不够"，而是这段代码的可达上限。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.55 }}>
+        注意：语句的分母是 11 条语句，判定的分母是 6 个判定结果，条件的分母是 10 个条件结果 —— 三个百分比之间<Text style={{ fontWeight: 'bold', color: '#0F172A' }}>不可横向比较</Text>，只能各自和上限比。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>21 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

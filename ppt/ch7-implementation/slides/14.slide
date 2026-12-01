@@ -1,0 +1,28 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#0B1220', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'flex-end', height: 30 }}>
+      <Image src='assets/logo-mark-inv.png' style={{ width: 30, height: 30 }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 0 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginBottom: 18 }}>
+        <Box style={{ width: 4, height: 26, background: '#F97316' }} />
+        <Text style={{ fontSize: 13, color: '#0EA5E9', letterSpacing: 2 }}>PART THREE　·　7.6　·　本次重点</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 32 }}>
+        <Text style={{ fontSize: 96, fontWeight: 'bold', color: 'rgba(255,255,255,0.10)', lineHeight: 1 }}>
+          03
+        </Text>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25 }}>
+          白盒测试与逻辑覆盖
+        </Text>
+      </Box>
+      <Box style={{ width: 1160, height: 1, background: 'rgba(255,255,255,0.16)', marginTop: 32, marginBottom: 26 }} />
+      <Text style={{ fontSize: 17, color: '#CBD5E1', lineHeight: 1.7 }}>
+        7.6.1「逻辑覆盖之一」是 G13 的侧重点：先用教材例讲清四种覆盖的定义与用例，再把它们算到本项目一段真实代码上。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 30 }} />
+  </Box>
+</Slide>

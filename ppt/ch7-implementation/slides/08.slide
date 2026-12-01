@@ -1,0 +1,85 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.2.5　测试阶段的信息流
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        测试的输出不是"通过"，是可比对的结果
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 40 }}>
+      <Box style={{ width: 610, flexDirection: 'column', gap: 12 }}>
+        <svg width={610} height={392} viewBox='0 0 640 400'>
+          <rect x='10' y='20' width='200' height='84' fill='#F1F5F9' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='24' y='44' fontSize='14' fontWeight='bold' fill='#0F172A'>软件配置</text>
+          <text x='24' y='66' fontSize='12' fill='#475569'>需求说明书 / 设计说明书</text>
+          <text x='24' y='86' fontSize='12' fill='#475569'>源程序清单</text>
+
+          <rect x='10' y='122' width='200' height='84' fill='#F1F5F9' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='24' y='146' fontSize='14' fontWeight='bold' fill='#0F172A'>测试配置</text>
+          <text x='24' y='168' fontSize='12' fill='#475569'>测试计划</text>
+          <text x='24' y='188' fontSize='12' fill='#475569'>测试方案＝用例＋预期输出</text>
+
+          <rect x='300' y='62' width='180' height='80' fill='#0F172A' />
+          <text x='390' y='98' fontSize='15' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>执行测试</text>
+          <text x='390' y='120' fontSize='12' fill='#94A3B8' textAnchor='middle'>按测试方案跑程序</text>
+
+          <rect x='300' y='182' width='180' height='62' fill='#FFFFFF' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='390' y='218' fontSize='14' fill='#0F172A' textAnchor='middle'>实际结果</text>
+
+          <rect x='300' y='288' width='180' height='62' fill='#FFFFFF' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='390' y='324' fontSize='14' fill='#0F172A' textAnchor='middle'>与预期结果比较</text>
+
+          <rect x='520' y='288' width='110' height='62' fill='#FFFFFF' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='575' y='316' fontSize='13' fill='#0F172A' textAnchor='middle'>不一致</text>
+          <text x='575' y='334' fontSize='13' fill='#0F172A' textAnchor='middle'>→ 调试</text>
+
+          <path d='M210 62 L260 62 L260 102 L294 102' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M210 164 L260 164 L260 102' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M290 102 L300 102 L296 98 M300 102 L296 106' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M390 142 L390 176' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M386 172 L390 180 L394 172' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M390 244 L390 282' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M386 278 L390 286 L394 278' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M480 319 L514 319' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M510 315 L518 319 L510 323' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+
+          <path d='M575 288 L575 28 L390 28 L390 56' fill='none' stroke='#14B8A6' strokeWidth='1.2' strokeDasharray='5 4' />
+          <path d='M386 52 L390 60 L394 52' fill='none' stroke='#14B8A6' strokeWidth='1.2' />
+          <text x='480' y='20' fontSize='12' fill='#14B8A6'>改错后回归重测</text>
+        </svg>
+        <Text style={{ fontSize: 15, color: '#94A3B8', lineHeight: 1.5 }}>
+          测试配置本身是软件配置的一个子集；最终交付的软件配置还应包含测试的实际结果与调试记录。
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>结果拿到手，三种判读</Text>
+        {[
+          ['严重错误频出', '要求改设计的错误一再出现，说明质量与可靠性都可疑，应进一步仔细测试。'],
+          ['功能正常、错误易改', '仍是两种可能：可靠性确实可接受，或测试尚不足以暴露严重错误。'],
+          ['一个错误都没发现', '大概率是测试配置思考不充分，不能暴露潜藏的错误 —— 这比测出错更危险。'],
+        ].map((row, i) => (
+          <Box key={i} style={{ flexDirection: 'column', gap: 6, paddingBottom: 16, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{row[0]}</Text>
+            <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.55 }}>{row[1]}</Text>
+          </Box>
+        ))}
+        <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+          这就是软件可靠性模型的入口：用已发现的错误率，去估计还没被发现的错误还有多少。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>08 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

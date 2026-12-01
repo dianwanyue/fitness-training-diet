@@ -1,0 +1,69 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.6.2　控制结构测试
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        用环形复杂度决定"测几条路径"
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 52 }}>
+      <Box style={{ width: 560, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>基本路径测试（McCabe）四步</Text>
+        {[
+          ['①', '画流图', '按过程设计结果把 PDL 语句编号，映射成流图 —— 结点是语句，边是控制流。'],
+          ['②', '算环形复杂度', '它定量度量逻辑复杂性，同时就是独立路径的条数，也是"至少测几次"的上界。'],
+          ['③', '取独立路径基本集', '独立路径指至少引入一条此前未用过的边的路径。'],
+          ['④', '为每条路径设计用例', '关键是给判定结点设好条件，让这条路径真的能被执行。'],
+        ].map((r, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+            <Text style={{ fontSize: 20, color: '#14B8A6', width: 22, lineHeight: 1.4 }}>{r[0]}</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+              <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{r[1]}</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5 }}>{r[2]}</Text>
+            </Box>
+          </Box>
+        ))}
+        <Text style={{ fontSize: 16, color: '#94A3B8', lineHeight: 1.5 }}>
+          教材的求平均值过程：环形复杂度 6，得到 6 条独立路径；其中路径 1 和 3 无法独立测试，必须搭在路径 4/5/6 里一起走。
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 18 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 16 }}>
+          <Text style={{ fontSize: 72, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#14B8A6', lineHeight: 1 }}>6</Text>
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.5, flex: 1 }}>
+            环形复杂度 = 独立路径条数 = 至少 6 个用例，才能保证每条语句都被执行一次。
+          </Text>
+        </Box>
+        <Box style={{ height: 1, background: '#E2E8F0' }} />
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A' }}>条件测试</Text>
+          <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.55 }}>
+            专门检查模块里的逻辑条件。条件出错只可能是某一种成分错：布尔算符、布尔变量、布尔括弧、关系算符、算术表达式。BRO 测试用"条件约束"来保证能发现分支错与关系算符错。
+          </Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A' }}>循环测试</Text>
+          <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.55 }}>
+            简单循环测五种：跳过、一次、两次、m 次（m&lt;n−1）、n−1 / n / n+1 次。嵌套循环按 Beizer 的办法由内向外测；串接循环先判断两个循环是否独立。
+          </Text>
+        </Box>
+        <Text style={{ fontSize: 16, color: '#0F172A', lineHeight: 1.5, fontWeight: 'bold' }}>
+          我们拿环形复杂度当"方法该不该拆"的门禁：超过 10 就拆，比事后补用例便宜。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>24 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

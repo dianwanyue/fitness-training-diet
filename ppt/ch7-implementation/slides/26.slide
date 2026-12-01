@@ -1,0 +1,71 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.7.1 – 7.7.3　黑盒测试技术
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        黑盒：把输入空间切成能管的几块
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
+      <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.55 }}>
+        黑盒不看结构，只在接口上验证功能。要回答的还是那六个问题：功能是否有效、哪些输入是好用例、对哪些值特别敏感、数据类的边界在哪、能承受多大与多快、输入的特定组合会怎样。
+      </Text>
+
+      <Table
+        style={{ width: 1160, height: 300 }}
+        defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '方法', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '核心动作', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'FTDMS 里的用例', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: '等价划分', textStyle: { bold: true, color: '#0F172A' } },
+            '输入域切成有效 / 无效等价类，每类取一个代表值。两步走：先让一个用例尽量覆盖多个未覆盖的有效类；再让每个用例只覆盖一个未覆盖的无效类',
+            '克重：有效 1–2000 取 150 g；无效小于 1 取 0 g、大于 2000 取 2500 g；食物编号不存在返回 1004',
+          ],
+          [
+            { text: '边界值分析', textStyle: { bold: true, color: '#0F172A' } },
+            '取刚等于、刚刚小于、刚刚大于边界的数据。经验表明边界附近最容易出错，通常与等价划分联合使用',
+            '克重 0.99 / 1 / 2000 / 2000.01 g；日期 今天−365 与 今天+7；区间查询跨度 366 与 367 天',
+          ],
+          [
+            { text: '错误推测', textStyle: { bold: true, color: '#0F172A' } },
+            '靠直觉与经验列出"容易出错的情况"。已发现错误多的程序段要重点再测 —— 缺陷是扎堆的',
+            '2026-02-30 这种"格式对、日子不存在"；1.0 与 1.00 的精度；连点两次提交造成的重复记录',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.55, flex: 1 }}>
+          白盒查"写得对不对"，黑盒查"要的对不对"。黑盒能发现功能遗漏、界面错误、数据结构与数据库访问错误、性能错误、初始化与终止错误 —— 这些恰恰是白盒看不见的。
+        </Text>
+        <Text style={{ fontSize: 16, color: '#94A3B8', width: 300, lineHeight: 1.5 }}>
+          缺陷扎堆有数据：IBM OS/370 上 47% 的错误只与 4% 的模块有关。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>26 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

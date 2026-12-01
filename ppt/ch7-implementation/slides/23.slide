@@ -1,0 +1,54 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#0B1220', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          案例 · 4 / 4　这段代码留给我们的四件事
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.2 }}>
+          覆盖率可以被设计出来，缺陷不行
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark-inv.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 56 }}>
+      <Box style={{ width: 380, flexDirection: 'column', gap: 12, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 88, fontWeight: 'bold', color: '#2DD4BF', lineHeight: 1 }}>
+          90.9%
+        </Text>
+        <Text style={{ fontSize: 17, color: '#E2E8F0', lineHeight: 1.55 }}>
+          这段代码的语句覆盖率上限。<br />不是测得不够，是 S10 那行防御性代码在调用链上不可达。
+        </Text>
+        <Text style={{ fontSize: 14, color: '#94A3B8', lineHeight: 1.55 }}>
+          结论：先确认可达上限，再谈百分比；对着一个永远到不了的 100% 加班，是把测试做成了表演。
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', gap: 18 }}>
+        {[
+          ['01', '短路求值决定了用例怎么排', '「||」 只在 c4 为假时才求值 c5。要让每个条件都取到真，必须专门构造"只让后半个条件为真"的数据（T4：2500 g），否则条件覆盖率会虚高。'],
+          ['02', '一个比较方法决定了用例是否有效', '判断"克重改没改"用的是 compareTo：1.0 与 1.00 视为相等。若换成 equals，T2 会被误判为"改过"，触发一次不该发生的快照重算。'],
+          ['03', '条件覆盖管不到边界值', '1 g 与 2000 g（刚好等于、应当通过）四种条件覆盖都没有要求测。这类 off-by-one 要留给 7.7.2 的边界值分析。'],
+        ].map((r, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 18, alignItems: 'flex-start', paddingBottom: 16, border: { bottom: { width: 1, color: 'rgba(255,255,255,0.14)' } } }}>
+            <Text style={{ fontSize: 14, fontFamily: 'Consolas', color: '#0EA5E9', width: 26, lineHeight: 1.5 }}>{r[0]}</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 5 }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.35 }}>{r[1]}</Text>
+              <Text style={{ fontSize: 15, color: '#CBD5E1', lineHeight: 1.55 }}>{r[2]}</Text>
+            </Box>
+          </Box>
+        ))}
+        <Text style={{ fontSize: 16, color: '#2DD4BF', lineHeight: 1.5, fontWeight: 'bold' }}>
+          JaCoCo 能把这四个数字变成 CI 门禁 —— 但门禁只防"没测到"，防不了"测错了"。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>23 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

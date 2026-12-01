@@ -1,0 +1,69 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.2.3 – 7.2.4　测试方法与测试步骤
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        两类方法，五个步骤，错误越测越"贵"
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 22 }}>
+      <Box style={{ flexDirection: 'row', gap: 48, height: 138 }}>
+        <Box style={{ width: 556, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A' }}>
+            黑盒测试（功能测试）
+          </Text>
+          <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+            把程序当黑盒子，不看内部结构；只在程序接口上验证：功能是否符合规格、输入输出是否正确、外部信息（数据库、文件）是否保持完整。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A' }}>
+            白盒测试（结构测试）
+          </Text>
+          <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+            把程序当透明盒子，完全知道结构与算法；按内部逻辑设计用例，检查每条主要执行通路是否都按预定要求正确工作。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 0, height: 232 }}>
+        {[
+          ['01', '模块测试', '以模块为单元，主要暴露编码与详细设计错误'],
+          ['02', '子系统测试', '模块拼成子系统，重点是接口与通信'],
+          ['03', '系统测试', '装成完整系统，暴露设计错误甚至需求错误'],
+          ['04', '验收测试', '用户用真实数据验，暴露需求说明书里的错'],
+          ['05', '平行运行', '新旧系统并行跑，比结果、练用户、压性能'],
+        ].map((it, i) => (
+          <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+            <Box style={{ flex: 1, height: 232, flexDirection: 'column', justifyContent: 'space-between', paddingTop: 8 }}>
+              <Text style={{ fontSize: 15, fontFamily: 'Consolas', color: '#14B8A6' }}>{it[0]}</Text>
+              <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.3 }}>{it[1]}</Text>
+              <Box style={{ height: 1, background: '#E2E8F0', width: '80%' }} />
+              <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.55 }}>{it[2]}</Text>
+            </Box>
+            {i < 4 ? (
+              <Text style={{ fontSize: 20, color: '#94A3B8', width: 24, textAlign: 'center' }}>›</Text>
+            ) : null}
+          </Box>
+        ))}
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.6 }}>
+        子系统测试 + 系统测试 合称<Text style={{ fontWeight: 'bold' }}> 集成测试</Text>；越往后，一个错误要回退的文档层级越深，改起来越贵 —— 这是"测试要早"的经济学理由。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>07 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

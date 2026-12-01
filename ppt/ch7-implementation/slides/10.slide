@@ -1,0 +1,77 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.3.1　测试重点
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        单元测试查的是模块内部的五个面
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 20 }}>
+      <Table
+        style={{ width: 1160, height: 386 }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '测试重点', textStyle: { bold: true, color: '#FFFFFF', fontSize: 16 }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '教材要求逐项检查什么', textStyle: { bold: true, color: '#FFFFFF', fontSize: 16 }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'FTDMS 里的一个例子', textStyle: { bold: true, color: '#FFFFFF', fontSize: 16 }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: '模块接口', textStyle: { bold: true, color: '#0F172A' } },
+            '参数的数目、次序、属性或单位与变元是否一致；是否修改了只作输入用的变元；全局变量在各模块的定义与用法是否一致',
+            '饮食记录的餐次、克重、食物编号三个入参：克重（g）与热量（kcal）单位混用，是最容易沉默出错的地方',
+          ],
+          [
+            { text: '局部数据结构', textStyle: { bold: true, color: '#0F172A' } },
+            '数据说明、初始化、默认值是否正确 —— 它是模块内最常见的错误来源',
+            '四项营养快照未赋值即参与求和；BigDecimal 变量为 null 引发空指针',
+          ],
+          [
+            { text: '重要的执行通路', textStyle: { bold: true, color: '#0F172A' } },
+            '选最有代表性、最可能发现错误的通路；查错误的计算、不正确的比较、不适当的控制流',
+            '「改克重」分支：条件判断 + 按原快照比例重算四项营养值（第 20–22 页整段都在测它）',
+          ],
+          [
+            { text: '出错处理通路', textStyle: { bold: true, color: '#0F172A' } },
+            '错误描述是否可理解；记录的错误是否与实际相符；是否在处理前就被系统干预；处理是否正确、信息是否足以定位',
+            '克重越界用独立错误码 4001（不走通用的 1001），前端据此把提示挂到克重输入框，而不是弹一个笼统的失败',
+          ],
+          [
+            { text: '边界条件', textStyle: { bold: true, color: '#0F172A' } },
+            '刚好小于、刚好等于、刚好大于最大值或最小值的数据 —— 软件常常在边界上失效',
+            '克重 0.99 / 1 / 2000 / 2000.01；日期 今天−365、今天+7 两个边界',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 32, alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.6, flex: 1 }}>
+          五条里第 3、5 条最吃用例设计能力：通路要选得准，边界要找得到 —— 这正是白盒测试要解决的问题。
+        </Text>
+        <Text style={{ fontSize: 16, color: '#94A3B8', width: 260, lineHeight: 1.5 }}>
+          单元测试与编码同属一个阶段，主要使用白盒技术。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>10 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

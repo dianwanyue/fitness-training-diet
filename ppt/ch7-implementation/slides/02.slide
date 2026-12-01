@@ -1,0 +1,48 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 36 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 1 }}>CONTENTS</Text>
+        <Box style={{ width: 60, height: 4, background: '#F97316' }} />
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>目录</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 56, height: 470, marginTop: 44 }}>
+      <Box style={{ width: 300, flexDirection: 'column', gap: 16, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          导览
+        </Text>
+        <Text style={{ fontSize: 13.5, color: '#475569', lineHeight: 1.7 }}>
+          第 7 章共 9 节。按「基础 → 层次 → 白盒 → 收尾」四段推进，7.6 白盒测试是本次重点。
+        </Text>
+        <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.6 }}>
+          全章 25 分钟　·　7.6 占 10 分钟
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 22 }}>
+        {[
+          { n: '01', t: '编码与测试基础', s: '7.1 编码 · 7.2 软件测试基础 · 6 min' },
+          { n: '02', t: '三个测试层次', s: '7.3 单元测试 · 7.4 集成测试 · 7.5 确认测试 · 5 min' },
+          { n: '03', t: '白盒测试与逻辑覆盖', s: '7.6 白盒测试技术（重点 7.6.1）· 10 min' },
+          { n: '04', t: '黑盒、调试与可靠性', s: '7.7 黑盒测试 · 7.8 调试 · 7.9 软件可靠性 · 4 min' },
+        ].map((it) => (
+          <Box key={it.n} style={{ flexDirection: 'row', alignItems: 'center', gap: 22, height: 73, background: '#F1F5F9', padding: '0 22px' }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#14B8A6', width: 40 }}>{it.n}</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
+              <Text style={{ fontSize: 16.5, fontWeight: 'bold', color: '#0F172A' }}>{it.t}</Text>
+              <Text style={{ fontSize: 11, color: '#94A3B8' }}>{it.s}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 40, marginTop: 14 }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>02 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

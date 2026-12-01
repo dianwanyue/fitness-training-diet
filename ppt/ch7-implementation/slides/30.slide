@@ -1,0 +1,32 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#0B1220', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 30 }}>
+      <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>THANKS　·　Q &amp; A</Text>
+      <Image src='assets/logo-mark-inv.png' style={{ width: 30, height: 30 }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 26 }}>
+      <Text style={{ fontSize: 54, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.4 }}>
+        覆盖率量的是<br />走过的路，不是没踩的坑。
+      </Text>
+      <Box style={{ width: 520, height: 1, background: 'rgba(255,255,255,0.18)' }} />
+      <Box style={{ flexDirection: 'row', gap: 56 }}>
+        {[
+          ['讲解', '第 23 组 · G13'],
+          ['本章侧重', '7.6.1 逻辑覆盖之一（上）'],
+          ['接着讲', 'G14：条件组合覆盖与路径覆盖'],
+        ].map((r, i) => (
+          <Box key={i} style={{ flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 12, color: '#0EA5E9' }}>{r[0]}</Text>
+            <Text style={{ fontSize: 15, color: '#E2E8F0' }}>{r[1]}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 40 }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>30 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

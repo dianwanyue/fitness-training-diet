@@ -1,0 +1,81 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.5.1 – 7.5.3　确认测试
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        确认测试对着需求规格说话
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 22 }}>
+      <Box style={{ flexDirection: 'row', gap: 48, height: 340 }}>
+        <Box style={{ width: 500, flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', gap: 20 }}>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A' }}>验证 verification</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5 }}>保证软件正确地实现了某个特定要求</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A' }}>确认 validation</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.5 }}>保证软件确实满足了用户需求</Text>
+            </Box>
+          </Box>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+            有效性的判据是需求规格说明书：它与"用户的合理期待"最接近，因此 SRS 既是有效性的标准，也是确认测试的基础。
+          </Text>
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+            要有用户积极参与、以用户为主；通常用黑盒法，用真实数据跑。结果只有两种：一致可接受，或有差距。
+          </Text>
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+            配套动作是<Text style={{ fontWeight: 'bold' }}>软件配置复查</Text>：配置成分齐全、文档与程序完全一致、维护所需细节到位且已编好目录。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>Alpha 与 Beta</Text>
+          <Table
+            style={{ width: 600, height: 258 }}
+            defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+            defaultCellStyle={{
+              border: {
+                left: { width: 1, color: '#E2E8F0' },
+                right: { width: 1, color: '#E2E8F0' },
+                top: { width: 1, color: '#E2E8F0' },
+                bottom: { width: 1, color: '#E2E8F0' },
+              },
+            }}
+            cells={[
+              [
+                { text: '', cellStyle: { background: { color: '#FFFFFF' } } },
+                { text: 'Alpha 测试', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: 'Beta 测试', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+              ],
+              ['地点', '开发者的场所', '一个或多个客户场所'],
+              ['开发者', '在旁"指导"，负责记录错误与问题', '通常不在现场'],
+              ['环境', '受控环境', '开发者无法控制的"真实"应用'],
+              ['目的', '发现看起来只有最终用户才能发现的错误', '同左，但覆盖面更广、更接近实战'],
+            ]}
+          />
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF' }}>
+          我们的映射：组内演示 + 按 SRS 逐条走查 = Alpha；把 12-02 交付的 APK 放给同学自己用一周 = Beta。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>13 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,81 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.3.2 – 7.3.3　代码审查与计算机测试
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        人工找错，机器搭台
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 24 }}>
+      <Box style={{ flexDirection: 'row', gap: 48, height: 415 }}>
+        <Box style={{ width: 556, flexDirection: 'column', gap: 12 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>代码审查：一次会能查出一批错</Text>
+          <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+            由审查小组正式对源程序做人工测试，典型程序可查出
+            <Text style={{ fontWeight: 'bold', color: '#14B8A6' }}> 30%～70% </Text>
+            的逻辑设计与编码错误。
+          </Text>
+          <Box style={{ flexDirection: 'column', gap: 10 }}>
+            {[
+              '小组四人：组长（有经验且未参与本项工程）、设计者、编写者、测试者',
+              '会上编写者逐句讲逻辑，其他人对照常见错误清单找问题',
+              '审查会只负责发现错误，改正留到会后 —— 否则会开成改稿会',
+              '变体「预排」：一人扮演测试者，其他人扮演计算机执行程序',
+            ].map((t, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 18, color: '#14B8A6', width: 14, lineHeight: 1.55 }}>·</Text>
+                <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.55, flex: 1 }}>{t}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Text style={{ fontSize: 17, color: '#94A3B8', lineHeight: 1.55 }}>
+            优势在于"批量"：计算机测试发现一个错误就得先修才能继续，审查会可以一次攒下一串。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>驱动与存根：给模块搭一个假环境</Text>
+          <Box style={{ flexDirection: 'column', gap: 14 }}>
+            <Box style={{ flexDirection: 'column', gap: 4 }}>
+              <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0F766E' }}>驱动模块（driver）</Text>
+              <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.55 }}>
+                相当于一个"主程序"：接收测试数据、把它传给被测模块、打印返回的结果。
+              </Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', gap: 4 }}>
+              <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0F766E' }}>存根模块（stub）</Text>
+              <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.55 }}>
+                代替被测模块所调用的下层模块：沿用被代替者的接口，只做最少的数据操作，打印入口信息后把控制权交还。
+              </Text>
+            </Box>
+          </Box>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Box style={{ flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 16, color: '#94A3B8' }}>映射到我们的工程</Text>
+            <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+              JUnit 测试类 = 驱动；Mockito 打桩的 Repository 与模型客户端 = 存根；MockMvc = HTTP 层的驱动，替我们构造请求、断言响应体。
+            </Text>
+          </Box>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF' }}>
+          人工与机器测试是互补的：我们的做法是合并前先按清单自审（命名、错误码、边界、注释），再让 CI 跑 37 个后端用例。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>11 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

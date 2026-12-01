@@ -1,0 +1,70 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.2.1 – 7.2.2　软件测试的目标与准则
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        测试是为了发现错误，不是为了证明正确
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 24 }}>
+      <Box style={{ flexDirection: 'row', gap: 52, height: 415 }}>
+        <Box style={{ width: 470, flexDirection: 'column', gap: 20 }}>
+          <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>G. MYERS　三条规则</Text>
+          <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#14B8A6', lineHeight: 1.55 }}>
+            测试是为了发现程序中的错误而执行程序的过程。
+          </Text>
+          <Box style={{ flexDirection: 'column', gap: 14 }}>
+            <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+              好的测试方案：极可能发现迄今为止尚未发现的错误。
+            </Text>
+            <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+              成功的测试：真的发现了至今尚未发现的错误。
+            </Text>
+          </Box>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.65, fontWeight: 'bold' }}>
+            测试决不能证明程序正确。即使最严格的测试之后，仍可能有错误潜伏——这句话决定了后面所有覆盖率指标的上限。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>六条测试准则</Text>
+          {[
+            ['可追溯', '所有测试都应能追溯到用户需求'],
+            ['先计划', '测试计划应在测试开始之前就制定'],
+            ['抓重点', '把 Pareto 原理用到测试中：少量模块集中了大多数错误'],
+            ['由小到大', '从"小规模"测试开始，逐步进入"大规模"测试'],
+            ['承认边界', '穷举测试是不可能的，只能选"最有效"的数据'],
+            ['第三方', '为达到最佳效果，应由独立第三方从事测试'],
+          ].map((row, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 15, fontFamily: 'Consolas', color: '#14B8A6', width: 26, lineHeight: 1.5 }}>{`0${i + 1}`}</Text>
+              <Box style={{ flexDirection: 'row', gap: 12, flex: 1, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A', width: 84, lineHeight: 1.5 }}>{row[0]}</Text>
+                <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.5, flex: 1 }}>{row[1]}</Text>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF' }}>
+          本项目的落地：用例名写业务规则而不是方法名（如「记录日期区间：今天−365 与今天+7 为边界」），评审时按 SRS 的 FR 条目逐条对齐。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>06 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,92 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        案例 · 3 / 4　条件覆盖与判定/条件覆盖
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        再加两组数据，条件才补齐
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ flexDirection: 'row', gap: 36, height: 300 }}>
+        <Box style={{ width: 596, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 16, color: '#94A3B8' }}>五组用例覆盖到的条件（原克重 200 g）</Text>
+          <Table
+            style={{ width: 596, height: 258 }}
+            defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+            defaultCellStyle={{
+              border: {
+                left: { width: 1, color: '#E2E8F0' },
+                right: { width: 1, color: '#E2E8F0' },
+                top: { width: 1, color: '#E2E8F0' },
+                bottom: { width: 1, color: '#E2E8F0' },
+              },
+            }}
+            cells={[
+              [
+                { text: '用例', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: '新克重', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: '命中的条件结果', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: '判定', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+              ],
+              ['T1', '150', 'c1真 c2真 c4假 c5假', 'D1真 / D3假'],
+              ['T2', '200', 'c1真 c2假', 'D1假'],
+              ['T3', '0.5', 'c1真 c2真 c4真', 'D1真 / D3真'],
+              ['T4', '2500', 'c1真 c2真 c5真', 'D1真 / D3真'],
+              ['T5', '不传', 'c1假', 'D1假'],
+            ]}
+          />
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 16, color: '#94A3B8' }}>四种准则的用量与成绩</Text>
+          <Table
+            style={{ width: 528, height: 258 }}
+            defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+            defaultCellStyle={{
+              border: {
+                left: { width: 1, color: '#E2E8F0' },
+                right: { width: 1, color: '#E2E8F0' },
+                top: { width: 1, color: '#E2E8F0' },
+                bottom: { width: 1, color: '#E2E8F0' },
+              },
+            }}
+            cells={[
+              [
+                { text: '准则', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: '用例', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: '覆盖率', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+                { text: '缺口', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+              ],
+              ['语句覆盖', '3', '10/11 = 90.9%', 'S10 不可达'],
+              ['判定覆盖', '3', '5/6 = 83.3%', 'D2 真不可达'],
+              ['条件覆盖', '5', '9/10 = 90%', 'c3 真不可达'],
+              ['判定/条件', '5', '83.3% 与 90%', '同上'],
+            ]}
+          />
+        </Box>
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold', flex: 1 }}>
+          多出来的 T4、T5 不是凑数：T5 测"只改餐次、不传克重"的部分更新语义，T4 测上界之外的一侧 —— 这两个场景原来的用例一次都没走过。
+        </Text>
+        <Text style={{ fontSize: 15, color: '#94A3B8', width: 380, lineHeight: 1.5 }}>
+          条件覆盖的成绩是 90%，不是 100%：因为 c3 取真在调用链上不可达（同上一页的 S10）。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>22 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

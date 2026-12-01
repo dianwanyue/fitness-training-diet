@@ -1,0 +1,91 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.6.1　逻辑覆盖之一　② 判定覆盖
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        判定覆盖：每个菱形的两条出边都要走一次
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.6 }}>
+        又叫分支覆盖：不仅每个语句至少执行一次，而且<Text style={{ fontWeight: 'bold', color: '#0F172A' }}>每个判定的每种可能结果都至少出现一次</Text>，也就是每个分支都走到。
+      </Text>
+
+      <Table
+        style={{ width: 1160, height: 246 }}
+        defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '路径', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '判定① A>1 且 B=0', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '判定② A=2 或 X>1', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '一组达到该路径的数据', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '两判定各取真假', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: 'sacbed', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '真（进 X=X/A）', '真（进 X=X+1）', 'A=2, B=0, X=4', '只取到 ①真 ②真',
+          ],
+          [
+            { text: 'sacbd', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '真（进 X=X/A）', '假（跳过 X=X+1）', 'A=3, B=0, X=3', '①真 ②假 ✔',
+          ],
+          [
+            { text: 'sabed', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '假（跳过 X=X/A）', '真（进 X=X+1）', 'A=2, B=1, X=1', '①假 ②真 ✔',
+          ],
+          [
+            { text: 'sabd', textStyle: { fontFamily: 'Consolas', color: '#0F172A' } },
+            '假（跳过 X=X/A）', '假（跳过 X=X+1）', 'A=1, B=1, X=1', '①假 ②假 —',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Box style={{ width: 470, flexDirection: 'column', gap: 10 }}>
+          <Box style={{ flexDirection: 'row', gap: 40 }}>
+            <Box style={{ flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 15, color: '#94A3B8' }}>判定覆盖率（两组数据）</Text>
+              <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0F172A' }}>4 / 4 = 100%</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 15, color: '#94A3B8' }}>路径覆盖率</Text>
+              <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#14B8A6' }}>2 / 4 = 50%</Text>
+            </Box>
+          </Box>
+          <Text style={{ fontSize: 16, color: '#94A3B8', lineHeight: 1.5 }}>
+            取 sacbd + sabed 两组，即可让两个判定的真假各出现一次。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+            比语句覆盖强，但覆盖程度仍不算高：四条路径只走了一半，而且依旧没有分别验证判定里的每个条件。
+          </Text>
+          <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.5, fontWeight: 'bold' }}>
+            判定覆盖解决"分支有没有走到"，没解决"条件有没有被单独试过"。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>17 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

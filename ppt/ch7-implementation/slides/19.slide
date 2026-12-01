@@ -1,0 +1,80 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        7.6.1　逻辑覆盖之一　④ 判定/条件覆盖
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        判定/条件覆盖：两个要求一起满足
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 20 }}>
+      <Box style={{ flexDirection: 'row', gap: 56, height: 419 }}>
+        <Box style={{ width: 540, flexDirection: 'column', gap: 14 }}>
+          <Text style={{ fontSize: 18, color: '#475569', lineHeight: 1.65 }}>
+            选取足够多的测试数据，使得判定表达式中的每个条件都取到各种可能的值，<Text style={{ fontWeight: 'bold', color: '#0F172A' }}>而且每个判定表达式也都取到各种可能的结果</Text>。
+          </Text>
+          <Box style={{ background: '#F1F5F9', padding: '14px 18px', flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 16, fontFamily: 'Consolas', color: '#0F172A' }}>① A=2, B=0, X=4　→ sacbed</Text>
+            <Text style={{ fontSize: 16, fontFamily: 'Consolas', color: '#0F172A' }}>② A=1, B=1, X=1　→ sabd</Text>
+          </Box>
+          <Box style={{ flexDirection: 'row', gap: 36 }}>
+            <Box style={{ flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 15, color: '#94A3B8' }}>判定覆盖率</Text>
+              <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0F172A' }}>4 / 4</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 15, color: '#94A3B8' }}>条件覆盖率</Text>
+              <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0F172A' }}>8 / 8</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 15, color: '#94A3B8' }}>用例数</Text>
+              <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#14B8A6' }}>2</Text>
+            </Box>
+          </Box>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.6 }}>
+            教材特别指出：这两组数据正是满足条件覆盖时最初选的那两组，所以有时判定/条件覆盖并不比条件覆盖更强 —— 它的价值在"同时要求"，不在"用例更多"。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 11, color: '#94A3B8', letterSpacing: 2 }}>四种覆盖的强度关系</Text>
+          {[
+            ['语句覆盖', 130, 0.22],
+            ['判定覆盖', 165, 0.38],
+            ['条件覆盖', 200, 0.52],
+            ['判定/条件覆盖', 240, 0.68],
+            ['条件组合覆盖 → G14', 270, 0.84],
+            ['路径覆盖 → G14', 300, 1],
+          ].map((row, i) => (
+            <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, height: 30 }}>
+              <Text style={{ fontSize: 15, color: '#0F172A', width: 146, fontWeight: i < 4 ? 'bold' : 'normal' }}>{row[0]}</Text>
+              <Box style={{ width: row[1], height: 20, background: '#0F172A', opacity: row[2] }} />
+            </Box>
+          ))}
+          <Box style={{ height: 1, background: '#E2E8F0', marginTop: 2 }} />
+          <Text style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.55 }}>
+            条越长，要求越严、用例越多。语句 ⊂ 判定；条件与判定互不包含，交集即判定/条件覆盖。从图论看：点覆盖 ≡ 语句覆盖，边覆盖 ≡ 判定覆盖。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF' }}>
+          交给下一组：条件组合覆盖（8 种组合、4 组数据、仍漏一条路径）与路径覆盖，以及六种覆盖的完整排序。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>19 / 30</Text>
+    </Box>
+  </Box>
+</Slide>

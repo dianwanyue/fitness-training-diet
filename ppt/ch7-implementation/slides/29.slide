@@ -1,0 +1,55 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+      <Text style={{ fontSize: 14, color: '#0EA5E9', letterSpacing: 2 }}>
+        本章小结
+      </Text>
+      <Text style={{ fontSize: 24, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+        七句话带走第 7 章
+      </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 40 }}>
+      <Box style={{ width: 300, background: '#0F172A', padding: 30, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>CH. 07</Text>
+          <Text style={{ fontSize: 40, fontFamily: 'Microsoft YaHei', fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25 }}>
+            实现<br />＝编码<br />＋测试
+          </Text>
+        </Box>
+        <Text style={{ fontSize: 17, color: '#CBD5E1', lineHeight: 1.65 }}>
+          编码把设计变成程序，测试证明不了它对，只能不断逼近"错得少一点"。
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'space-between' }}>
+        {[
+          ['实现包括编码与测试两个阶段', '两者同属软件过程的一个阶段'],
+          ['高级语言优于汇编语言', '生产率高，且易读、易测、易调试、易维护'],
+          ['测试至少分三个基本阶段', '单元测试、集成测试、验收（确认）测试'],
+          ['测试不只是机器测试', '代码审查等人工测试同样有效，二者互补'],
+          ['白盒与黑盒是两类基本方法', '白盒：逻辑覆盖、控制结构测试；黑盒：等价划分、边界值、错误推测'],
+          ['及时改正发现的错误就是调试', '调试的起点是症状，终点是原因'],
+          ['潜伏错误数决定可靠性', '通过测试可以估算剩余错误数，进而估 MTTF'],
+        ].map((r, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start', paddingBottom: 8, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+            <Text style={{ fontSize: 15, fontFamily: 'Consolas', color: '#14B8A6', width: 22, lineHeight: 1.5 }}>{`0${i + 1}`}</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
+              <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{r[0]}</Text>
+              <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.4 }}>{r[1]}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>29 / 30</Text>
+    </Box>
+  </Box>
+</Slide>
