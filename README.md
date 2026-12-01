@@ -237,7 +237,7 @@ flowchart LR
 >
 > **实际进度（2026-11-22，MySQL 部署）**：本机 MySQL **8.0.46** 完成整体部署（`fitness_db` 应用库 + `fitness_db_test` 测试库，`fitness_app` 账号）。12 张表与种子数据由启动脚本自动创建，二次启动计数不变；真实后端集成测试 **5/5 通过**，AI G 族全链路在 MySQL 上跑通（模型未安装 → `DEGRADED` + 5001/1004 分支）。中文昵称、小数精度与 `JSON` 摘要往返正常。与文档基线 8.4 的差异仅为 `TINYINT(1)` 显示宽度警告，无需改代码。详见 [部署与验收记录](docs/部署/2026-11-22_MySQL8.0本地部署与验收.md)。
 >
-> **实际进度（2026-12-01，M4 合并与交付物）**：把 M4 验收分支 `feat/m4-ai-acceptance` 合入 main（后端 AI 报告改为服务端按 DS15 渲染事实、模型只选预设建议 ID，`AiReportContent`/`AiContentGuard` 落库校验），合并后后端 `mvn test` **40/40**、前端 `pnpm test` **67/67**。同日交付《代码清单 V1.0》与《测试样例与本地部署环境 V1.0》（74 条用例，附本地环境只读检查：JDK/Maven/Node/pnpm/MySQL 就绪，Ollama 与 Android SDK 未装）。M5 的 12-02 APK 仍为当前首要风险。
+> **实际进度（2026-12-01，M4 合并与交付物）**：把 M4 验收分支 `feat/m4-ai-acceptance` 合入 main（后端 AI 报告改为服务端按 DS15 渲染事实、模型只选预设建议 ID，`AiReportContent`/`AiContentGuard` 落库校验），合并后后端 `mvn test` **40/40**、前端 `pnpm test` **67/67**。同日交付《代码清单 V1.0》与《测试样例与本地部署环境 V1.0》（74 条用例，附本地环境只读检查：JDK/Maven/Node/pnpm/MySQL 就绪；Ollama 0.33.3 已装、Qwen3-4B 模型存于 `D:\DevEnv\DevCache\ollama`，已通过真实模型冒烟测试；Android SDK 未装）。M5 的 12-02 APK 仍为当前首要风险。
 
 **开发约定**：接口、表结构或统计口径发生变更时，须在同一 Pull Request 内同步更新对应文档；代码合入需另一名成员 Review 至少 1 个 Approve。
 
