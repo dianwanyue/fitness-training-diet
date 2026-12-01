@@ -43,15 +43,12 @@ public class AiProperties {
     /** 输入摘要序列化后的字节上限（与 SRS DS15 的 ≤8 KB 一致） */
     private int maxSummaryBytes = 8192;
 
-    /** 模型输出正文的字符上限（与 ai_report.content 的数据字典一致） */
-    private int maxContentChars = 4096;
-
     /** 生成报告所需的最小有效记录天数，低于该值返回 5003 */
     private int minValidDays = 3;
 
-    /** 采样温度：分析类文本取低值，减少发挥与数字漂移 */
-    private double temperature = 0.2;
+    /** 模型只选择一个建议 ID；默认不引入随机采样 */
+    private double temperature = 0.0;
 
-    /** 最大生成 token 数，限制 CPU 推理耗时 */
-    private int numPredict = 900;
+    /** 最大生成 token 数，只需容纳一个短 JSON 对象 */
+    private int numPredict = 64;
 }

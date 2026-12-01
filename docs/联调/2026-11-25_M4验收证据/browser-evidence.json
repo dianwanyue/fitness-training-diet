@@ -1,0 +1,57 @@
+{
+  "app": "http://127.0.0.1:15173",
+  "browser": "Microsoft Edge (headless)",
+  "outcome": "success",
+  "checks": {
+    "guiRegistrationAndLogin": true,
+    "unauthorizedButtonDisabled": true,
+    "consentGranted": true,
+    "periodSelection": true,
+    "renderedMetrics": {
+      "有效记录": "3天",
+      "计划完成率": "100%",
+      "实际训练": "2次",
+      "日均已记录摄入": "133kcal",
+      "体重变化": "-0.3kg",
+      "近七日体重均值": "73.2kg"
+    },
+    "bodyRendered": true,
+    "sectionCount": 5,
+    "standardSectionsInOrder": true,
+    "visibleFactsVerified": true,
+    "reportContentCharacters": 401,
+    "initialResultVerified": true,
+    "historyReopenedAfterReload": true,
+    "summaryMatchesSeed": true,
+    "pageErrors": 0
+  },
+  "generation": {
+    "singleSubmission": true,
+    "uiElapsedMs": 2372,
+    "httpStatus": 200,
+    "apiCode": 0,
+    "directResult": true,
+    "browserTimedOut": false,
+    "report": {
+      "status": "SUCCESS",
+      "modelName": "Qwen3-4B-Instruct-2507",
+      "modelVersion": "qwen3:4b-instruct-2507-q4_K_M",
+      "periodStart": "2026-11-19",
+      "periodEnd": "2026-11-25",
+      "backendNoticeRecommendsCheckingMetrics": false
+    }
+  },
+  "startedAt": "2026-11-25T06:44:47.213Z",
+  "seed": {
+    "weightDays": 3,
+    "workouts": 2,
+    "dailyKcal": 133,
+    "days": [
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ]
+  },
+  "screenshot": "browser-success.png",
+  "finishedAt": "2026-11-25T06:44:50.720Z"
+}

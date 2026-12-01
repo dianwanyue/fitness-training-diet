@@ -6,6 +6,8 @@ export const REPORT_SECTIONS = ["数据概况", "训练执行", "营养摄入", 
 /** 授权范围说明：首版只有一种范围 */
 export const CONSENT_SCOPE = "BODY_DIET_TRAINING_30D";
 export const CONSENT_SCOPE_LABEL = "身体数据 · 饮食 · 训练记录（最近 30 天）";
+export const FACTS_NOTICE = "事实段落由服务端按记录统计生成；本地模型只从预设的非医疗建议中选择一项调整重点。";
+export const RECORDED_INTAKE_NOTICE = "日均已记录摄入仅按有饮食记录的日期计算，不代表全天实际摄入；没有记录的日期不按零计算。";
 
 /**
  * 把报告正文拆成五段。
@@ -22,6 +24,11 @@ export function parseReportSections(content) {
     return match ? { title: match[1], body: match[2].trim() } : { title: "分析正文", body: part };
   });
   return sections.length ? sections : [{ title: "分析正文", body: text }];
+}
+
+/** DEGRADED/LOCAL reports expose only their saved statistics, not arbitrary text. */
+export function reportSections(report) {
+  return report?.status === "SUCCESS" ? parseReportSections(report.content) : [];
 }
 
 /**
@@ -75,8 +82,8 @@ export function summaryMetrics(summary) {
     { label: "有效记录", value: decimal(summary.validDays, 0), unit: "天" },
     { label: "计划完成率", value: percent(training.completionRate), unit: "" },
     { label: "实际训练", value: decimal(training.workoutCount, 0), unit: "次" },
-    { label: "日均摄入", value: decimal(intake.avgKcal, 0), unit: "kcal" },
-    { label: "体重变化", value: weight.change == null ? "—" : `${Number(weight.change) > 0 ? "+" : ""}${decimal(weight.change)}`, unit: "kg" },
+    { label: "日均已记录摄入", value: decimal(intake.avgKcal, 0), unit: "kcal" },
+    { label: "体重变化", value: weight.change == null || (weight.validDays != null && weight.validDays < 2) ? "—" : `${Number(weight.change) > 0 ? "+" : ""}${decimal(weight.change)}`, unit: "kg" },
     { label: "近七日体重均值", value: decimal(weight.sevenDayAvg), unit: "kg" },
   ];
 }

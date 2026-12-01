@@ -1,133 +1,86 @@
 package com.g13.ftdms.service.ai;
 
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
-/**
- * 模型输出与统计摘要的核对器。
- *
- * <p>SRS 要求「模型输出需与原始摘要核对，不一致时不作为确定结论展示」。
- * 这里做轻量、可解释的两项检查：</p>
- * <ol>
- *   <li>五段式标题是否齐全；</li>
- *   <li>关键统计值（有效天数、计划数、完成数、实际训练次数、日均摄入、体重变化）
- *       是否在正文中出现。</li>
- * </ol>
- *
- * <p>核对失败不改写模型原文，也不把报告误标为模型不可用；由调用方在
- * {@code notice} 中提示「请以统计值为准」，避免把模型措辞当成确定结论。</p>
- */
+/** 模型只选择建议 ID；不接纳任何自由文字或模型提供的统计值。 */
 public final class AiContentGuard {
-
-    /** 约定的五段标题 */
-    public static final List<String> SECTIONS = List.of(
-            "数据概况", "训练执行", "营养摄入", "体重趋势", "可采取的调整");
+    private static final int MAX_SELECTION_CHARS = 256;
+    // 旧版正文一律经过 String.trim()；不可能以此控制字符开头。
+    private static final String STORAGE_PREFIX = "\u001fFTDMS:ADVICE:1:";
 
     private AiContentGuard() {
     }
 
-    /**
-     * 生成阶段核对：使用内存中的摘要对象。
-     *
-     * @param content 模型正文
-     * @param summary 输入摘要
-     * @return 核对结果
-     */
-    public static Review review(String content, AiSummary summary) {
-        String text = normalize(content);
-        List<String> missingSections = missingSections(text);
-        List<String> missingValues = new ArrayList<>();
-        check(text, String.valueOf(summary.validDays()), "有效天数", missingValues);
-        check(text, String.valueOf(summary.training().plannedCount()), "计划数", missingValues);
-        check(text, String.valueOf(summary.training().completedCount()), "完成数", missingValues);
-        check(text, String.valueOf(summary.training().workoutCount()), "实际训练次数", missingValues);
-        if (summary.intake().avgKcal() != null) {
-            check(text, integerText(summary.intake().avgKcal()), "日均摄入", missingValues);
-        }
-        if (summary.weight().change() != null) {
-            check(text, decimalText(summary.weight().change().abs()), "体重变化", missingValues);
-        }
-        return result(missingSections, missingValues);
-    }
+    public enum Suggestion {
+        LOG_MEALS("可以优先补齐餐次和份量记录；只根据已记录的餐食核对，不把漏记当作零摄入。"),
+        LOG_TRAINING("可以在训练结束后记录动作、组数与次数，方便区分实际训练和原定计划。"),
+        LOG_WEIGHT("如希望观察体重趋势，可在相近条件下记录体重，积累更多可比较的记录。"),
+        REVIEW_PLANS("可以回顾未完成或取消的计划，按可用时间安排便于记录和执行的训练。"),
+        KEEP_LOGGING("可以继续记录训练、饮食和体重，之后按同一统计口径对比近期记录。");
 
-    /**
-     * 读取阶段核对：摘要已落库为 JSON，用于 G5/G6 重新计算 notice，
-     * 保证详情页与生成时的提示口径一致。
-     *
-     * @param content 报告正文
-     * @param summary 摘要 JSON（DS15）
-     * @return 核对结果
-     */
-    public static Review review(String content, JsonNode summary) {
-        String text = normalize(content);
-        List<String> missingSections = missingSections(text);
-        List<String> missingValues = new ArrayList<>();
-        check(text, summary.path("validDays").asText(""), "有效天数", missingValues);
-        JsonNode training = summary.path("training");
-        check(text, training.path("plannedCount").asText(""), "计划数", missingValues);
-        check(text, training.path("completedCount").asText(""), "完成数", missingValues);
-        check(text, training.path("workoutCount").asText(""), "实际训练次数", missingValues);
-        JsonNode intake = summary.path("intake");
-        if (intake.hasNonNull("avgKcal")) {
-            check(text, integerText(intake.get("avgKcal").decimalValue()), "日均摄入", missingValues);
-        }
-        JsonNode weight = summary.path("weight");
-        if (weight.hasNonNull("change")) {
-            check(text, decimalText(weight.get("change").decimalValue().abs()), "体重变化", missingValues);
-        }
-        return result(missingSections, missingValues);
-    }
+        private final String text;
 
-    private static String normalize(String content) {
-        return content == null ? "" : content.replace(",", "").replace("，", "");
-    }
-
-    private static List<String> missingSections(String text) {
-        List<String> missing = new ArrayList<>();
-        for (String section : SECTIONS) {
-            if (!text.contains(section)) {
-                missing.add(section);
-            }
+        Suggestion(String text) {
+            this.text = text;
         }
-        return missing;
-    }
 
-    private static Review result(List<String> missingSections, List<String> missingValues) {
-        boolean consistent = missingSections.isEmpty() && missingValues.isEmpty();
-        return new Review(consistent, missingSections, missingValues);
-    }
-
-    /** 数字以整串或整数近似形式出现即视为命中；零值不强制出现（模型常用「没有」「暂无」表达） */
-    private static void check(String text, String value, String label, List<String> missing) {
-        if (value == null || value.isBlank() || "0".equals(value)) {
-            return;
+        String text() {
+            return text;
         }
-        if (!text.contains(value)) {
-            missing.add(label + "=" + value);
+
+        private boolean appliesTo(AiSummary summary) {
+            return switch (this) {
+                case LOG_MEALS -> summary.intake().validDays() < summary.periodDays();
+                case LOG_TRAINING -> summary.training().workoutCount() == 0;
+                case LOG_WEIGHT -> summary.weight().validDays() < 3 || summary.weight().sevenDayAvg() == null;
+                case REVIEW_PLANS -> summary.training().completedCount() < summary.training().plannedCount();
+                case KEEP_LOGGING -> true;
+            };
         }
     }
 
-    /** 1234.00 → "1234" */
-    private static String integerText(BigDecimal value) {
-        return value.setScale(0, RoundingMode.HALF_UP).toPlainString();
+    public static List<String> eligibleIds(AiSummary summary) {
+        return Arrays.stream(Suggestion.values()).filter(s -> s.appliesTo(summary)).map(Suggestion::name).toList();
     }
 
-    /** 1.20 → "1.2"，1.00 → "1" */
-    private static String decimalText(BigDecimal value) {
-        return value.stripTrailingZeros().toPlainString();
+    public static Suggestion parseSelection(String raw, List<String> allowedIds, ObjectMapper mapper) {
+        if (raw == null || raw.isBlank() || raw.length() > MAX_SELECTION_CHARS) {
+            throw new AiModelException("模型未返回有效建议 JSON");
+        }
+        JsonNode result;
+        try {
+            result = mapper.reader()
+                    .with(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
+                    .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                    .readTree(raw);
+        } catch (IOException ex) {
+            // 错误和日志中不保留任意模型文字。
+            throw new AiModelException("模型建议不是唯一的 JSON 对象");
+        }
+        JsonNode id = result == null ? null : result.get("suggestionId");
+        if (result == null || !result.isObject() || result.size() != 1 || id == null || !id.isTextual()
+                || !allowedIds.contains(id.textValue())) {
+            throw new AiModelException("模型建议不在本次允许范围或字段不符");
+        }
+        return Suggestion.valueOf(id.textValue());
     }
 
-    /**
-     * 核对结果。
-     *
-     * @param consistent      是否完全对应
-     * @param missingSections 缺失的段落标题
-     * @param missingValues   未在正文出现的关键数值
-     */
-    public record Review(boolean consistent, List<String> missingSections, List<String> missingValues) {
+    public static String storageValue(Suggestion selected) {
+        return STORAGE_PREFIX + selected.name();
+    }
+
+    public static Suggestion storedSelection(String content, AiSummary summary) {
+        if (content == null || !content.startsWith(STORAGE_PREFIX)) {
+            return null;
+        }
+        String id = content.substring(STORAGE_PREFIX.length());
+        return eligibleIds(summary).contains(id) ? Suggestion.valueOf(id) : null;
     }
 }

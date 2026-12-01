@@ -1,4 +1,4 @@
-import { ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import { createRepository, foods as demoFoods, exercises as demoExercises } from "./repository.js";
 import { createRemoteRepository, validateRange } from "./remoteRepository.js";
 import { summarize, nutrition, today, dateRange } from "./domain.js";
@@ -10,6 +10,10 @@ const key = () => globalThis.crypto.randomUUID();
 export function createDataStore(options = {}) {
   const data = ref(null), user = ref(null), ready = ref(false), error = ref(null), busy = ref(false);
   const mode = ref("remote"), foods = ref([]), exercises = ref([]), loading = ref(false);
+  // A pending G4 belongs to its account, not to a mounted page or the current selection.
+  const aiGenerations = reactive(new Map());
+  const aiAccount = () => mode.value === "remote" && user.value ? user.value.id ?? user.value.username : null;
+  const aiPendingPeriod = computed(() => aiGenerations.get(aiAccount()) ?? null);
   let generation = 0, revision = 0, reads = 0;
   let local, remote;
   const storage = () => options.modeStorage ?? globalThis.sessionStorage;
@@ -151,6 +155,14 @@ export function createDataStore(options = {}) {
       throw cause;
     }
   }
+  async function generateAiReport(periodDays) {
+    const account = aiAccount();
+    if (account == null) return aiRequest((source) => source.generateAiReport(periodDays));
+    if (aiGenerations.has(account)) throw new Error("已有报告正在生成，请勿重复提交");
+    aiGenerations.set(account, periodDays);
+    try { return await aiRequest((source) => source.generateAiReport(periodDays)); }
+    finally { aiGenerations.delete(account); }
+  }
   async function localCommit(mutator) {    const version = generation, username = user.value.username;
     const source = repo();
     const next = clone(data.value);
@@ -206,7 +218,7 @@ export function createDataStore(options = {}) {
     aiConsent: () => aiRequest((source) => source.aiConsent()),
     grantAiConsent: (scope) => aiRequest((source) => source.grantAiConsent(scope)),
     revokeAiConsent: () => aiRequest((source) => source.revokeAiConsent()),
-    generateAiReport: (periodDays) => aiRequest((source) => source.generateAiReport(periodDays)),
+    aiPendingPeriod, generateAiReport,
     listAiReports: (page, size) => aiRequest((source) => source.listAiReports(page, size)),
     getAiReport: (reportId) => aiRequest((source) => source.getAiReport(reportId)),
     deleteAiReport: (reportId) => aiRequest((source) => source.deleteAiReport(reportId)),

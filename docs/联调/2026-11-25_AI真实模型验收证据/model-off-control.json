@@ -1,0 +1,10 @@
+﻿{
+    "endpoint":  "http://127.0.0.1:11435",
+    "timestamp":  "2026-11-25T13:58:05.6825058+08:00",
+    "listenerPresent":  false,
+    "events":  [
+                   "2026-11-25 13:56:31.894 WARN  [http-nio-127.0.0.1-18180-exec-6] com.g13.ftdms.service.AiService - AI 模型调用失败，按 DEGRADED 落库 userId=[synthetic] reason=模型服务不可达：null",
+                   "2026-11-25 13:56:31.896 INFO  [http-nio-127.0.0.1-18180-exec-6] com.g13.ftdms.service.AiService - AI 报告生成 userId=[synthetic] reportId=1 status=DEGRADED validDays=4"
+               ],
+    "database":  "MySQL 8.0.45 isolated"
+}

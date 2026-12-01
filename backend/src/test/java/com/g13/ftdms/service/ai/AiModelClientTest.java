@@ -3,91 +3,106 @@ package com.g13.ftdms.service.ai;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.g13.ftdms.config.AiProperties;
-import com.sun.net.httpserver.HttpServer;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.net.InetSocketAddress;
+import java.io.ByteArrayOutputStream;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.atomic.AtomicReference;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Flow;
+import java.util.concurrent.TimeUnit;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
 
-/**
- * 模型客户端测试：用 JDK 内置 HttpServer 模拟 Ollama，
- * 覆盖成功、非 2xx 与关闭开关三种路径，不依赖真实模型进程。
- */
+/** 固定 HTTP 合约，不开测试服务器、不向外发送请求。 */
 class AiModelClientTest {
+    private final HttpClient http = mock(HttpClient.class);
+    private final ObjectMapper mapper = new ObjectMapper();
+    private final AiProperties properties = new AiProperties();
+    private final AiModelClient client = new AiModelClient(properties, mapper, http);
 
-    private HttpServer server;
+    @Test
+    void sendsStrictSchemaAndReadsOnlyChatResponse() throws Exception {
+        properties.setModel("qwen3:4b-test");
+        respond(200, "{\"model\":\"qwen3:4b-test\",\"message\":{\"content\":\"{\\\"suggestionId\\\":\\\"LOG_MEALS\\\"}\"}}");
+        AiModelClient.Result result = client.selectSuggestion("{\"validDays\":3}", List.of("LOG_MEALS", "KEEP_LOGGING"));
+        assertEquals("{\"suggestionId\":\"LOG_MEALS\"}", result.content());
+        assertEquals("qwen3:4b-test", result.model());
+        ArgumentCaptor<HttpRequest> request = ArgumentCaptor.forClass(HttpRequest.class);
+        verify(http).sendAsync(request.capture(), any());
+        assertEquals(Duration.ofSeconds(60), request.getValue().timeout().orElseThrow());
+        assertEquals("/api/chat", request.getValue().uri().getPath());
+        JsonNode sent = mapper.readTree(bodyOf(request.getValue()));
+        assertEquals("qwen3:4b-test", sent.path("model").asText());
+        assertEquals(mapper.readTree("false"), sent.path("stream"));
+        assertEquals(mapper.readTree("false"), sent.path("think"));
+        assertEquals(64, sent.path("options").path("num_predict").asInt());
+        assertEquals(mapper.readTree("""
+                {"type":"object","additionalProperties":false,"required":["suggestionId"],
+                 "properties":{"suggestionId":{"type":"string","enum":["LOG_MEALS","KEEP_LOGGING"]}}}
+                """), sent.path("format"));
+        assertTrue(sent.path("messages").get(1).path("content").asText().contains("{\"validDays\":3}"));
+    }
 
-    @AfterEach
-    void stopServer() {
-        if (server != null) {
-            server.stop(0);
+    @Test
+    void rejectsNon2xxBlankOutputGenerateFallbackAndTruncation() {
+        respond(500, "{\"error\":\"boom\"}");
+        AiModelException ex = assertThrows(AiModelException.class, this::select);
+        assertTrue(ex.getMessage().contains("500"));
+        for (String body : List.of("{\"message\":{\"content\":\" \"}}", "{\"response\":\"legacy\"}",
+                "{\"done_reason\":\"length\",\"message\":{\"content\":\"partial\"}}")) {
+            respond(200, body);
+            assertThrows(AiModelException.class, this::select);
         }
     }
 
     @Test
-    void parsesChatResponseAndSendsConfiguredModel() throws IOException {
-        AtomicReference<String> requestBody = new AtomicReference<>();
-        startServer(200, "{\"model\":\"qwen3:4b-test\",\"message\":{\"role\":\"assistant\",\"content\":\"【数据概况】测试正文\"}}",
-                requestBody);
-
-        AiProperties properties = properties();
-        AiModelClient client = new AiModelClient(properties, new ObjectMapper());
-        AiModelClient.Result result = client.chat("system", "user");
-
-        assertEquals("【数据概况】测试正文", result.content());
-        assertEquals("qwen3:4b-test", result.model());
-        JsonNode sent = new ObjectMapper().readTree(requestBody.get());
-        assertEquals("qwen3:4b-test", sent.path("model").asText());
-        assertFalse(sent.path("stream").asBoolean());
-        assertEquals("system", sent.path("messages").get(0).path("content").asText());
-    }
-
-    @Test
-    void failsFastOnNon2xx() throws IOException {
-        startServer(500, "{\"error\":\"boom\"}", new AtomicReference<>());
-        AiModelClient client = new AiModelClient(properties(), new ObjectMapper());
-        AiModelException ex = assertThrows(AiModelException.class, () -> client.chat("s", "u"));
-        assertTrue(ex.getMessage().contains("500"));
-    }
-
-    @Test
-    void reportsFailureWhenDisabled() {
-        AiProperties properties = properties();
+    void disabledMakesNoRequestAndElapsedDeadlineCancelsPendingResponse() {
         properties.setEnabled(false);
-        AiModelClient client = new AiModelClient(properties, new ObjectMapper());
-        assertThrows(AiModelException.class, () -> client.chat("s", "u"));
+        assertThrows(AiModelException.class, this::select);
+        verifyNoInteractions(http);
+        properties.setEnabled(true);
+        properties.setTimeoutSeconds(1);
+        CompletableFuture<HttpResponse<String>> pending = new CompletableFuture<>();
+        when(http.sendAsync(any(), org.mockito.ArgumentMatchers.<HttpResponse.BodyHandler<String>>any())).thenReturn(pending);
+        assertThrows(AiModelException.class, this::select);
+        assertTrue(pending.isCancelled());
     }
 
-    private AiProperties properties() {
-        AiProperties properties = new AiProperties();
-        int port = server == null ? 1 : server.getAddress().getPort();
-        properties.setBaseUrl("http://127.0.0.1:" + port);
-        properties.setModel("qwen3:4b-test");
-        properties.setTimeoutSeconds(5);
-        properties.setConnectTimeoutSeconds(2);
-        return properties;
+    private AiModelClient.Result select() {
+        return client.selectSuggestion("{}", List.of("KEEP_LOGGING"));
     }
 
-    private void startServer(int status, String body, AtomicReference<String> requestBody) throws IOException {
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/api/chat", exchange -> {
-            requestBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
-            byte[] payload = body.getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
-            exchange.sendResponseHeaders(status, payload.length);
-            try (OutputStream out = exchange.getResponseBody()) {
-                out.write(payload);
+    @SuppressWarnings("unchecked")
+    private void respond(int status, String body) {
+        HttpResponse<String> response = mock(HttpResponse.class);
+        when(response.statusCode()).thenReturn(status);
+        when(response.body()).thenReturn(body);
+        when(http.sendAsync(any(), org.mockito.ArgumentMatchers.<HttpResponse.BodyHandler<String>>any()))
+                .thenReturn(CompletableFuture.completedFuture(response));
+    }
+
+    private static String bodyOf(HttpRequest request) throws Exception {
+        CompletableFuture<String> content = new CompletableFuture<>();
+        request.bodyPublisher().orElseThrow().subscribe(new Flow.Subscriber<>() {
+            final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            public void onSubscribe(Flow.Subscription sub) { sub.request(Long.MAX_VALUE); }
+            public void onNext(ByteBuffer item) {
+                byte[] value = new byte[item.remaining()];
+                item.get(value);
+                bytes.writeBytes(value);
             }
+            public void onError(Throwable error) { content.completeExceptionally(error); }
+            public void onComplete() { content.complete(bytes.toString(StandardCharsets.UTF_8)); }
         });
-        server.start();
+        return content.get(2, TimeUnit.SECONDS);
     }
 }

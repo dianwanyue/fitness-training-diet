@@ -1,0 +1,35 @@
+{
+    "recordedAt":  "2026-11-25T13:58:23.7006446+08:00",
+    "commit":  "d6e983bf6787397aaf6808aacb8e4255d42b1cc6",
+    "jarSha256":  "9aa0643569c8feb4996d619fddc96d0c007565787f90882681029030532b27dd",
+    "java":  "jdk-17.0.21.1+2",
+    "frontendNode":  "v24.21.0",
+    "frontendPackageManager":  "pnpm 11.28.5",
+    "os":  "Microsoft Windows 11 家庭中文版",
+    "springBoot":  "3.3.5",
+    "mysql":  "8.0.45",
+    "demoSchema":  "ftdms_ai_demo",
+    "tableCount":  12,
+    "foodSeedCount":  12,
+    "exerciseSeedCount":  18,
+    "ports":  [
+                  {
+                      "address":  "127.0.0.1",
+                      "port":  18180
+                  },
+                  {
+                      "address":  "127.0.0.1",
+                      "port":  15173
+                  },
+                  {
+                      "address":  "127.0.0.1",
+                      "port":  13306
+                  }
+              ],
+    "gpu":  "NVIDIA GeForce RTX 4060 Laptop GPU, 596.49",
+    "regression":  {
+                       "backend":  "37/37 package successful; test DB H2; AI model stubbed in CI tests",
+                       "frontend":  "56/56 tests plus production build",
+                       "browserIntegration":  "5/5 existing tests using Edge and isolated MySQL; not real-model evidence"
+                   }
+}

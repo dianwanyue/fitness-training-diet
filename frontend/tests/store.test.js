@@ -231,6 +231,54 @@ test("an old loadRange cannot merge private records after logout and a new login
   assert.equal(state.loading.value, false);
 });
 
+test("AI generation is single-flight for its account but does not lock history or a new account", async () => {
+  const { state, remote } = await fixture();
+  const alice = deferred(), bob = deferred(), posted = [];
+  remote.generateAiReport = (period) => {
+    posted.push([state.user.value.username, period]);
+    return state.user.value.username === "alice" ? alice.promise : bob.promise;
+  };
+  remote.listAiReports = async () => ({ list: [], total: 0 });
+  const oldRequest = state.generateAiReport(7);
+  const stale = assert.rejects(oldRequest, /账户已切换/);
+  assert.equal(state.aiPendingPeriod.value, 7);
+  assert.equal(state.busy.value, false);
+  await assert.rejects(state.generateAiReport(30), /请勿重复提交/);
+  assert.equal((await state.listAiReports(1, 7)).total, 0);
+  await state.logout();
+  await state.login("alice", "unused");
+  assert.equal(state.aiPendingPeriod.value, 7);
+  await assert.rejects(state.generateAiReport(30), /请勿重复提交/);
+  await state.logout();
+  await state.login("bob", "unused");
+  assert.equal(state.aiPendingPeriod.value, null);
+  const currentRequest = state.generateAiReport(30);
+  assert.equal(state.aiPendingPeriod.value, 30);
+  alice.resolve({ id: "old-alice" });
+  await stale;
+  assert.equal(state.user.value.username, "bob");
+  assert.equal(state.aiPendingPeriod.value, 30);
+  bob.resolve({ id: "new-bob" });
+  assert.equal((await currentRequest).id, "new-bob");
+  assert.equal(state.aiPendingPeriod.value, null);
+  assert.deepEqual(posted, [["alice", 7], ["bob", 30]]);
+});
+
+test("a stale G4 401 cannot log out the new account", async () => {
+  const { state, remote } = await fixture();
+  const slow = deferred();
+  remote.generateAiReport = () => slow.promise;
+  const oldRequest = state.generateAiReport(7);
+  const stale = assert.rejects(oldRequest, (cause) => cause.code === 1002);
+  await state.logout();
+  await state.login("bob", "unused");
+  slow.reject(apiError("登录已失效", { status: 401, code: 1002 }));
+  await stale;
+  assert.equal(state.user.value.username, "bob");
+  assert.equal(state.aiPendingPeriod.value, null);
+  assert.equal(state.error.value, null);
+});
+
 test("a read begun before a mutation cannot overwrite the mutation's reread", async () => {
   const { state, remote } = await fixture();
   const delayed = deferred(), originalLoad = remote.loadRange;

@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "contractCommit": "d6e983b",
+  "backend": "http://127.0.0.1:18180/api/v1",
+  "mode": "real",
+  "expectedStatus": "SUCCESS",
+  "modelAvailability": "operator-controlled; inferred at API level from report status, not probed",
+  "syntheticAccounts": 2,
+  "startedAtUtc": "2026-11-25T06:05:25+00:00",
+  "checks": [
+    {
+      "check": "owner is a fresh ordinary user",
+      "pass": true
+    },
+    {
+      "check": "other is a fresh ordinary user",
+      "pass": true
+    },
+    {
+      "check": "distinct synthetic accounts",
+      "pass": true
+    },
+    {
+      "check": "G1 initially ungranted",
+      "pass": true
+    },
+    {
+      "check": "G2 grants keep the same effective consent and stored grant time",
+      "pass": true
+    },
+    {
+      "check": "G2 initial/repeated grants timestamps differ by at most one second",
+      "pass": true,
+      "observed": {
+        "response": "2026-11-25 14:05:25",
+        "persisted": "2026-11-25 14:05:25",
+        "deltaSeconds": 0.0,
+        "strictlyEqual": true
+      }
+    },
+    {
+      "check": "G5 rejected requests leave no history pagination/count",
+      "pass": true
+    },
+    {
+      "check": "G4 report fields present",
+      "pass": true
+    },
+    {
+      "check": "G4 matches requested real/degraded mode",
+      "pass": true,
+      "observed": "SUCCESS"
+    },
+    {
+      "check": "G4 id/count/period/createdAt",
+      "pass": true
+    },
+    {
+      "check": "G4 business-date window includes all fixtures",
+      "pass": true
+    },
+    {
+      "check": "G4 modelName/modelVersion/notice are populated",
+      "pass": true
+    },
+    {
+      "check": "G4 configured/returned model version matches operator expectation",
+      "pass": true
+    },
+    {
+      "check": "G4 real model returned nonempty content",
+      "pass": true
+    },
+    {
+      "check": "G4 missing sections are flagged rather than silently accepted",
+      "pass": true,
+      "observed": {
+        "missingSections": [],
+        "serverConsistencyWarning": true
+      }
+    },
+    {
+      "check": "G6 persisted report fields match G4 except time checked separately",
+      "pass": true
+    },
+    {
+      "check": "G4/G6 report creation timestamps differ by at most one second",
+      "pass": true,
+      "observed": {
+        "response": "2026-11-25 14:06:23",
+        "persisted": "2026-11-25 14:06:23",
+        "deltaSeconds": 0.0,
+        "strictlyEqual": true
+      }
+    },
+    {
+      "check": "G6 DS15 exact allowlist and fixture statistics",
+      "pass": true
+    },
+    {
+      "check": "G6 DS15 size and absence of credentials/synthetic identifiers",
+      "pass": true,
+      "observed": {
+        "compactUtf8Bytes": 725,
+        "validDays": 4
+      }
+    },
+    {
+      "check": "G5 owner history pagination/count",
+      "pass": true
+    },
+    {
+      "check": "G5 owner history row matches report",
+      "pass": true
+    },
+    {
+      "check": "G5 other account cannot list owner report pagination/count",
+      "pass": true
+    },
+    {
+      "check": "G3 revocation persisted for the same grant",
+      "pass": true
+    },
+    {
+      "check": "G3 revocation timestamps differ by at most one second",
+      "pass": true,
+      "observed": {
+        "response": "2026-11-25 14:06:23",
+        "persisted": "2026-11-25 14:06:23",
+        "deltaSeconds": 0.0,
+        "strictlyEqual": true
+      }
+    },
+    {
+      "check": "G6 retained original snapshot after consent revocation",
+      "pass": true
+    },
+    {
+      "check": "G5 history stays unchanged after revocation pagination/count",
+      "pass": true
+    },
+    {
+      "check": "G5 history stays unchanged after revocation row matches report",
+      "pass": true
+    },
+    {
+      "check": "G7 deletion has null data",
+      "pass": true
+    },
+    {
+      "check": "G5 deleted report absent from history pagination/count",
+      "pass": true
+    }
+  ],
+  "http": [
+    {
+      "step": "anonymous request rejected",
+      "method": "GET",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 401,
+      "expectedCode": 1002,
+      "http": 401,
+      "elapsedSeconds": 0.007,
+      "code": 1002
+    },
+    {
+      "step": "owner register",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.053,
+      "code": 0
+    },
+    {
+      "step": "owner login",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.05,
+      "code": 0
+    },
+    {
+      "step": "other register",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.069,
+      "code": 0
+    },
+    {
+      "step": "other login",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.06,
+      "code": 0
+    },
+    {
+      "step": "G1 initial consent",
+      "method": "GET",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.003,
+      "code": 0
+    },
+    {
+      "step": "G4 generation before consent",
+      "method": "POST",
+      "path": "/api/v1/ai/reports",
+      "expectedHttp": 200,
+      "expectedCode": 5001,
+      "http": 200,
+      "elapsedSeconds": 0.002,
+      "code": 5001
+    },
+    {
+      "step": "G2 invalid consent scope",
+      "method": "POST",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 1001,
+      "http": 200,
+      "elapsedSeconds": 0.002,
+      "code": 1001
+    },
+    {
+      "step": "G2 grant",
+      "method": "POST",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "G1 read back granted consent",
+      "method": "GET",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.019,
+      "code": 0
+    },
+    {
+      "step": "G2 grant again",
+      "method": "POST",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.005,
+      "code": 0
+    },
+    {
+      "step": "G4 invalid report period",
+      "method": "POST",
+      "path": "/api/v1/ai/reports",
+      "expectedHttp": 200,
+      "expectedCode": 1001,
+      "http": 200,
+      "elapsedSeconds": 0.027,
+      "code": 1001
+    },
+    {
+      "step": "G4 insufficient data",
+      "method": "POST",
+      "path": "/api/v1/ai/reports",
+      "expectedHttp": 200,
+      "expectedCode": 5003,
+      "http": 200,
+      "elapsedSeconds": 0.007,
+      "code": 5003
+    },
+    {
+      "step": "G5 rejected requests leave no history",
+      "method": "GET",
+      "path": "/api/v1/ai/reports?page=1&size=5",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.022,
+      "code": 0
+    },
+    {
+      "step": "seed nutrition goal",
+      "method": "POST",
+      "path": "/api/v1/goals",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "seed weight 1",
+      "method": "PUT",
+      "path": "/api/v1/body-records",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.003,
+      "code": 0
+    },
+    {
+      "step": "seed weight 2",
+      "method": "PUT",
+      "path": "/api/v1/body-records",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.003,
+      "code": 0
+    },
+    {
+      "step": "seed weight 3",
+      "method": "PUT",
+      "path": "/api/v1/body-records",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "read public seed catalog /foods",
+      "method": "GET",
+      "path": "/api/v1/foods?page=1&size=100",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.016,
+      "code": 0
+    },
+    {
+      "step": "seed meal 1",
+      "method": "POST",
+      "path": "/api/v1/diets",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.018,
+      "code": 0
+    },
+    {
+      "step": "seed meal 2",
+      "method": "POST",
+      "path": "/api/v1/diets",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "read public seed catalog /exercises",
+      "method": "GET",
+      "path": "/api/v1/exercises?page=1&size=100",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.002,
+      "code": 0
+    },
+    {
+      "step": "seed training plan 1",
+      "method": "POST",
+      "path": "/api/v1/plans",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.005,
+      "code": 0
+    },
+    {
+      "step": "seed actual workout linked to plan",
+      "method": "POST",
+      "path": "/api/v1/workouts",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "set training plan COMPLETED",
+      "method": "POST",
+      "path": "/api/v1/plans/6/status",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "seed training plan 2",
+      "method": "POST",
+      "path": "/api/v1/plans",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "set training plan CANCELLED",
+      "method": "POST",
+      "path": "/api/v1/plans/7/status",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "seed extra workout",
+      "method": "POST",
+      "path": "/api/v1/workouts",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.019,
+      "code": 0
+    },
+    {
+      "step": "G4 generate report",
+      "method": "POST",
+      "path": "/api/v1/ai/reports",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 55.605,
+      "code": 0
+    },
+    {
+      "step": "G6 owner detail",
+      "method": "GET",
+      "path": "/api/v1/ai/reports/2",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "G5 owner history",
+      "method": "GET",
+      "path": "/api/v1/ai/reports?page=1&size=5",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "G5 other account cannot list owner report",
+      "method": "GET",
+      "path": "/api/v1/ai/reports?page=1&size=5",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.018,
+      "code": 0
+    },
+    {
+      "step": "G6 other account cannot read owner report",
+      "method": "GET",
+      "path": "/api/v1/ai/reports/2",
+      "expectedHttp": 200,
+      "expectedCode": 1004,
+      "http": 200,
+      "elapsedSeconds": 0.017,
+      "code": 1004
+    },
+    {
+      "step": "G7 other account cannot delete owner report",
+      "method": "DELETE",
+      "path": "/api/v1/ai/reports/2",
+      "expectedHttp": 200,
+      "expectedCode": 1004,
+      "http": 200,
+      "elapsedSeconds": 0.015,
+      "code": 1004
+    },
+    {
+      "step": "G3 revoke consent",
+      "method": "DELETE",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.017,
+      "code": 0
+    },
+    {
+      "step": "G1 read consent after revocation",
+      "method": "GET",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.03,
+      "code": 0
+    },
+    {
+      "step": "G3 cannot revoke twice",
+      "method": "DELETE",
+      "path": "/api/v1/ai/consent",
+      "expectedHttp": 200,
+      "expectedCode": 5001,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 5001
+    },
+    {
+      "step": "G4 cannot generate after revocation even with sufficient data",
+      "method": "POST",
+      "path": "/api/v1/ai/reports",
+      "expectedHttp": 200,
+      "expectedCode": 5001,
+      "http": 200,
+      "elapsedSeconds": 0.003,
+      "code": 5001
+    },
+    {
+      "step": "G6 owner can still read the existing report after revocation",
+      "method": "GET",
+      "path": "/api/v1/ai/reports/2",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.003,
+      "code": 0
+    },
+    {
+      "step": "G5 history stays unchanged after revocation",
+      "method": "GET",
+      "path": "/api/v1/ai/reports?page=1&size=5",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.004,
+      "code": 0
+    },
+    {
+      "step": "G7 owner deletes report",
+      "method": "DELETE",
+      "path": "/api/v1/ai/reports/2",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.017,
+      "code": 0
+    },
+    {
+      "step": "G6 deleted report is no longer readable",
+      "method": "GET",
+      "path": "/api/v1/ai/reports/2",
+      "expectedHttp": 200,
+      "expectedCode": 1004,
+      "http": 200,
+      "elapsedSeconds": 0.014,
+      "code": 1004
+    },
+    {
+      "step": "G5 deleted report absent from history",
+      "method": "GET",
+      "path": "/api/v1/ai/reports?page=1&size=5",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.017,
+      "code": 0
+    },
+    {
+      "step": "owner logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.013,
+      "code": 0
+    },
+    {
+      "step": "other logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "expectedHttp": 200,
+      "expectedCode": 0,
+      "http": 200,
+      "elapsedSeconds": 0.016,
+      "code": 0
+    }
+  ],
+  "fixture": {
+    "bodyWeightKgByDate": {
+      "2026-11-21": 71.4,
+      "2026-11-22": 70.8,
+      "2026-11-24": 70.2
+    },
+    "mealGramsByDate": {
+      "2026-11-21": 100,
+      "2026-11-23": 140
+    },
+    "workoutDates": [
+      "2026-11-22",
+      "2026-11-23"
+    ],
+    "cancelledPlanDate": "2026-11-24",
+    "distinctRecordDates": [
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ]
+  },
+  "report": {
+    "id": 2,
+    "periodStart": "2026-11-19",
+    "periodEnd": "2026-11-25",
+    "periodDays": 7,
+    "status": "SUCCESS",
+    "validDays": 4,
+    "createdAt": "2026-11-25 14:06:23",
+    "content": "【数据概况】  \n统计周期为7天，覆盖2026年11月19日至25日，实际有效记录为4天，其中训练与饮食数据仅覆盖2天和3天，整体数据完整性不足。用户身高175厘米，体重70.2公斤，目标每日摄入2100大卡、120克蛋白质、240克碳水、65克脂肪。\n\n【训练执行】  \n计划进行2次训练，实际完成1次，取消1次，完成率为50%。训练总次数为2次，额外训练1次，表明存在超计划训练行为，但有效训练执行比例偏低，需关注计划与实际执行的匹配度。\n\n【营养摄入】  \n有效记录仅2天，平均每日摄入159.6大卡，蛋白质29.52克，碳水0.72克，脂肪4.08克，远低于目标值（蛋白质120克、碳水240克、脂肪65克），营养摄入严重不足，尤其碳水与脂肪摄入几乎为零。\n\n【体重趋势】  \n有效记录3天，体重从71.4公斤降至70.2公斤，总变化-1.2公斤，7日平均体重为70.8公斤，呈现轻微下降趋势，但数据点稀少，无法判断趋势稳定性。\n\n【可采取的调整】  \n建议增加饮食记录频次，确保营养摄入数据覆盖完整周期；提升训练计划执行率，避免取消计划；明确目标摄入值与实际差距，逐步调整饮食结构，确保蛋白质与碳水摄入达标。该项暂无足够记录，无法判断。",
+    "modelName": "Qwen3-4B-Instruct-2507",
+    "modelVersion": "qwen3:4b-instruct-2507-q4_K_M",
+    "notice": "本报告由后端统计值与本地模型生成，仅供一般健身参考，不构成医疗或营养处方。分析区间 7 天，有效记录 4 天；缺失日期未计入均值，完成率分母已剔除已取消计划。 模型输出与统计摘要存在未对应项（日均摄入=160），请以统计值为准。"
+  },
+  "summaryJson": {
+    "goal": {
+      "fatG": 65.0,
+      "kcal": 2100.0,
+      "carbG": 240.0,
+      "proteinG": 120.0
+    },
+    "intake": {
+      "avgFatG": 4.08,
+      "avgKcal": 159.6,
+      "avgCarbG": 0.72,
+      "validDays": 2,
+      "avgProteinG": 29.52
+    },
+    "weight": {
+      "last": 70.2,
+      "first": 71.4,
+      "change": -1.2,
+      "validDays": 3,
+      "sevenDayAvg": 70.8
+    },
+    "notices": [
+      "缺失记录的日期不计入任何均值，也不按零值处理",
+      "训练完成率的分母已剔除已取消计划",
+      "摘要仅含统计值与基础档案，不含姓名、手机号与用户名"
+    ],
+    "profile": {
+      "gender": "UNKNOWN",
+      "heightCm": 175.0,
+      "weightKg": 70.2
+    },
+    "training": {
+      "plannedCount": 2,
+      "workoutCount": 2,
+      "cancelledCount": 1,
+      "completedCount": 1,
+      "completionRate": 1.0,
+      "extraWorkoutCount": 1
+    },
+    "periodEnd": "2026-11-25",
+    "validDays": 4,
+    "periodDays": 7,
+    "periodStart": "2026-11-19"
+  },
+  "history": {
+    "G5 owner history": {
+      "page": 1,
+      "size": 5,
+      "total": 1,
+      "list": [
+        {
+          "id": 2,
+          "periodStart": "2026-11-19",
+          "periodEnd": "2026-11-25",
+          "periodDays": 7,
+          "status": "SUCCESS",
+          "validDays": 4,
+          "createdAt": "2026-11-25 14:06:23"
+        }
+      ]
+    },
+    "G5 history stays unchanged after revocation": {
+      "page": 1,
+      "size": 5,
+      "total": 1,
+      "list": [
+        {
+          "id": 2,
+          "periodStart": "2026-11-19",
+          "periodEnd": "2026-11-25",
+          "periodDays": 7,
+          "status": "SUCCESS",
+          "validDays": 4,
+          "createdAt": "2026-11-25 14:06:23"
+        }
+      ]
+    }
+  },
+  "result": "PASS",
+  "finishedAtUtc": "2026-11-25T06:06:23+00:00"
+}
