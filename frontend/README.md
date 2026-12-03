@@ -40,6 +40,18 @@ pnpm preview
 
 `preview` 也代理 `/api`，可本地验证构建产物。正式部署发布 `dist`，使用同源 HTTPS 反向代理把 `/api/` 原样转发给后端（不移除 `/api/v1`）。Vite 代理不会随静态文件部署；不配置正式反向代理会导致 API 404。若用跨域绝对 API 地址，需部署方另行设置后端 CORS 与 HTTPS，当前开发默认使用同源代理。前端使用 hash 路由。Web 构建不生成 APK。
 
+## 在模拟器运行 M5 调试 APK
+
+从 [M5 调试版发布页](https://github.com/dianwanyue/fitness-training-diet/releases/tag/m5-android-debug-20261202) 下载 `ftdms-m5-debug.apk`。按上文启动 Spring Boot H2 服务，确认本机 `127.0.0.1:8080` 有响应。启动一个 Android 模拟器，然后在 APK 所在目录运行以下命令。
+
+```sh
+adb devices
+adb -e reverse tcp:8080 tcp:8080
+adb -e install -r ./ftdms-m5-debug.apk
+```
+
+在模拟器打开「循练」，选择真实后端模式注册或登录。`adb -e` 适用于只有一个已连接模拟器的环境，多台时使用 `adb -s` 指定设备。调试 APK 通过回环地址和 ADB 转发访问后端。2026-12-03 的 Android 15 模拟器检查共 11 项通过，真机和正式 HTTPS 部署仍待验收。[模拟器验收记录](<../docs/联调/2026-12-03_M5_Android模拟器验收记录.md>)
+
 ## 已接入页面
 
 | 页面 | 真实接口与能力 |
@@ -55,7 +67,7 @@ pnpm preview
 
 保存后重新查询服务器，再发布页面数据；失败保留草稿。已确认写入但回读失败时明确提示「已保存，请刷新确认，不要重复提交」。顶部「刷新服务数据」用于主动重新连接/加载。
 
-**未交付**：管理员页面、改密页面、Capacitor/Android APK、Android 真机与正式部署验收。这些不应被本次 Web 核心联调结果代替。
+管理员页面和改密页面暂未交付。Android 调试 APK 已发布并通过模拟器验收，真机和正式部署验收待完成。
 
 ## 数据、会话与业务边界
 
