@@ -36,3 +36,4 @@
 
 # Windows 批处理：检出时保持 CRLF，避免 cmd 解析异常
 *.bat    text eol=crlf
+frontend/android/gradlew text eol=lf

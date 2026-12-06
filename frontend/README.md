@@ -40,6 +40,23 @@ pnpm preview
 
 `preview` 也代理 `/api`，可本地验证构建产物。正式部署发布 `dist`，使用同源 HTTPS 反向代理把 `/api/` 原样转发给后端（不移除 `/api/v1`）。Vite 代理不会随静态文件部署；不配置正式反向代理会导致 API 404。若用跨域绝对 API 地址，需部署方另行设置后端 CORS 与 HTTPS，当前开发默认使用同源代理。前端使用 hash 路由。Web 构建不生成 APK。
 
+## 从源码构建 Android 调试 APK
+
+需要 Node.js 22.12 或更高版本、pnpm 11.28.5、JDK 21 和 Android SDK Platform 35。让 `JAVA_HOME` 指向 JDK 21，并用 `ANDROID_HOME` 或 Android Studio 配置 SDK 路径。Gradle Wrapper 会使用 Gradle 8.11.1。Windows 下请使用只包含 ASCII 字符的检出路径。
+
+在 `frontend/` 执行以下命令。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm android:sync
+cd android
+.\gradlew.bat :app:assembleDebug
+```
+
+macOS / Linux 将最后一条命令改为 `./gradlew :app:assembleDebug`。生成的 APK 位于 `frontend/android/app/build/outputs/apk/debug/app-debug.apk`。如果使用 Android Studio，先运行 `pnpm android:sync`，再打开 `frontend/android/`。同步命令构建 Vue 页面，把 `dist` 复制到 Android，并生成插件配置。修改前端代码、API 地址或依赖后，重新同步再编译。
+
+`frontend/.env.android` 默认使用 `http://127.0.0.1:8080/api/v1`，通过下节的 ADB 转发连接后端。调试构建仅对 `127.0.0.1` 放行明文 HTTP。连接 HTTPS 后端时，在 `pnpm android:sync` 前设置 `VITE_API_BASE_URL`，包含完整 `/api/v1` 前缀。Web 构建继续使用原有的同源 API 配置。
+
 ## 在模拟器运行 M5 调试 APK
 
 从 [M5 调试版发布页](https://github.com/dianwanyue/fitness-training-diet/releases/tag/m5-android-debug-20261202) 下载 `ftdms-m5-debug.apk`。按上文启动 Spring Boot H2 服务，确认本机 `127.0.0.1:8080` 有响应。启动一个 Android 模拟器，然后在 APK 所在目录运行以下命令。

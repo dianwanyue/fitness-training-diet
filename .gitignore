@@ -33,3 +33,7 @@ output/
 # 后端构建产物与本地演示数据库
 backend/target/
 backend/data/
+
+# Android 打包产物
+*.apk
+*.aab
