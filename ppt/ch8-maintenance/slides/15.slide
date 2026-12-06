@@ -1,0 +1,77 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.4　与生命周期的关系　·　本次重点 1 / 2
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          四个阶段，各管一段可维护性
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 14 }}>
+      <Table
+        style={{ width: 1160, height: 360 }}
+        defaultTextStyle={{ fontSize: 14, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '阶段', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '这一阶段留下的东西', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '怎么影响可维护性', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'FTDMS 的做法', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: '需求分析', textStyle: { bold: true, color: '#0F172A' } },
+            '需求规格说明书、验收标准、约束',
+            '决定「改动算不算越界」。需求没写清的部分，维护时必然反复；可移植性、系统界面也要在这一阶段就提出来',
+            '43 条接口逐条给 FR 编号与错误码；日期区间、克重范围写成明确约束',
+          ],
+          [
+            { text: '设计', textStyle: { bold: true, color: '#0F172A' } },
+            '模块划分、接口、数据结构',
+            '决定「改一处要动几处」。耦合高、功能不独立，改一个规则就牵一发动全身',
+            '8 个模块；Service 只做编排，换算收进纯函数；快照四字段集中在一处赋值',
+          ],
+          [
+            { text: '编码', textStyle: { bold: true, color: '#0F172A' } },
+            '源程序、命名、注释、风格',
+            '决定「读懂要多久」。命名与内部说明文档是可维护性的第一现场',
+            'requireGrams / loadVisible 这类「动词+对象」命名；Javadoc 写决策而不是复述代码',
+          ],
+          [
+            { text: '测试', textStyle: { bold: true, color: '#0F172A' } },
+            '测试用例、测试记录、回归集',
+            '决定「改完敢不敢交付」。没有可复用的回归集，任何改动都是赌博',
+            '37 个后端 + 54 个前端用例，改口径后 15 分钟跑完一轮回归',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 36, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 17, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold', flex: 1 }}>
+          教材在 8.4.3 里按同样的顺序讲复审：需求复审要标出「将来可能改」的部分，设计复审要从易改、模块化、功能独立出发。
+        </Text>
+        <Text style={{ fontSize: 14, color: '#94A3B8', width: 340, lineHeight: 1.55 }}>
+          四个阶段不是并列的：越靠前，决定的是「能不能改」；越靠后，决定的是「敢不敢改」。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>15 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

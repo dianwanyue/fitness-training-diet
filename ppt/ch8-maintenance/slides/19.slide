@@ -1,0 +1,49 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.4.3　可维护性复审
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          四个时点，一次比一次正式
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ flexDirection: 'row', gap: 0, alignItems: 'stretch', height: 300 }}>
+        {[
+          ['需求分析复审', '标出「将来要改进」「可能会修改」的部分；讨论可移植性；考虑影响维护的系统界面', '需求评审'],
+          ['设计复审', '从容易修改、模块化、功能独立出发评价结构与过程；对将来可能修改的部分预作准备', '总体设计 / 详细设计评审'],
+          ['代码复审', '强调编码风格与内部说明文档这两个影响可维护性的因素', '合并前自审清单'],
+          ['配置复审', '测试结束时最正式的一次：配置成分完整、一致、可理解，且已编目归档', '交付前配置复查'],
+        ].map((r, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 8, paddingRight: 18, border: { right: { width: i < 3 ? 1 : 0, color: '#E2E8F0' } }, paddingLeft: i > 0 ? 18 : 0 }}>
+            <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#14B8A6' }}>{`0${i + 1}`}</Text>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.3 }}>{r[0]}</Text>
+            <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.55, flex: 1 }}>{r[1]}</Text>
+            <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.4 }}>我们：{r[2]}</Text>
+          </Box>
+        ))}
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 15, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold', flex: 1 }}>
+          复审要回答两个问题：文档还能不能准确反映当前状态？改动有没有同步到用户文档？—— 结论必须回写到设计与文档，否则下一次维护还得重来。
+        </Text>
+        <Text style={{ fontSize: 13, color: '#94A3B8', width: 380, lineHeight: 1.55 }}>
+          教材的原话：在软件再次交付使用之前对配置做严格复审，可以大大减少文档问题。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>19 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

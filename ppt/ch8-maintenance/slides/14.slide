@@ -1,0 +1,52 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.4　软件的可维护性
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          可维护性，就是「改得动」的程度
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 20 }}>
+      <Text style={{ fontSize: 26, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+        维护人员<Text style={{ color: '#14B8A6' }}>理解</Text>、<Text style={{ color: '#14B8A6' }}>改正</Text>、<Text style={{ color: '#14B8A6' }}>改动</Text>或<Text style={{ color: '#14B8A6' }}>改进</Text>这个软件的难易程度。
+      </Text>
+
+      <Box style={{ flexDirection: 'row', gap: 20 }}>
+        {[
+          ['理解', '读得懂', '结构、功能、接口、内部处理过程能不能被外来读者看懂'],
+          ['改正', '找得到错', '诊断和测试的容易程度，取决于软件容易理解的程度'],
+          ['改动', '改得动', '与耦合、内聚、信息隐藏、局部化直接相关'],
+          ['改进', '加得上', '能不能在不破坏原结构的前提下增加新功能'],
+        ].map((r, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 6, background: '#F1F5F9', padding: '16px 18px' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A' }}>{r[0]}</Text>
+            <Text style={{ fontSize: 13, color: '#0F766E', fontWeight: 'bold' }}>{r[1]}</Text>
+            <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.55 }}>{r[2]}</Text>
+          </Box>
+        ))}
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 18, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold', flex: 1 }}>
+          教材把话说到最重：提高可维护性，是支配软件工程方法学所有步骤的关键目标。
+        </Text>
+        <Text style={{ fontSize: 14, color: '#94A3B8', width: 400, lineHeight: 1.55 }}>
+          换句话说：可维护性不是维护阶段才产生的属性，而是前面每个阶段一点点「存」进去的 —— 这正是 8.4 之后要展开的主线。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>14 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

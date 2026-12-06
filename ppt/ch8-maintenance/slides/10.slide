@@ -1,0 +1,28 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'flex-end', height: 30 }}>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 0 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginBottom: 18 }}>
+        <Box style={{ width: 4, height: 26, background: '#F97316' }} />
+        <Text style={{ fontSize: 13, color: '#0EA5E9', letterSpacing: 2 }}>PART TWO　·　8.3</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 32 }}>
+        <Text style={{ fontSize: 96, fontWeight: 'bold', color: '#E2E8F0', lineHeight: 1 }}>
+          02
+        </Text>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.25 }}>
+          维护过程
+        </Text>
+      </Box>
+      <Box style={{ width: 1160, height: 1, background: '#E2E8F0', marginTop: 32, marginBottom: 26 }} />
+      <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.7 }}>
+        维护不是随手改一行代码：从提出要求、评估影响、批准，到修改、测试、复审，它有一套和开发同构的流程。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 30 }} />
+  </Box>
+</Slide>

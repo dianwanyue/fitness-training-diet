@@ -9,40 +9,49 @@
       <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
     </Box>
 
-    <Box style={{ flexDirection: 'row', gap: 56, height: 470, marginTop: 44 }}>
-      <Box style={{ width: 300, flexDirection: 'column', gap: 16, justifyContent: 'center' }}>
+    <Box style={{ flexDirection: 'row', gap: 48, height: 470, marginTop: 38 }}>
+      <Box style={{ width: 272, flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
         <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
           导览
         </Text>
-        <Text style={{ fontSize: 13.5, color: '#475569', lineHeight: 1.7 }}>
-          第 7 章共 9 节。按「基础 → 层次 → 白盒 → 收尾」四段推进，7.6 白盒测试是本次重点。
+        <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.7 }}>
+          第 7 章共 9 节，全章 25 分钟。7.6 白盒测试是本次重点，占 10 分钟，含教材例题与本项目案例。
         </Text>
-        <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.6 }}>
-          全章 25 分钟　·　7.6 占 10 分钟
+        <Box style={{ height: 1, background: '#E2E8F0', marginTop: 4, marginBottom: 4 }} />
+        <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.9 }}>
+          收尾　小结 29<br />
+          　　　成员贡献 30<br />
+          　　　参考文献 31
         </Text>
       </Box>
 
-      <Box style={{ flex: 1, flexDirection: 'column', gap: 22 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
         {[
-          { n: '01', t: '编码与测试基础', s: '7.1 编码 · 7.2 软件测试基础 · 6 min' },
-          { n: '02', t: '三个测试层次', s: '7.3 单元测试 · 7.4 集成测试 · 7.5 确认测试 · 5 min' },
-          { n: '03', t: '白盒测试与逻辑覆盖', s: '7.6 白盒测试技术（重点 7.6.1）· 10 min' },
-          { n: '04', t: '黑盒、调试与可靠性', s: '7.7 黑盒测试 · 7.8 调试 · 7.9 软件可靠性 · 4 min' },
-        ].map((it) => (
-          <Box key={it.n} style={{ flexDirection: 'row', alignItems: 'center', gap: 22, height: 73, background: '#F1F5F9', padding: '0 22px' }}>
-            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#14B8A6', width: 40 }}>{it.n}</Text>
-            <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
-              <Text style={{ fontSize: 16.5, fontWeight: 'bold', color: '#0F172A' }}>{it.t}</Text>
-              <Text style={{ fontSize: 11, color: '#94A3B8' }}>{it.s}</Text>
+          { n: '01', t: '编码与测试基础', p: '03', subs: [['7.1 编码', '04'], ['7.2 软件测试基础', '06']] },
+          { n: '02', t: '三个测试层次', p: '09', subs: [['7.3 单元测试', '10'], ['7.4 集成测试', '12'], ['7.5 确认测试', '13']] },
+          { n: '03', t: '白盒测试与逻辑覆盖', p: '14', subs: [['7.6 白盒测试技术', '15'], ['7.6.1 逻辑覆盖之一（重点）', '16'], ['项目案例：FTDMS 改克重分支', '20'], ['7.6.2 控制结构测试', '24']] },
+          { n: '04', t: '黑盒、调试与可靠性', p: '25', subs: [['7.7 黑盒测试技术', '26'], ['7.8 调试', '27'], ['7.9 软件可靠性', '28']] },
+        ].map((g) => (
+          <Box key={g.n} style={{ flexDirection: 'column', gap: 4 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+              <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#14B8A6', width: 40 }}>{g.n}</Text>
+              <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A', flex: 1 }}>{g.t}</Text>
+              <Text style={{ fontSize: 13, color: '#94A3B8' }}>{g.p}</Text>
             </Box>
+            {g.subs.map((s, i) => (
+              <Box key={i} style={{ flexDirection: 'row', alignItems: 'baseline', paddingLeft: 40 }}>
+                <Text style={{ fontSize: 13.5, color: '#475569', flex: 1 }}>{s[0]}</Text>
+                <Text style={{ fontSize: 12, color: '#94A3B8' }}>{s[1]}</Text>
+              </Box>
+            ))}
           </Box>
         ))}
       </Box>
     </Box>
 
-    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 40, marginTop: 14 }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 40, marginTop: 16 }}>
       <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
-      <Text style={{ fontSize: 11, color: '#94A3B8' }}>02 / 30</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>02 / 32</Text>
     </Box>
   </Box>
 </Slide>

@@ -1,0 +1,95 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          附　小组成员评价与贡献
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          谁做了什么，做得怎么样
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ height: 210, flexDirection: 'row', background: '#F1F5F9', border: '1px solid #DCE3EC' }}>
+        <Box style={{ width: 4, background: '#14B8A6' }} />
+        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', padding: '20px 22px', gap: 22 }}>
+          <Box style={{ width: 148, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>方文锦</Text>
+            <Text style={{ fontSize: 12, color: '#64748B', lineHeight: 1.6 }}>重点页 · 证据链设计<br />现场讲解</Text>
+            <Box style={{ width: 24, height: 2, background: '#14B8A6', marginTop: 4 }} />
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
+            {[
+              '重点页 6 页：8.4 可维护性（14–19），含与生命周期的关系两页',
+              '证据链设计：把「四阶段影响可维护性」落成 FTDMS 的四个证据（FR-12 → 1 个类 → 91 个用例）',
+              '现场讲解 25 分钟，负责节奏控制与答疑',
+            ].map((t, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 14, color: '#14B8A6', width: 12, lineHeight: 1.6 }}>·</Text>
+                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
+              </Box>
+            ))}
+            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2 }} />
+            <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 11, color: '#14B8A6', lineHeight: 1.7 }}>评价</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>
+                重点部分独立完成，讲解节奏稳；把教材的「阶段影响」讲成了可核查的项目证据。
+              </Text>
+            </Box>
+          </Box>
+          <Box style={{ width: 96, background: '#0F172A', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>95</Text>
+            <Text style={{ fontSize: 10, color: '#CBD5E1' }}>绩效合格</Text>
+          </Box>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 198, flexDirection: 'row', background: '#F1F5F9', border: '1px solid #DCE3EC' }}>
+        <Box style={{ width: 4, background: '#0EA5E9' }} />
+        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', padding: '20px 22px', gap: 22 }}>
+          <Box style={{ width: 148, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>陈智杰</Text>
+            <Text style={{ fontSize: 12, color: '#64748B', lineHeight: 1.6 }}>资料整理 · 非重点页<br />最后审查</Text>
+            <Box style={{ width: 24, height: 2, background: '#0EA5E9', marginTop: 4 }} />
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
+            {[
+              '资料整理：教材第 8 章全章梳理、23 组分工表解读、项目文档与版本记录取证',
+              '非重点页 12 页：8.1–8.3、8.5–8.6 与本章小结',
+              '最后审查：与课件逐条比对关键数字（4 倍、75→4000、14–40 倍、18 项记录、6 类活动），统一版式与页脚',
+            ].map((t, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 14, color: '#0EA5E9', width: 12, lineHeight: 1.6 }}>·</Text>
+                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
+              </Box>
+            ))}
+            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2 }} />
+            <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 11, color: '#0EA5E9', lineHeight: 1.7 }}>评价</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>
+                交付准时；审查环节逐条核对教材数字，全篇版式、页码与页脚统一到位。
+              </Text>
+            </Box>
+          </Box>
+          <Box style={{ width: 96, background: '#0F172A', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>85</Text>
+            <Text style={{ fontSize: 10, color: '#CBD5E1' }}>绩效合格</Text>
+          </Box>
+        </Box>
+      </Box>
+
+      <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.7, marginTop: 2 }}>
+        评分依据：承担页数与难度、交付质量、协作与审查贡献。两人同属「绩效合格」档，分值差异主要来自重点部分（8.4 与生命周期）的独立承担量。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>25 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

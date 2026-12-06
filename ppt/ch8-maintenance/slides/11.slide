@@ -1,0 +1,74 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.3　软件维护过程
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          先有责任链，再有两张表
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>维护组织：三个角色，一条责任链</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          {[
+            ['维护管理员', '接收维护要求，转交给对应产品的系统管理员'],
+            ['系统管理员', '被指定熟悉一小部分产品程序的技术人员，负责评价维护任务'],
+            ['变化授权人', '根据评价结果，决定应该进行哪些活动'],
+          ].map((r, i) => (
+            <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+              <Box style={{ flex: 1, flexDirection: 'column', gap: 4, background: '#F1F5F9', padding: '12px 16px' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0F172A' }}>{r[0]}</Text>
+                <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.45 }}>{r[1]}</Text>
+              </Box>
+              {i < 2 ? <Text style={{ fontSize: 18, color: '#94A3B8', width: 28, textAlign: 'center' }}>›</Text> : null}
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.55 }}>
+          教材强调：即使小团队，也要非正式地委托责任；维护开始前把责任说清楚，能大幅减少混乱。
+        </Text>
+      </Box>
+
+      <Box style={{ flexDirection: 'row', gap: 36, height: 250 }}>
+        <Box style={{ width: 540, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F766E' }}>维护要求表（软件问题报告表）</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            由提出维护的用户填写，是计划维护活动的基础。遇到错误时，必须完整描述导致错误的环境：输入数据、全部输出数据以及其他有关信息；适应性或完善性要求则附一份简短的需求说明书。
+          </Text>
+          <Text style={{ fontSize: 13, color: '#94A3B8', lineHeight: 1.55 }}>
+            对应我们的 issue 模板：现象、复现步骤、期望结果、影响版本、截图。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F766E' }}>软件修改报告（内部）</Text>
+          {[
+            '满足要求所需的工作量',
+            '维护要求的性质（哪一类维护）',
+            '这项要求的优先次序',
+            '与修改有关的事后数据',
+          ].map((t, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 14, color: '#14B8A6', width: 12, lineHeight: 1.5 }}>·</Text>
+              <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.5, flex: 1 }}>{t}</Text>
+            </Box>
+          ))}
+          <Text style={{ fontSize: 13, color: '#94A3B8', lineHeight: 1.55 }}>
+            提交变化授权人审查批准后，才能拟定进一步的维护计划。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>11 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

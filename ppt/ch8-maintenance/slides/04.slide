@@ -1,0 +1,57 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.1　软件维护的定义
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          维护，是交付之后的第二次开发
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 20 }}>
+      <Box style={{ flexDirection: 'row', gap: 52, height: 419 }}>
+        <Box style={{ width: 500, flexDirection: 'column', gap: 16 }}>
+          <Text style={{ fontSize: 22, color: '#0F172A', lineHeight: 1.65, fontWeight: 'bold' }}>
+            所谓软件维护，就是在软件已经交付使用之后，为了改正错误或满足新的需要而修改软件的过程。
+          </Text>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.7 }}>
+            教材用交付后的四项活动来定义它：改正性、适应性、完善性、预防性。四类活动都必须作用于整个软件配置 —— 维护文档和维护代码同样重要。
+          </Text>
+          <Text style={{ fontSize: 16, color: '#0F172A', lineHeight: 1.7, fontWeight: 'bold' }}>
+            一个反直觉的事实：全部维护活动里一半以上是完善性维护，而不是改错。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 18 }}>
+          {[
+            ['位置', '生命周期的最后一个阶段，也是持续时间最长、代价最大的一个阶段。'],
+            ['任务', '保证软件在一个相当长的时期能够正常运行，而不只是「交付时能跑」。'],
+            ['量级', '大型软件的维护成本约为开发成本的 4 倍，维护工作量远大于开发。'],
+          ].map((r, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 18, alignItems: 'flex-start', paddingBottom: 16, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+              <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#14B8A6', width: 44, lineHeight: 1.6 }}>{r[0]}</Text>
+              <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.65, flex: 1 }}>{r[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 17, color: '#FFFFFF' }}>
+          对照本项目：M4 后端完成、M5 交付 APK 之后才算进入维护期；我们提前做的可维护性投入，正是为了那一天。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>04 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

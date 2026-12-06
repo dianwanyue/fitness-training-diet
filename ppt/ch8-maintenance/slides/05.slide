@@ -1,0 +1,77 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.1.1 – 8.1.4　四类维护活动
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          四类维护，同一段代码上的四种动机
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 14 }}>
+      <Table
+        style={{ width: 1160, height: 330 }}
+        defaultTextStyle={{ fontSize: 14, textAlign: 'left', color: '#475569' }}
+        defaultCellStyle={{
+          border: {
+            left: { width: 1, color: '#E2E8F0' },
+            right: { width: 1, color: '#E2E8F0' },
+            top: { width: 1, color: '#E2E8F0' },
+            bottom: { width: 1, color: '#E2E8F0' },
+          },
+        }}
+        cells={[
+          [
+            { text: '类型', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '什么时候发生', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: 'FTDMS 里的实例', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+            { text: '教材口径', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0F172A' } } },
+          ],
+          [
+            { text: '改正性', textStyle: { bold: true, color: '#0F172A' } },
+            '使用中用户发现程序错误，报告给维护人员',
+            'AI 摘要的「有效天数」把饮食∪训练∪体重的并集写成了交集，报告被 5003 拦下 —— 定位后改正',
+            '诊断并改正错误',
+          ],
+          [
+            { text: '适应性', textStyle: { bold: true, color: '#0F172A' } },
+            '外部环境变了：数据库、JDK、操作系统、时区',
+            'MySQL 基线 8.4，本机 8.0.46 上完成部署验证；新增 H2 profile 让项目零依赖试跑；全链路统一 Asia/Shanghai',
+            '与变化了的环境适当配合',
+          ],
+          [
+            { text: '完善性', textStyle: { bold: true, color: '#0F172A' } },
+            '系统跑得好好的，用户提出加功能或改进',
+            '在原有 7 族接口上新增 AI 分析族（G1–G7），接口总数到 43 条；底栏从 6 项扩到 7 项、AI 居中',
+            '通常占维护工作的大部分',
+          ],
+          [
+            { text: '预防性', textStyle: { bold: true, color: '#0F172A' } },
+            '为了将来更好维护或更可靠，主动修改',
+            '把散落的日期规则抽成 DateGuard、统一错误码（1001/1004/4001/5001/5003）、补到 37 个后端用例',
+            '目前相对比较少',
+          ],
+        ]}
+      />
+
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 17, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold', flex: 1 }}>
+          判断类型不看改了多少行，看动机：是纠错、适应环境、满足新需求，还是为将来铺路。
+        </Text>
+        <Text style={{ fontSize: 15, color: '#94A3B8', width: 380, lineHeight: 1.55 }}>
+          同一个改动在用户眼里可能是「改错」，在开发眼里可能是「改进」——教材特别提醒：意见不一致时要协商确定类型。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>05 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

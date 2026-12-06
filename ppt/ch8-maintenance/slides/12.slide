@@ -1,0 +1,92 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.3　维护的事件流、记录与度量
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          一条要求要走完的路
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'row', gap: 40 }}>
+      <Box style={{ width: 620, flexDirection: 'column', gap: 10 }}>
+        <svg width={600} height={392} viewBox='0 0 620 405'>
+          <rect x='10' y='10' width='200' height='52' fill='#0F172A' />
+          <text x='110' y='42' fontSize='14' fill='#FFFFFF' textAnchor='middle'>维护要求（报告表）</text>
+
+          <path d='M110 62 L110 84' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M106 80 L110 88 L114 80' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+
+          <rect x='10' y='88' width='200' height='52' fill='#F1F5F9' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='110' y='120' fontSize='14' fill='#0F172A' textAnchor='middle'>确定维护类型</text>
+
+          <path d='M210 114 L246 114 L246 158 L282 158' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M278 154 L286 158 L278 162' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <text x='216' y='106' fontSize='11' fill='#94A3B8'>改正性</text>
+
+          <path d='M210 114 L246 114 L246 244 L282 244' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M278 240 L286 244 L278 248' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <text x='216' y='236' fontSize='11' fill='#94A3B8'>适应性 / 完善性</text>
+
+          <rect x='286' y='132' width='190' height='52' fill='#F1F5F9' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='381' y='155' fontSize='13' fill='#0F172A' textAnchor='middle'>估量错误严重程度</text>
+          <text x='381' y='173' fontSize='11' fill='#94A3B8' textAnchor='middle'>严重 → 立即分析</text>
+
+          <rect x='286' y='218' width='190' height='52' fill='#F1F5F9' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='381' y='241' fontSize='13' fill='#0F172A' textAnchor='middle'>定优先次序、排期</text>
+          <text x='381' y='259' fontSize='11' fill='#94A3B8' textAnchor='middle'>高优先级可立即开工</text>
+
+          <path d='M381 184 L381 212' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M377 208 L381 216 L385 208' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M381 270 L381 296' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M377 292 L381 300 L385 292' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+
+          <rect x='10' y='300' width='466' height='48' fill='#F1F5F9' stroke='#E2E8F0' strokeWidth='1' />
+          <text x='243' y='329' fontSize='13' fill='#0F172A' textAnchor='middle'>改设计 → 复查 → 改代码 → 单元/集成测试（含回归）→ 验收</text>
+
+          <path d='M243 348 L243 362' stroke='#94A3B8' strokeWidth='1.2' />
+          <path d='M239 358 L243 366 L247 358' fill='none' stroke='#94A3B8' strokeWidth='1.2' />
+
+          <rect x='10' y='366' width='200' height='34' fill='#17234D' />
+          <text x='110' y='388' fontSize='13' fill='#FFFFFF' textAnchor='middle'>复审（再次检验配置）</text>
+        </svg>
+        <Text style={{ fontSize: 13, color: '#94A3B8', lineHeight: 1.5 }}>
+          图 8.1 的简化版：不论哪类维护，技术工作相同 —— 改设计、复查、改代码、测试（含回归）、验收、复审。
+        </Text>
+      </Box>
+
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>维护记录（Swanson 提了 18 项）</Text>
+          <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.55 }}>
+            程序标识、源语句数、机器指令条数、所用语言、安装日期、运行次数、失效次数、变动层次与标识、增删源语句数、每个改动的人时数、改动日期、工程师、要求表标识、维护类型、起止日期、累计人时、纯效益。
+          </Text>
+          <Text style={{ fontSize: 13, color: '#94A3B8', lineHeight: 1.5 }}>
+            我们实际在记：commit 里的改动类型、影响文件数、用例增减、issue 编号 —— 18 项里的 6 项。
+          </Text>
+        </Box>
+        <Box style={{ height: 1, background: '#E2E8F0' }} />
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>评价维护活动：七个度量</Text>
+          <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.55 }}>
+            每次运行平均失效次数、每类维护的总人时、平均每个程序的变动数、增删一条源语句平均人时、每种语言的人时、要求表的平均周转时间、各类维护所占百分比。
+          </Text>
+        </Box>
+        <Box style={{ height: 1, background: '#E2E8F0' }} />
+        <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+          最后一步是「处境复查」：这次为什么难？缺了哪些资源？主要障碍是什么？下次怎么避免。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>12 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

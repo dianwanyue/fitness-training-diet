@@ -1,0 +1,48 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.4　与生命周期的关系　·　本次重点 2 / 2
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          一条需求，从 FR-12 走到 91 个用例
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.6 }}>
+        把「可维护性」拆成可验证的证据：同一条克重规则，在四个阶段分别留下了什么，维护时又是怎么被用上的。
+      </Text>
+
+      {[
+        ['需求', 'FR-12：克重 1–2000 g，越界返回 4001', '维护时不用猜「这算 bug 还是新需求」——需求里已经写死了边界与错误码，改动是否越界一目了然。'],
+        ['设计', 'DietService 只做编排，换算收进 NutritionCalculator；四项快照集中赋值', '改「按比例换算」这一件事，只动 1 个类的 2 个私有方法，Controller 与前端都不需要动。'],
+        ['编码', 'requireGrams 命名直白；Javadoc 解释「为什么用 compareTo 而不是 equals」', '半年后回来看，注释回答的是当时的决策，不是复述代码——读 10 分钟能接上手。'],
+        ['测试', '37 个后端用例 + 54 个前端用例；AI 摘要口径那次改完跑全量回归', '回归直接暴露了「并集写成交集」的问题：改动敢做，是因为有网兜着。'],
+      ].map((r, i) => (
+        <Box key={i} style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start', paddingBottom: 14, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+          <Box style={{ width: 92, flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#14B8A6' }}>{`0${i + 1}`}</Text>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0F172A' }}>{r[0]}</Text>
+          </Box>
+          <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.55, width: 420, fontWeight: 'bold' }}>{r[1]}</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.55, flex: 1 }}>{r[2]}</Text>
+        </Box>
+      ))}
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Text style={{ fontSize: 17, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold' }}>
+        结论：可维护性不是维护阶段才有的属性，它是前四个阶段一笔一笔存进去的 —— 维护阶段只是把它取出来用。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>16 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

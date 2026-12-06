@@ -1,0 +1,63 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.6　数据重构与实施要点
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          数据一动，牵动全局
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ flexDirection: 'row', gap: 44, height: 340 }}>
+        <Box style={{ width: 540, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F766E' }}>数据重构为什么更重</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.65 }}>
+            与代码重构不同，数据重构发生在相当低的抽象层次上，是一种全范围的再工程活动 —— 对数据的修改必然导致体系结构或代码层的改变。
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.65 }}>
+            多数情况下它始于逆向工程：分解当前使用的数据体系结构，必要时定义数据模型，标识数据对象与属性，并从软件质量角度复审现存的数据结构。
+          </Text>
+          <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold' }}>
+            教材的判断标准：当数据结构较差时（例如关系型方法本可大大简化、却用平坦文件实现），就应该对数据做再工程。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F766E' }}>实施要点：先算账，再动手</Text>
+          {[
+            ['选谁', '按业务重要程度、寿命、可维护性、预期修改次数排序，别对「快退休」的系统大动干戈'],
+            ['文档', '资源有限时用「使用时建文档」：只在真要改的地方补齐，而不是全面重写'],
+            ['顺序', '先逆向工程看懂，再决定重构哪一层；数据重构往往最后做、代价最高'],
+            ['收尾', '重构后的代码必须复审与测试，确认没有引入异常，并同步更新代码文档'],
+          ].map((r, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#0F172A', width: 34, lineHeight: 1.6 }}>{r[0]}</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>{r[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 36, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 15, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold', flex: 1 }}>
+          我们的一次取舍：12 张表里有 4 个营养快照字段，按范式看是冗余；但历史记录必须保留当时的食物口径 —— 冗余是刻意的，不能为了「规范」把它拆掉。
+        </Text>
+        <Text style={{ fontSize: 13, color: '#94A3B8', width: 340, lineHeight: 1.55 }}>
+          这正是数据重构要先问业务、再谈范式的原因。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>23 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

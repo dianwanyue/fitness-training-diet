@@ -1,0 +1,41 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.2　软件维护的特点
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          三个特点，其实是同一个病根
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      {[
+        ['01', '结构化与非结构化，差别巨大', '有完整软件配置时，维护从评价设计文档开始；只有代码时，维护从「艰苦地读代码」开始。前者是工程，后者是考古。'],
+        ['02', '维护的代价高昂', '大型软件维护成本约为开发的 4 倍；美国空军飞控软件每条指令开发 75 美元、维护约 4000 美元，生产率降到约 1/50。'],
+        ['03', '维护的问题很多', '读不懂别人的程序、文档不合格、原开发者已不在、设计时没考虑将来修改、维护不受重视 —— 五条几乎都指向「配置不完整」。'],
+      ].map((r, i) => (
+        <Box key={i} style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start', paddingBottom: 20, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+          <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#14B8A6', width: 44, lineHeight: 1.2 }}>{r[0]}</Text>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.3 }}>{r[1]}</Text>
+            <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.6 }}>{r[2]}</Text>
+          </Box>
+        </Box>
+      ))}
+
+      <Text style={{ fontSize: 17, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+        病根是同一个：软件配置不完整、设计时没给「将来的修改」留余地。所以后面 8.4 才把可维护性提到方法学的高度。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>06 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

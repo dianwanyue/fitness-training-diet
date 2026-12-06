@@ -1,0 +1,71 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.2.1　结构化维护与非结构化维护
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          差的不是能力，是有没有配置
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 20 }}>
+      <Box style={{ flexDirection: 'row', gap: 44, height: 330 }}>
+        <Box style={{ width: 540, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#DC2626' }}>非结构化维护：只有代码</Text>
+          <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.65 }}>
+            软件配置的唯一成分是程序代码。维护从艰苦地评价代码开始，常常因为内部文档不足而更困难：
+          </Text>
+          {[
+            '对软件结构、全程数据结构、系统接口、性能与设计约束容易产生误解',
+            '对代码所做改动的后果难以估量',
+            '代价：浪费精力，还要挨一轮「改坏了」的挫折',
+          ].map((t, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 14, color: '#DC2626', width: 12, lineHeight: 1.6 }}>·</Text>
+              <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
+            </Box>
+          ))}
+          <Text style={{ fontSize: 14, color: '#94A3B8', lineHeight: 1.55 }}>
+            教材的判断：这是「没有用良好定义的方法学开发软件」的必然结果。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0F766E' }}>结构化维护：有完整配置</Text>
+          <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.65 }}>
+            维护从评价设计文档开始，先确定结构、性能与接口，再估量改动影响、计划实施途径：
+          </Text>
+          {[
+            '① 修改设计，并对修改仔细复查',
+            '② 编写相应的源程序代码',
+            '③ 用测试说明书里的信息做回归测试',
+            '④ 把修改后的软件再次交付使用',
+          ].map((t, i) => (
+            <Text key={i} style={{ fontSize: 14, color: '#475569', lineHeight: 1.65, paddingLeft: 2 }}>{t}</Text>
+          ))}
+          <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold' }}>
+            配置齐全不能保证没问题，但能少走弯路、提高维护的总体质量。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'baseline' }}>
+        <Text style={{ fontSize: 13, color: '#0EA5E9', width: 92 }}>我们的配置</Text>
+        <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.6, flex: 1 }}>
+          SRS V1.5、接口文档 V1.5、详细设计 V1.0、数据字典、测试记录、原型 v1.2 —— 改一条规则，能顺着文档查到影响面，这就是结构化维护的底气。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>07 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

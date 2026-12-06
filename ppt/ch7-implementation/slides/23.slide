@@ -48,7 +48,7 @@
 
     <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
       <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
-      <Text style={{ fontSize: 11, color: '#94A3B8' }}>23 / 30</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>23 / 32</Text>
     </Box>
   </Box>
 </Slide>

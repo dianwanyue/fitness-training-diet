@@ -1,0 +1,44 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.2.3　维护的问题
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          五个老问题，五个可落地的应对
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 12 }}>
+      {[
+        ['理解别人写的程序很难', '配置成分越少越难，只剩代码时尤其严重', '命名写「做什么」（requireGrams、loadVisible），注释写「为什么」（为什么用 compareTo 而不是 equals）'],
+        ['文档不合格或显著不足', '「有文档」只是第一步，与代码一致的文档才有价值', '文档与代码同版本管理：SRS V1.5 与接口文档 V1.5 一一对应，改口径必同步'],
+        ['别指望原开发者随时解释', '维护期很长，需要解释时写程序的人可能已不在', '把决策写进设计文档与 Javadoc，让文档替人说话'],
+        ['设计时没考虑将来修改', '不用强调模块独立的方法学，改起来既难又易错', '按「变化频率」切模块：DietService 只管编排，换算收进 NutritionCalculator 纯函数'],
+        ['维护不是吸引人的工作', '很大程度上是因为维护总在受挫', '用测试和工具降低挫败：37 + 54 个用例，回归 15 分钟跑完'],
+      ].map((r, i) => (
+        <Box key={i} style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start', paddingBottom: 12, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
+          <Text style={{ fontSize: 15, fontFamily: 'Consolas', color: '#14B8A6', width: 26, lineHeight: 1.6 }}>{`0${i + 1}`}</Text>
+          <Box style={{ width: 280, flexDirection: 'column', gap: 3 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{r[0]}</Text>
+            <Text style={{ fontSize: 13, color: '#94A3B8', lineHeight: 1.45 }}>{r[1]}</Text>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.55, flex: 1 }}>{r[2]}</Text>
+        </Box>
+      ))}
+
+      <Text style={{ fontSize: 16, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+        教材的提醒：不要把方法学当万应灵药 —— 但软件工程至少部分解决了与维护有关的每一个问题。
+      </Text>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>09 / 27</Text>
+    </Box>
+  </Box>
+</Slide>

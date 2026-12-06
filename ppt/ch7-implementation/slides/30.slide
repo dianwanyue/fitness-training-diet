@@ -1,32 +1,95 @@
-<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#0B1220', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
   <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
-    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 30 }}>
-      <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>THANKS　·　Q &amp; A</Text>
-      <Image src='assets/logo-mark-inv.png' style={{ width: 30, height: 30 }} />
-    </Box>
-
-    <Box style={{ flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 26 }}>
-      <Text style={{ fontSize: 54, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.4 }}>
-        覆盖率量的是<br />走过的路，不是没踩的坑。
-      </Text>
-      <Box style={{ width: 520, height: 1, background: 'rgba(255,255,255,0.18)' }} />
-      <Box style={{ flexDirection: 'row', gap: 56 }}>
-        {[
-          ['讲解', '第 23 组 · G13'],
-          ['本章侧重', '7.6.1 逻辑覆盖之一（上）'],
-          ['接着讲', 'G14：条件组合覆盖与路径覆盖'],
-        ].map((r, i) => (
-          <Box key={i} style={{ flexDirection: 'column', gap: 4 }}>
-            <Text style={{ fontSize: 12, color: '#0EA5E9' }}>{r[0]}</Text>
-            <Text style={{ fontSize: 15, color: '#E2E8F0' }}>{r[1]}</Text>
-          </Box>
-        ))}
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          附　小组成员评价与贡献
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          谁做了什么，做得怎么样
+        </Text>
       </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ height: 210, flexDirection: 'row', background: '#F1F5F9', border: '1px solid #DCE3EC' }}>
+        <Box style={{ width: 4, background: '#14B8A6' }} />
+        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', padding: '20px 22px', gap: 22 }}>
+          <Box style={{ width: 148, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>方文锦</Text>
+            <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.6 }}>重点页 · 例题设计<br />现场讲解</Text>
+            <Box style={{ width: 24, height: 2, background: '#14B8A6', marginTop: 4 }} />
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
+            {[
+              '重点页 9 页：7.6.1 四种覆盖（15–19）、项目案例 4 页（20–23）',
+              '例题设计：教材例的用例与路径推导；把「改克重」分支算到 90.9% / 83.3% / 90%',
+              '现场讲解 25 分钟，负责节奏控制与答疑',
+            ].map((t, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 14, color: '#14B8A6', width: 12, lineHeight: 1.6 }}>·</Text>
+                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
+              </Box>
+            ))}
+            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2 }} />
+            <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 11, color: '#14B8A6', lineHeight: 1.7 }}>评价</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>
+                重点部分独立完成，讲解节奏稳；例题与教材定义衔接清楚，答疑能落回概念。
+              </Text>
+            </Box>
+          </Box>
+          <Box style={{ width: 96, background: '#0F172A', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>95</Text>
+            <Text style={{ fontSize: 10, color: '#CBD5E1' }}>绩效合格</Text>
+          </Box>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 198, flexDirection: 'row', background: '#F1F5F9', border: '1px solid #DCE3EC' }}>
+        <Box style={{ width: 4, background: '#0EA5E9' }} />
+        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', padding: '20px 22px', gap: 22 }}>
+          <Box style={{ width: 148, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>陈智杰</Text>
+            <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.6 }}>资料整理 · 非重点页<br />最后审查</Text>
+            <Box style={{ width: 24, height: 2, background: '#0EA5E9', marginTop: 4 }} />
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
+            {[
+              '资料整理：教材 p145–182 全章梳理、23 组分工表解读、代码与用例取证',
+              '非重点页 13 页：7.1–7.5、7.7–7.9 与本章小结',
+              '最后审查：与课件逐条比对，修正公式与用例数，补点覆盖 / 边覆盖，统一版式',
+            ].map((t, i) => (
+              <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 14, color: '#0EA5E9', width: 12, lineHeight: 1.6 }}>·</Text>
+                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
+              </Box>
+            ))}
+            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2 }} />
+            <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 11, color: '#0EA5E9', lineHeight: 1.7 }}>评价</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>
+                交付准时；审查环节发现并修正 3 处表述问题，全篇版式、页码与页脚统一到位。
+              </Text>
+            </Box>
+          </Box>
+          <Box style={{ width: 96, background: '#0F172A', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>85</Text>
+            <Text style={{ fontSize: 10, color: '#CBD5E1' }}>绩效合格</Text>
+          </Box>
+        </Box>
+      </Box>
+
+      <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.7, marginTop: 2 }}>
+        评分依据：承担页数与难度、交付质量、协作与审查贡献。两人同属「绩效合格」档，分值差异主要来自重点部分（7.6.1 与项目案例）的独立承担量。
+      </Text>
     </Box>
 
-    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 40 }}>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
       <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
-      <Text style={{ fontSize: 11, color: '#94A3B8' }}>30 / 30</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>30 / 32</Text>
     </Box>
   </Box>
 </Slide>

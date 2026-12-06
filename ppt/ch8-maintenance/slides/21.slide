@@ -1,0 +1,71 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.5　预防性维护
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          把今天的方法学，用到昨天的系统上
+        </Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
+
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      <Box style={{ flexDirection: 'row', gap: 48, height: 380 }}>
+        <Box style={{ width: 470, flexDirection: 'column', gap: 12 }}>
+          <Text style={{ fontSize: 20, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold' }}>
+            「把今天的方法学应用到昨天的系统上，以支持明天的需求。」
+          </Text>
+          <Text style={{ fontSize: 12, color: '#94A3B8' }}>—— Miller 对预防性维护的定义</Text>
+          <Box style={{ height: 1, background: '#E2E8F0' }} />
+          <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>什么叫「老程序」</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.65 }}>
+            体系结构与数据结构都很差，文档不全甚至完全没有文档，对曾经做过的修改也没有完整记录。
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.65 }}>
+            教材给了四条出路：反复硬改；先仔细分析、摸清内部细节再改；用软件工程方法重设重编需要变更的部分；在逆向工程与再工程工具支持下整体重做。
+          </Text>
+          <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold' }}>
+            我们做的小号版本：把散落的日期规则抽成 DateGuard、统一错误码 —— 都属于「提前修路」。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+            <Text style={{ fontSize: 72, fontWeight: 'bold', color: '#0F766E', lineHeight: 1 }}>14–40×</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.5, flex: 1 }}>
+              维护一行源代码的代价，可能是最初开发这一行的 14 到 40 倍
+            </Text>
+          </Box>
+          <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>所以「重做一遍」并不浪费</Text>
+          {[
+            '重设体系结构时用上现代设计概念，对将来的维护帮助很大',
+            '现有版本可以当原型用，开发生产率往往高于平均水平',
+            '用户已有使用经验，变更需求与范围容易讲清',
+            '逆向工程与再工程工具能让一部分工作自动化',
+            '过程中顺手建立起完整的软件配置',
+          ].map((t, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 14, color: '#14B8A6', width: 12, lineHeight: 1.55 }}>·</Text>
+              <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.55, flex: 1 }}>{t}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box style={{ height: 56, background: '#0F172A', flexDirection: 'row', alignItems: 'center', padding: '0 24px' }}>
+        <Text style={{ fontSize: 17, color: '#FFFFFF' }}>
+          现状：预防性维护在全部维护活动中占比很小 —— 但条件具备时应当主动做，而不是等它烂到不能改。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>21 / 27</Text>
+    </Box>
+  </Box>
+</Slide>
