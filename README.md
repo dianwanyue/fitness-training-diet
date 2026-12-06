@@ -208,6 +208,7 @@ flowchart LR
 | [MySQL 8.0 本地部署与验收](docs/部署/2026-11-22_MySQL8.0本地部署与验收.md) | 8.0.46 建库/账号/启动/幂等；真实后端集成 5 项、AI 全链路、中文与 JSON 往返；与基线 8.4 的差异分析 | 2026-11-22 |
 | [M4 里程碑验收报告](<docs/联调/2026-11-25_M4里程碑验收报告.md>) | 真实 Ollama/Qwen 的 7/30 日事实复核、浏览器、三类降级、历史与性能证据 | 2026-11-25 |
 | [M5 Android 模拟器验收记录](<docs/联调/2026-12-03_M5_Android模拟器验收记录.md>) | 调试 APK 校验、安装、主要业务流程、账号隔离、AI 降级和真机验收范围 | 2026-12-03 |
+| [本机 Android 环境与模拟器验收记录](<docs/联调/2026-12-06_本机Android环境与模拟器验收.md>) | 本机 D 盘环境（JDK 21 / SDK 35 / Studio / WHPX / AVD）、源码构建 APK、11 项端到端检查结果与两个 UI 缺陷 | 2026-12-06 |
 | [建表脚本](backend/test/schema.sql) | MySQL 8.4 建表 SQL，12 张表 | V1.0 / 2026-10-11 |
 | [高保真交互原型](docs/展示/交互原型/index.html) | 单文件 HTML，8 个屏幕（登录/今日/训练/饮食/AI 分析/体重/统计/我的）；底栏 7 项、AI 分析居中；含授权、7/30 天区间、五段式报告、输入摘要与降级演示；2026-11-14 同步 G4/G6 字段口径 | V1.2 / 2026-11-08（11-14 同步） |
 | [线框原型（留档）](frontend/test/prototype.html) | 手机端 11 个页面的页面与交互原型，M1 基线 | V1.0 / 2026-10-11 |
@@ -245,6 +246,8 @@ flowchart LR
 > **实际进度（2026-12-01，M4 合并与交付物）**：把 M4 验收分支 `feat/m4-ai-acceptance` 合入 main（后端 AI 报告改为服务端按 DS15 渲染事实、模型只选预设建议 ID，`AiReportContent`/`AiContentGuard` 落库校验），合并后后端 `mvn test` **40/40**、前端 `pnpm test` **67/67**。同日交付《代码清单 V1.0》与《测试样例与本地部署环境 V1.0》（74 条用例，附本地环境只读检查：JDK/Maven/Node/pnpm/MySQL 就绪；Ollama 0.33.3 已装、Qwen3-4B 模型存于 `D:\DevEnv\DevCache\ollama`，已通过真实模型冒烟测试；当日 Android SDK 尚未安装）。
 >
 > **实际进度（2026-12-02 至 12-03，M5 Android）**：12-02 发布 Android 调试包。12-03 在 Windows 的 Android 15（API 35）模拟器上安装并连接本机 Spring Boot/H2 后端，主要业务流程、账号隔离和 AI 仅统计值路径共 11 项检查通过。真机、正式 HTTPS 部署和 Android 端真实模型调用待验收。见 [M5 调试版](https://github.com/dianwanyue/fitness-training-diet/releases/tag/m5-android-debug-20261202) 与 [验收记录](<docs/联调/2026-12-03_M5_Android模拟器验收记录.md>)。
+>
+> **实际进度（2026-12-06，本机环境与源码构建）**：Windows 本机搭建完整 Android 工具链（JDK 21、SDK 35、Gradle 8.11.1、Android Studio 2024.2.2.13、WHPX、AVD `ftdms-api35`），全部落在 `D:\DevEnv`；由源码 `pnpm android:sync` + `assembleDebug` 构建出 4.2 MB 调试 APK，并在模拟器上完成 11 项端到端验收（全部通过）。发现两个 UI 缺陷：顶部内容被状态栏遮挡、日期显示为美式格式。详见 [本机验收记录](<docs/联调/2026-12-06_本机Android环境与模拟器验收.md>)。
 
 **开发约定**：接口、表结构或统计口径发生变更时，须在同一 Pull Request 内同步更新对应文档；代码合入需另一名成员 Review 至少 1 个 Approve。
 
