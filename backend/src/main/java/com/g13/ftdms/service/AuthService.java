@@ -7,6 +7,7 @@ import com.g13.ftdms.dto.AuthDtos;
 import com.g13.ftdms.entity.UserAccount;
 import com.g13.ftdms.repository.UserAccountRepository;
 import com.g13.ftdms.security.JwtService;
+import com.g13.ftdms.security.LoginGuardService;
 import com.g13.ftdms.security.TokenBlacklist;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +29,9 @@ import java.time.LocalDate;
  *   <li>口令仅接受一次明文，立即用 BCrypt 散列，任何路径都不回显；</li>
  *   <li>登录失败统一返回 2001，不区分"用户不存在"与"口令错误"，避免账号枚举；</li>
  *   <li>停用账户返回 2002，这是《接口文档》明确要求的行为；</li>
- *   <li>登出把令牌写入失效名单，直到其自然过期。</li>
+ *   <li>登出把令牌写入失效名单，直到其自然过期；</li>
+ *   <li>登录失败限流由 {@link LoginGuardService} 承担，窗口内失败达上限后拒绝，
+ *       账号不存在与口令错误同样计数，避免通过锁定状态差异枚举账号。</li>
  * </ol></p>
  */
 @Service
@@ -40,14 +43,17 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final TokenBlacklist tokenBlacklist;
+    private final LoginGuardService loginGuard;
     private final Clock clock;
 
     public AuthService(UserAccountRepository userRepository, PasswordEncoder passwordEncoder,
-                       JwtService jwtService, TokenBlacklist tokenBlacklist, Clock clock) {
+                       JwtService jwtService, TokenBlacklist tokenBlacklist,
+                       LoginGuardService loginGuard, Clock clock) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.tokenBlacklist = tokenBlacklist;
+        this.loginGuard = loginGuard;
         this.clock = clock;
     }
 
@@ -89,17 +95,34 @@ public class AuthService {
     /**
      * 登录并签发令牌。
      *
+     * <p>失败限流：同一用户名在配置窗口内失败达到上限后，本次登录直接拒绝，
+     * 不再查询数据库也不比对口令（避免用响应时间差异探测账号状态）。
+     * 账号不存在与口令错误都会计数，因此锁定状态本身不泄露账号是否存在。</p>
+     *
      * @param request 登录请求
      * @return 令牌与用户概要
-     * @throws BizException 2001 账号或口令错误；2002 账号已停用
+     * @throws BizException 2001 账号或口令错误、失败次数过多；2002 账号已停用
      */
     @Transactional(readOnly = true)
     public AuthDtos.LoginResponse login(AuthDtos.LoginRequest request) {
-        UserAccount user = userRepository.findByUsername(request.username().trim())
-                // 用户不存在与口令错误返回同一码，防止通过响应差异枚举账号
-                .orElseThrow(() -> new BizException(ErrorCode.BAD_CREDENTIALS, null));
+        String username = request.username().trim();
+
+        // 先判限流再查库：被锁定时连口令比对都不做，既省一次 BCrypt 也避免时序差异
+        if (loginGuard.isBlocked(username)) {
+            log.warn("登录被拒（失败次数过多） username={}", username);
+            throw new BizException(ErrorCode.BAD_CREDENTIALS, "登录失败次数过多，请稍后再试");
+        }
+
+        UserAccount user = userRepository.findByUsername(username).orElse(null);
+        if (user == null) {
+            // 用户不存在与口令错误返回同一码，防止通过响应差异枚举账号
+            loginGuard.recordFailure(username);
+            log.warn("登录失败（账号不存在） username={}", username);
+            throw new BizException(ErrorCode.BAD_CREDENTIALS, null);
+        }
 
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            loginGuard.recordFailure(username);
             log.warn("登录失败（口令错误） username={}", user.getUsername());
             throw new BizException(ErrorCode.BAD_CREDENTIALS, null);
         }
@@ -108,6 +131,8 @@ public class AuthService {
             throw new BizException(ErrorCode.ACCOUNT_DISABLED, null);
         }
 
+        // 登录成功后清空失败计数，避免正常用户偶发输错后被锁
+        loginGuard.reset(username);
         String token = jwtService.issue(user.getId(), user.getUsername(), user.getRole());
         log.info("登录成功 userId={}", user.getId());
         return new AuthDtos.LoginResponse(token, "Bearer", jwtService.expireSeconds(),

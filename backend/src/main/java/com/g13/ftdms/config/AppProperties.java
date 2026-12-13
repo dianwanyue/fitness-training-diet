@@ -17,6 +17,9 @@ public class AppProperties {
     /** 首次启动初始化配置（演示环境用） */
     private Bootstrap bootstrap = new Bootstrap();
 
+    /** 登录失败限流配置 */
+    private LoginGuard loginGuard = new LoginGuard();
+
     public String getTimezone() {
         return timezone;
     }
@@ -31,6 +34,53 @@ public class AppProperties {
 
     public void setBootstrap(Bootstrap bootstrap) {
         this.bootstrap = bootstrap;
+    }
+
+    public LoginGuard getLoginGuard() {
+        return loginGuard;
+    }
+
+    public void setLoginGuard(LoginGuard loginGuard) {
+        this.loginGuard = loginGuard;
+    }
+
+    /**
+     * 登录失败限流配置：同一账号在 window-seconds 内连续失败 max-failures 次后暂时拒绝。
+     *
+     * <p>对应 application.yml 的 {@code app.login-guard.*}，由 {@code LoginGuardService} 消费。
+     * 计数按用户名（而非 IP）维度，避免代理环境下多用户共用出口 IP 时相互误伤。</p>
+     */
+    public static class LoginGuard {
+        /** 是否启用限流 */
+        private boolean enabled = true;
+        /** 窗口内允许的最大失败次数 */
+        private int maxFailures = 5;
+        /** 统计窗口长度（秒） */
+        private int windowSeconds = 300;
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+
+        public int getMaxFailures() {
+            return maxFailures;
+        }
+
+        public void setMaxFailures(int maxFailures) {
+            this.maxFailures = maxFailures;
+        }
+
+        public int getWindowSeconds() {
+            return windowSeconds;
+        }
+
+        public void setWindowSeconds(int windowSeconds) {
+            this.windowSeconds = windowSeconds;
+        }
     }
 
     /**

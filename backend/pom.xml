@@ -30,6 +30,8 @@
         <jjwt.version>0.12.6</jjwt.version>
         <!-- Explicit processor configuration is required by JDK 23+; 1.18.42 supports JDK 25. -->
         <lombok.version>1.18.42</lombok.version>
+        <!-- 覆盖率插件：0.8.12 支持 Java 17–21 字节码 -->
+        <jacoco.version>0.8.12</jacoco.version>
     </properties>
 
     <dependencies>
@@ -124,6 +126,27 @@
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
+            </plugin>
+            <!-- 单元测试覆盖率：mvn test 后在 target/site/jacoco/index.html 查看报告 -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <!-- 打包为可执行 JAR（含内嵌 Tomcat），java -jar 即可启动 -->
             <plugin>

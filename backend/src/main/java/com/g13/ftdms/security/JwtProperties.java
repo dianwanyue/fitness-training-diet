@@ -11,8 +11,16 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "app.jwt")
 public class JwtProperties {
 
-    /** 签名密钥：HS256 要求 ≥ 32 字节；生产环境必须用环境变量 JWT_SECRET 覆盖 */
-    private String secret = "ftdms-dev-only-secret-key-change-in-production-2026";
+    /**
+     * 开发期占位密钥：仅用于本机直接启动，<b>不得</b>出现在任何部署环境。
+     *
+     * <p>{@link JwtService} 在构造时比对本常量，命中即启动失败，
+     * 避免「忘记设置 JWT_SECRET」被静默接受——那等于让任何人都能用公开密钥伪造令牌。</p>
+     */
+    public static final String DEV_PLACEHOLDER_SECRET = "ftdms-dev-only-secret-key-change-in-production-2026";
+
+    /** 签名密钥：HS256 要求 ≥ 32 字节；部署环境必须用环境变量 JWT_SECRET 覆盖 */
+    private String secret = DEV_PLACEHOLDER_SECRET;
 
     /** 令牌有效期（秒），默认 7200（2 小时），与接口文档一致 */
     private long expireSeconds = 7200L;

@@ -7,6 +7,8 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -31,9 +33,20 @@ public class JwtService {
     private final JwtProperties properties;
     private final SecretKey secretKey;
 
-    public JwtService(JwtProperties properties) {
+    public JwtService(JwtProperties properties, Environment environment) {
         this.properties = properties;
-        byte[] keyBytes = properties.getSecret().getBytes(StandardCharsets.UTF_8);
+        String secret = properties.getSecret();
+        if (JwtProperties.DEV_PLACEHOLDER_SECRET.equals(secret)) {
+            // 占位密钥是公开的，任何人都能用它伪造任意用户的令牌。
+            // 只在 h2 演示 profile 下放行（本地试跑与自动化测试），其余 profile 一律启动失败，
+            // 让「忘记设置 JWT_SECRET」在启动期暴露，而不是等到第一次登录才被发现。
+            if (!environment.acceptsProfiles(Profiles.of("h2"))) {
+                throw new IllegalStateException(
+                        "app.jwt.secret 仍是开发期占位密钥，部署前必须通过环境变量 JWT_SECRET 提供不少于 32 字节的随机密钥");
+            }
+            log.warn("正在使用开发期占位 JWT 密钥（h2 演示 profile），该密钥公开可见，禁止用于任何部署环境");
+        }
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
         if (keyBytes.length < 32) {
             // 快速失败：配置错误应在启动时暴露，而不是等到第一次登录
             throw new IllegalStateException("app.jwt.secret 长度不足 32 字节，无法用于 HS256 签名");
