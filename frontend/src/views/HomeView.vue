@@ -54,9 +54,14 @@ const fmt = (n) => Number(n).toFixed(0);
       <h1>{{ data.profile.nickname || "你好" }}，今天也照顾好自己。</h1>
       <p class="muted">每一次记录，都是更了解自己的开始。</p>
     </div>
-    <label class="field"
-      >查看日期<input v-model="date" type="date" required
-    /></label>
+    <div class="field-group">
+      <label class="field"
+        >查看日期<input v-model="date" type="date" required
+      /></label>
+      <small v-if="isBusinessDate(date)" class="date-echo" aria-hidden="true"
+        >已选：{{ date }}</small
+      >
+    </div>
   </div>
   <p class="caption">{{ mode === "demo" ? "本地演示数据，不会发送到后端。" : "真实服务记录与统计。" }}</p>
   <p v-if="loading" role="status">正在加载所选日期…</p>

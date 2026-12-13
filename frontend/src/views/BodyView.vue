@@ -88,9 +88,14 @@ watch(date, async (value) => {
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-if="message" class="success" role="status">{{ message }}</p>
       <form class="stack" @submit.prevent="save">
-        <label class="field"
-          >日期<input v-model="date" type="date" required /></label
-        ><label class="field"
+        <div class="field-group">
+          <label class="field"
+            >日期<input v-model="date" type="date" required
+          /></label>
+          <small v-if="isBusinessDate(date)" class="date-echo" aria-hidden="true"
+            >已选：{{ date }}</small
+          >
+        </div><label class="field"
           >体重（kg）<input
             v-model.number="weight"
             type="number"

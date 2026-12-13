@@ -102,20 +102,36 @@ async function exit() {
             max="250"
             step="0.1"
             required /></label
-        ><label class="field"
-          >出生日期（可选）<input
-            v-model="profile.birthday"
-            type="date"
-            :max="today()" /></label
-        ><button class="button" :disabled="busy">保存资料</button>
+        ><div class="field-group">
+          <label class="field"
+            >出生日期（可选）<input
+              v-model="profile.birthday"
+              type="date"
+              :max="today()"
+          /></label>
+          <small
+            v-if="isBusinessDate(profile.birthday)"
+            class="date-echo"
+            aria-hidden="true"
+            >已选：{{ profile.birthday }}</small
+          >
+        </div><button class="button" :disabled="busy">保存资料</button>
       </form>
     </section>
     <section class="card">
       <h2>每日营养目标</h2>
       <form class="stack" @submit.prevent="saveGoal">
-        <label class="field"
-          >生效日期<input v-model="goal.effectiveDate" type="date" required
-        /></label>
+        <div class="field-group">
+          <label class="field"
+            >生效日期<input v-model="goal.effectiveDate" type="date" required
+          /></label>
+          <small
+            v-if="isBusinessDate(goal.effectiveDate)"
+            class="date-echo"
+            aria-hidden="true"
+            >已选：{{ goal.effectiveDate }}</small
+          >
+        </div>
         <div class="form-grid">
           <label class="field"
             >能量（kcal）<input

@@ -58,11 +58,22 @@ watch([start, end], async () => {
   </div>
   <section class="card">
     <div class="form-grid">
-      <label class="field"
-        >开始日期<input v-model="start" type="date" @change="days = 0" /></label
-      ><label class="field"
-        >结束日期<input v-model="end" type="date" @change="days = 0"
-      /></label>
+      <div class="field-group">
+        <label class="field"
+          >开始日期<input v-model="start" type="date" @change="days = 0"
+        /></label>
+        <small v-if="isBusinessDate(start)" class="date-echo" aria-hidden="true"
+          >已选：{{ start }}</small
+        >
+      </div>
+      <div class="field-group">
+        <label class="field"
+          >结束日期<input v-model="end" type="date" @change="days = 0"
+        /></label>
+        <small v-if="isBusinessDate(end)" class="date-echo" aria-hidden="true"
+          >已选：{{ end }}</small
+        >
+      </div>
     </div>
     <p class="caption">
       统计时区：Asia/Shanghai。支持最多 366 个自然日；缺失记录不补零。

@@ -117,9 +117,14 @@ watch(date, async (value) => {
       <h1>好好吃饭，也好好记录。</h1>
       <p class="muted">按实际克重记录，营养只是估算，不必追求完美。</p>
     </div>
-    <label class="field"
-      >记录日期<input v-model="date" type="date" required @change="reset()"
-    /></label>
+    <div class="field-group">
+      <label class="field"
+        >记录日期<input v-model="date" type="date" required @change="reset()"
+      /></label>
+      <small v-if="isBusinessDate(date)" class="date-echo" aria-hidden="true"
+        >已选：{{ date }}</small
+      >
+    </div>
   </div>
   <div class="grid-3">
     <div class="card">

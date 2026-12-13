@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from "vue";
 import { useData } from "../lib/useData.js";
-import { today, dateRange } from "../lib/domain.js";
+import { today, dateRange, isBusinessDate } from "../lib/domain.js";
 
 const { data, user, busy, error, mode, exercises, loadRange, savePlan: persistPlan, setPlanStatus, saveWorkout: persistWorkout } = useData();
 const loading = ref(false);
@@ -385,6 +385,12 @@ watch([selectedDate, historyScope], async () => {
             :disabled="locked"
           />
         </label>
+        <small
+          v-if="isBusinessDate(selectedDate)"
+          class="date-echo"
+          aria-hidden="true"
+          >已选：{{ selectedDate }}</small
+        >
         <div class="day-summary">
           <span
             ><strong class="number">{{ dayPlans.length }}</strong> 个计划</span
