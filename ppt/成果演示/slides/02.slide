@@ -1,0 +1,37 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>CONTENTS</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>目　录</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 12, marginTop: 36 }}>
+      {[
+        { no: '01', title: '项目概览', desc: '要解决的问题、系统能力总览', page: 'P04 – P05' },
+        { no: '02', title: '需求与设计', desc: '需求规格、设计基线、架构与数据模型', page: 'P07 – P08' },
+        { no: '03', title: '系统实现', desc: '移动端界面、后端实现要点、AI 分析链路', page: 'P10 – P12' },
+        { no: '04', title: '测试与质量', desc: '测试体系、系统测试与缺陷闭环、AI 降级实测', page: 'P14 – P16' },
+        { no: '05', title: '交付成果', desc: '交付物清单、部署与运行方式', page: 'P18 – P19' },
+        { no: '06', title: '总结与分工', desc: '目标达成、经验教训、小组成员及分工', page: 'P21 – P22' },
+      ].map((item) => (
+        <Box key={item.no} style={{ flexDirection: 'row', alignItems: 'center', gap: 24, padding: '13px 20px', background: '#F1F5F9', borderRadius: 6 }}>
+          <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#0284C7', width: 52 }}>{item.no}</Text>
+          <Box style={{ flexDirection: 'column', gap: 4, width: 700 }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0F172A' }}>{item.title}</Text>
+            <Text style={{ fontSize: 14, color: '#475569' }}>{item.desc}</Text>
+          </Box>
+          <Text style={{ fontSize: 13, color: '#475569', width: 110, textAlign: 'right' }}>{item.page}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 24, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>02 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,78 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>01 · 项目概览</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>系统能力总览</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 16, marginTop: 32 }}>
+      {[
+        { num: '43', unit: '个', label: 'REST 接口', note: '分 8 族，覆盖认证、用户、训练、饮食、体重、统计、AI、管理' },
+        { num: '12', unit: '张', label: '数据表', note: '按业务域划分，含用户、训练、饮食、体重、统计、AI 六类' },
+        { num: '7', unit: '个', label: '移动端页面', note: '今日、训练、饮食、AI、体重、统计、我的，底部导航直达' },
+        { num: '106', unit: '个', label: '源码文件', note: '后端 88 个 Java 文件，前端 18 个源文件' },
+      ].map((k) => (
+        <Box key={k.label} style={{ width: 278, padding: '18px 20px', background: '#F1F5F9', borderRadius: 6, gap: 8 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+            <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#0284C7', lineHeight: 1 }}>{k.num}</Text>
+            <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.8 }}>{k.unit}</Text>
+          </Box>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>{k.label}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>{k.note}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 16, marginTop: 18 }}>
+      <Box style={{ width: 572, padding: '16px 20px', background: '#E8F2FB', borderRadius: 6, gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>接口分族</Text>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>A 认证</span>　注册、登录、登出
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>B 用户与目标</span>　个人资料、每日营养目标
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>C 训练</span>　动作库、计划、实际训练记录
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>D 饮食</span>　食物库、记录、克重修改、汇总
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 572, padding: '16px 20px', background: '#E8F2FB', borderRadius: 6, gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>　</Text>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>E 体重</span>　按日记录、同日更新、区间查询
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>F 统计</span>　完成率、训练量、体重与营养趋势
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>G AI 分析</span>　授权、生成、历史、详情、删除
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            <span style={{ fontWeight: 'bold', color: '#0F172A' }}>H 管理</span>　用户列表与状态管理
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ marginTop: 16, padding: '12px 20px', background: '#0F172A', borderRadius: 6 }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.5 }}>
+        接口契约在《接口文档 V1.5》中固定，<span style={{ color: '#2DD4BF', fontWeight: 'bold' }}>统一响应结构与错误码</span>贯穿全部 43 个接口。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 16, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>05 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

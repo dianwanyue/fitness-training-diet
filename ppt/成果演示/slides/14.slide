@@ -1,0 +1,63 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>04 · 测试与质量</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>四层测试体系与执行结果</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 16, marginTop: 28 }}>
+      {[
+        { num: '132', unit: '项', label: '自动化测试', note: '后端 52 项、前端单元 67 项、集成 5 项、e2e 3 项、其他 5 项' },
+        { num: '51', unit: '项', label: '系统测试', note: '功能 16、安全 12、边界 16、性能与兼容 7，全部通过' },
+        { num: '86.8', unit: '%', label: '后端行覆盖', note: 'JaCoCo 0.8.12 实测；分支覆盖 67.0%' },
+        { num: '9', unit: '项', label: '本轮缺陷', note: '高 4 项已改正并复测，中 2 低 3 项中 4 项待改正' },
+      ].map((k) => (
+        <Box key={k.label} style={{ width: 278, padding: '16px 20px', background: '#F1F5F9', borderRadius: 6, gap: 8 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+            <Text style={{ fontSize: 50, fontWeight: 'bold', color: '#0284C7', lineHeight: 1 }}>{k.num}</Text>
+            <Text style={{ fontSize: 16, color: '#475569', lineHeight: 1.8 }}>{k.unit}</Text>
+          </Box>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>{k.label}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>{k.note}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ flexDirection: 'column', gap: 0, marginTop: 18, border: '1px solid #E2E8F0', borderRadius: 6 }}>
+      <Box style={{ flexDirection: 'row', background: '#0F172A', padding: '10px 18px', borderTopLeftRadius: 6, borderTopRightRadius: 6 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 150 }}>测试层次</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 250 }}>工具</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 120 }}>结果</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 580 }}>覆盖内容</Text>
+      </Box>
+      {[
+        { layer: '单元测试', tool: 'JUnit 5 + Mockito；node --test', res: '119 / 119', content: '业务规则、边界条件、错误码、DTO 转换、前端纯函数' },
+        { layer: '集成测试', tool: 'MockMvc；Playwright 真实后端', res: '5 / 5', content: '真实 Spring 过滤器链，在 H2 与 MySQL 8.4.13 上各跑一轮' },
+        { layer: '系统测试', tool: 'Android 15 + adb', res: '51 / 51', content: '移动端 APK 连本机部署后端，覆盖 7 个页面与 7 族接口' },
+        { layer: '验收测试', tool: '用户手册 + 记录表', res: '待执行', content: '用户代表按手册走查并签署认可确认书' },
+      ].map((row, i) => (
+        <Box key={row.layer} style={{ flexDirection: 'row', padding: '11px 18px', background: i % 2 === 0 ? '#FFFFFF' : '#F1F5F9', borderTop: '1px solid #E2E8F0' }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0F172A', width: 150 }}>{row.layer}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', width: 250 }}>{row.tool}</Text>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: row.res === '待执行' ? '#C2410C' : '#0F766E', width: 120 }}>{row.res}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', width: 580, lineHeight: 1.5 }}>{row.content}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ marginTop: 14, padding: '11px 20px', background: '#E8F2FB', borderRadius: 6 }}>
+      <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.5 }}>
+        覆盖率是停止规则而非质量证明：未覆盖的分支仍可能存在缺陷，因此测试策略以<span style={{ fontWeight: 'bold' }}>边界与异常路径</span>为重点，而非追求覆盖率数字。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>14 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

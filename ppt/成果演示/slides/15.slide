@@ -1,0 +1,58 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>04 · 测试与质量</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>系统测试与缺陷闭环</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 0, marginTop: 26, border: '1px solid #E2E8F0', borderRadius: 6 }}>
+      <Box style={{ flexDirection: 'row', background: '#0F172A', padding: '10px 18px', borderTopLeftRadius: 6, borderTopRightRadius: 6 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 76 }}>编号</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 70 }}>严重度</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 560 }}>现象</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 90 }}>状态</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 304 }}>改正措施</Text>
+      </Box>
+      {[
+        { id: 'D-01', sev: '高', text: 'WebView 以 https 加载页面，明文 HTTP 请求被混合内容策略拦截，真机与模拟器均无法连接后端', st: '已改正', fix: '改用 http 协议加载，与接口同协议' },
+        { id: 'D-02', sev: '高', text: '调试源集仅放行回环地址，真机经局域网访问会被系统网络安全策略拒绝', st: '已改正', fix: '白名单补充局域网地址与模拟器别名' },
+        { id: 'D-03', sev: '高', text: '登录失败限流配置已声明但代码零引用，口令可被无限次尝试', st: '已改正', fix: '实现限流服务并补 6 项单元测试' },
+        { id: 'D-04', sev: '高', text: 'JWT 密钥默认使用公开占位值且无启动校验，忘记配置时会静默使用', st: '已改正', fix: '命中占位密钥即启动失败' },
+        { id: 'D-05', sev: '中', text: '底部导航「饮食」「体重」标签被居中的 AI 按钮压住，文字显示不全', st: '待改正', fix: '调整导航间距或按钮占位宽度' },
+        { id: 'D-06', sev: '中', text: '图表无障碍描述中出现 NaN，影响屏幕阅读器用户', st: '待改正', fix: '关闭自动描述，改用组件自带标签' },
+        { id: 'D-07', sev: '低', text: '原生日期控件按系统格式显示，与项目日期口径不一致', st: '已缓解', fix: '增加统一格式的回显文字' },
+        { id: 'D-08', sev: '低', text: '饮食页营养素卡片数值换行，单位单独落到第二行', st: '待改正', fix: '调整数值与单位的排版方式' },
+      ].map((row, i) => (
+        <Box key={row.id} style={{ flexDirection: 'row', padding: '9px 18px', background: i % 2 === 0 ? '#FFFFFF' : '#F1F5F9', borderTop: '1px solid #E2E8F0', alignItems: 'center' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#0F172A', width: 76 }}>{row.id}</Text>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: row.sev === '高' ? '#DC2626' : row.sev === '中' ? '#C2410C' : '#64748B', width: 70 }}>{row.sev}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', width: 560, lineHeight: 1.4 }}>{row.text}</Text>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: row.st === '待改正' ? '#C2410C' : '#0F766E', width: 90 }}>{row.st}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', width: 304, lineHeight: 1.4 }}>{row.fix}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 16, marginTop: 14 }}>
+      <Box style={{ width: 700, padding: '12px 20px', background: '#0F172A', borderRadius: 6 }}>
+        <Text style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.5 }}>
+          51 项系统测试全部达到预期结果。<span style={{ color: '#2DD4BF', fontWeight: 'bold' }}>通过率 100% 不等于没有缺陷</span>——本轮在测试过程中发现并定位了 9 项缺陷。
+        </Text>
+      </Box>
+      <Box style={{ width: 444, padding: '12px 20px', background: '#E8F2FB', borderRadius: 6 }}>
+        <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.5 }}>
+          D-01 与 D-02 若不改正，APK 在真机下将<span style={{ fontWeight: 'bold' }}>完全无法连接后端</span>。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>15 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

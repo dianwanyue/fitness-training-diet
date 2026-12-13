@@ -1,0 +1,51 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>01 · 项目概览</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>三个真实痛点，三项对应能力</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 14, marginTop: 34 }}>
+      {[
+        { no: '01', pain: '记录散落在多个应用', painDesc: '训练用 A 应用、饮食用 B 应用、体重记在备忘录，三类数据无法互相印证。',
+          fix: '三类记录统一存放', fixDesc: '训练、饮食、体重放在同一套数据模型下，按日期对齐，首页一屏看到当日全貌。' },
+        { no: '02', pain: '记了数据却得不到反馈', painDesc: '只能看到孤立的数字，不知道这段时间做得怎么样、该调整什么。',
+          fix: '统计口径固定可复算', fixDesc: '按 F1–F3 口径计算完成率、体重均值与营养摄入，同一组输入必然得到同一结果。' },
+        { no: '03', pain: '担心数据被随意使用', painDesc: '身体与饮食数据敏感，用户需要知道谁能看、用来做什么、能否收回。',
+          fix: '授权可撤回、账号隔离', fixDesc: 'AI 分析需显式授权且随时可撤回；所有资源按账号归属校验，跨账号访问一律拒绝。' },
+      ].map((item) => (
+        <Box key={item.no} style={{ flexDirection: 'row', gap: 20, alignItems: 'stretch' }}>
+          <Box style={{ width: 60, background: '#0F172A', borderRadius: 6, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFFFFF' }}>{item.no}</Text>
+          </Box>
+          <Box style={{ width: 480, padding: '14px 18px', background: '#F1F5F9', borderRadius: 6, gap: 6 }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>{item.pain}</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{item.painDesc}</Text>
+          </Box>
+          <Box style={{ width: 40, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 22, color: '#C2410C' }}>→</Text>
+          </Box>
+          <Box style={{ width: 520, padding: '14px 18px', background: '#E8F2FB', borderRadius: 6, gap: 6 }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>{item.fix}</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{item.fixDesc}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ marginTop: 22, padding: '12px 20px', background: '#0F172A', borderRadius: 6 }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.5 }}>
+        系统的定位是<span style={{ color: '#2DD4BF', fontWeight: 'bold' }}>个人记录与回顾工具</span>，营养数据为估算，不构成医疗建议。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 20, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>04 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

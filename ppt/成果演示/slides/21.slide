@@ -1,0 +1,73 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>06 · 总结与分工</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>目标达成与经验</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 22, marginTop: 26 }}>
+      <Box style={{ width: 640, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>里程碑达成情况</Text>
+        <Box style={{ flexDirection: 'column', gap: 0, border: '1px solid #E2E8F0', borderRadius: 6 }}>
+          <Box style={{ flexDirection: 'row', background: '#0F172A', padding: '9px 16px', borderTopLeftRadius: 6, borderTopRightRadius: 6 }}>
+            <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF', width: 90 }}>里程碑</Text>
+            <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF', width: 110 }}>计划日期</Text>
+            <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF', width: 90 }}>状态</Text>
+            <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF', width: 300 }}>交付内容</Text>
+          </Box>
+          {[
+            { m: 'M1–M3', date: '10 月', st: '已完成', content: '需求分析、可行性分析、原型设计' },
+            { m: 'M4', date: '11-22', st: '已完成', content: '后端 43 接口、前端 AI 页、总体与详细设计基线' },
+            { m: 'M5', date: '12-02', st: '已完成', content: 'Android APK 构建与模拟器验收（硬节点）' },
+            { m: 'M6', date: '12-20', st: '进行中', content: '测试验收；本轮系统测试已完成，真机与用户测试待执行' },
+            { m: 'M7', date: '12-30', st: '未开始', content: '结项与文档归档' },
+          ].map((row, i) => (
+            <Box key={row.m} style={{ flexDirection: 'row', padding: '9px 16px', background: i % 2 === 0 ? '#FFFFFF' : '#F1F5F9', borderTop: '1px solid #E2E8F0', alignItems: 'center' }}>
+              <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#0F172A', width: 90 }}>{row.m}</Text>
+              <Text style={{ fontSize: 13, color: '#475569', width: 110 }}>{row.date}</Text>
+              <Text style={{ fontSize: 13, fontWeight: 'bold', color: row.st === '已完成' ? '#0F766E' : row.st === '进行中' ? '#0284C7' : '#64748B', width: 90 }}>{row.st}</Text>
+              <Text style={{ fontSize: 13, color: '#475569', width: 300, lineHeight: 1.4 }}>{row.content}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Box style={{ padding: '14px 18px', background: '#E8F2FB', borderRadius: 6, gap: 6 }}>
+          <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#0F172A' }}>进度判断</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            M5 的 APK 交付是 12-02 硬节点，已按期完成；M6 测试验收的自动化部分本轮已做完，剩余真机与用户测试取决于外部条件。
+          </Text>
+        </Box>
+      </Box>
+
+      <Box style={{ width: 498, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>三条可复用的经验</Text>
+        {[
+          { no: '01', title: '回环环境会掩盖部署缺陷', desc: '模拟器用回环地址时浏览器豁免混合内容限制，真机走局域网才暴露问题。真实网络环境的验收不可省略。' },
+          { no: '02', title: '配置声明了不等于实现了', desc: '登录限流在配置文件里存在，代码却零引用。走查要核对配置与代码的对应关系，而非只看文档。' },
+          { no: '03', title: '让模型只做选择，不做算数', desc: '统计值由后端按固定口径算出，模型只从预设建议中选一项。模型出错时统计值依然可信。' },
+        ].map((e) => (
+          <Box key={e.no} style={{ flexDirection: 'row', gap: 14, padding: '12px 16px', background: '#F1F5F9', borderRadius: 6 }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0284C7', width: 40 }}>{e.no}</Text>
+            <Box style={{ flexDirection: 'column', gap: 5, width: 410 }}>
+              <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#0F172A' }}>{e.title}</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>{e.desc}</Text>
+            </Box>
+          </Box>
+        ))}
+        <Box style={{ padding: '12px 16px', background: '#E8F2FB', borderRadius: 6 }}>
+          <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.5 }}>
+            遗留问题：4 项界面缺陷待改正，真机验收与用户代表测试待执行。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>21 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

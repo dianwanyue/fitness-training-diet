@@ -1,0 +1,25 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#0B1220', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>PART 02</Text>
+      <Image src='assets/logo-mark-inv.png' style={{ width: 30, height: 30 }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 48, marginTop: 150 }}>
+      <Text style={{ fontSize: 150, fontWeight: 'bold', color: '#1E293B', lineHeight: 1 }}>02</Text>
+      <Box style={{ flexDirection: 'column', gap: 16 }}>
+        <Box style={{ width: 52, height: 4, background: '#F97316' }} />
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF' }}>需求与设计</Text>
+        <Text style={{ fontSize: 16, color: '#CBD5E1', lineHeight: 1.8 }}>
+          需求规格与设计基线<br />
+          架构分层与数据模型
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 190, paddingTop: 14, borderTop: '1px solid #1E293B' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>06 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

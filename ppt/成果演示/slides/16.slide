@@ -1,0 +1,65 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>04 · 测试与质量</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>AI 报告：成功路径实测</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 32, marginTop: 26 }}>
+      <Box style={{ width: 260, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ width: 260, height: 410, background: '#F1F5F9', borderRadius: 8, justifyContent: 'center', alignItems: 'center' }}>
+          <Image src='assets/shot-ai-success.png' style={{ width: 200, height: 384 }} />
+        </Box>
+        <Text style={{ fontSize: 12, color: '#64748B', textAlign: 'center' }}>AI 报告详情 · 2026-12-13 实测截图</Text>
+      </Box>
+
+      <Box style={{ width: 868, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ padding: '18px 22px', background: '#F1F5F9', borderRadius: 6, gap: 10 }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>正文由服务端渲染，模型只选建议</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            正文五段由服务端从统计快照渲染，模型只从预设建议中选一项。统计值与模型是否可用无关，因此报告内容可复算、可核对。
+          </Text>
+        </Box>
+
+        <Box style={{ flexDirection: 'row', gap: 12 }}>
+          {[
+            { label: '有效记录', val: '5', unit: '天' },
+            { label: '计划完成率', val: '0', unit: '%' },
+            { label: '体重变化', val: '−0.8', unit: 'kg' },
+            { label: '日均摄入', val: '578', unit: 'kcal' },
+          ].map((k) => (
+            <Box key={k.label} style={{ width: 205, padding: '16px 18px', background: '#E8F2FB', borderRadius: 6, gap: 8 }}>
+              <Text style={{ fontSize: 13, color: '#475569' }}>{k.label}</Text>
+              <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 5 }}>
+                <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#0284C7', lineHeight: 1 }}>{k.val}</Text>
+                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.7 }}>{k.unit}</Text>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+
+        <Box style={{ padding: '18px 22px', background: '#F1F5F9', borderRadius: 6, gap: 10 }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>统计值与手工核算一致</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            有效记录 3 天；完成率 100% 对应计划 1 项完成 1 项；日均摄入 232 kcal 为三天饮食记录的平均值。这些数字由后端按固定口径算出。
+          </Text>
+        </Box>
+
+        <Box style={{ padding: '18px 22px', background: '#0F172A', borderRadius: 6 }}>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.5 }}>
+            模型不可用时报告标记为仅统计值、正文为空，<span style={{ color: '#2DD4BF', fontWeight: 'bold' }}>统计值仍完整保留</span>；本页展示的是模型正常时的完整报告。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>16 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

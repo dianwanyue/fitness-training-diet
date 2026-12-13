@@ -1,0 +1,51 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>03 · 系统实现</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>后端实现的四项要点</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 12, marginTop: 28 }}>
+      {[
+        { no: '01', title: '统一响应与错误码',
+          desc: '全部 43 个接口返回同一结构 {code, message, data, timestamp, traceId}。业务错误以 HTTP 200 返回，必须检查 code；参数校验失败在 data.errors 中给出字段级定位。',
+          tag: '可追溯' },
+        { no: '02', title: '按账号归属校验',
+          desc: '所有资源查询都带 userId 约束，跨账号访问一律返回 1004。登录失败统一返回 2001，不区分「用户不存在」与「口令错误」，避免账号枚举。',
+          tag: '隔离' },
+        { no: '03', title: '营养快照',
+          desc: '饮食记录保存录入时的营养快照；修改克重按原快照比例重算，不读最新食物库，历史数据不随食物库变更而漂移。',
+          tag: '一致' },
+        { no: '04', title: '登录失败限流',
+          desc: '同一账号窗口内连续失败 5 次即暂时拒绝，按用户名维度计数以避免共用出口 IP 互相误伤；窗口到期自动解除，登录成功清零。',
+          tag: '防护' },
+      ].map((item) => (
+        <Box key={item.no} style={{ flexDirection: 'row', gap: 18, alignItems: 'center', padding: '14px 20px', background: '#F1F5F9', borderRadius: 6 }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0284C7', width: 48 }}>{item.no}</Text>
+          <Box style={{ flexDirection: 'column', gap: 5, width: 940 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F172A' }}>{item.title}</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{item.desc}</Text>
+          </Box>
+          <Box style={{ width: 82, padding: '6px 0', background: '#0F172A', borderRadius: 4, alignItems: 'center' }}>
+            <Text style={{ fontSize: 13, color: '#FFFFFF' }}>{item.tag}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ marginTop: 16, padding: '12px 20px', background: '#0F172A', borderRadius: 6 }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.5 }}>
+        第 04 项与 JWT 密钥启动校验来自代码走查：配置已声明但代码零引用、密钥默认使用公开占位值，<span style={{ color: '#2DD4BF', fontWeight: 'bold' }}>两项均已改正并补单元测试</span>。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 16, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>11 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,45 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>02 · 需求与设计</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>需求规格与设计基线</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 0, marginTop: 30, border: '1px solid #E2E8F0', borderRadius: 6 }}>
+      <Box style={{ flexDirection: 'row', background: '#0F172A', padding: '10px 18px', borderTopLeftRadius: 6, borderTopRightRadius: 6 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 210 }}>文档</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 130 }}>版本 / 基线</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF', width: 760 }}>核心内容</Text>
+      </Box>
+      {[
+        { doc: '软件需求规格说明书 SRS', ver: 'V1.5 / 11-22', content: '功能需求 F1–F3 统计口径、性能与安全要求、用户角色与用例、验收准则' },
+        { doc: '可行性分析报告 FAR', ver: 'V1.6 / 11-22', content: '技术、经济、法律、操作四方面可行性；风险登记 R1–R10 及应对措施' },
+        { doc: '接口文档', ver: 'V1.5 / 11-22', content: '8 族 43 接口的请求、响应、错误码与字段约束；统一响应结构定义' },
+        { doc: '总体设计报告', ver: 'V1.1 / D1 基线', content: '四层架构、模块划分、接口分配、数据结构设计；附录含 HIPO 图与业务流程图' },
+        { doc: '详细设计报告', ver: 'V1.2 / D2 基线', content: '8 模块 PDL 与程序流程图、人机界面、异常设计；V1.2 按代码类名回改并补移动端原生层' },
+        { doc: '软件开发计划 SDP', ver: 'V2.2 / 12-13', content: '11 阶段 WBS、14 周进度、工作量与成本估算、风险登记；含阶段十一评审专项' },
+      ].map((row, i) => (
+        <Box key={row.doc} style={{ flexDirection: 'row', padding: '11px 18px', background: i % 2 === 0 ? '#FFFFFF' : '#F1F5F9', borderTop: '1px solid #E2E8F0' }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0F172A', width: 210 }}>{row.doc}</Text>
+          <Text style={{ fontSize: 13, color: '#0284C7', width: 130 }}>{row.ver}</Text>
+          <Text style={{ fontSize: 13, color: '#475569', width: 760, lineHeight: 1.5 }}>{row.content}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ marginTop: 18, padding: '12px 20px', background: '#E8F2FB', borderRadius: 6 }}>
+      <Text style={{ fontSize: 15, color: '#0F172A', lineHeight: 1.5 }}>
+        两道设计基线把需求与实现隔开：<span style={{ fontWeight: 'bold' }}>D1（11-22）</span>冻结总体设计，<span style={{ fontWeight: 'bold' }}>D2（11-26）</span>冻结详细设计，其后的改动必须走文档升版。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 18, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>07 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,61 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>03 · 系统实现</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>AI 分析：先算后解释</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 10, marginTop: 28, alignItems: 'stretch' }}>
+      {[
+        { step: '1', name: '校验授权', desc: '确认授权状态为已授权；未授权或已撤回返回 5001' },
+        { step: '2', name: '构建摘要', desc: '按 F1–F3 口径算出统计值，序列化后不超过 8 KB' },
+        { step: '3', name: '校验天数', desc: '有效记录少于 3 天返回 5003，不生成报告' },
+        { step: '4', name: '模型选择', desc: '模型只从预设建议枚举中选一项，不产出任何事实' },
+        { step: '5', name: '渲染落库', desc: '正文由服务端从统计快照渲染；失败则降级保留统计值' },
+      ].map((s, i) => (
+        <Box key={s.step} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Box style={{ width: 198, padding: '14px 16px', background: '#F1F5F9', borderRadius: 6, gap: 8, height: 172 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Box style={{ width: 28, height: 28, background: '#0284C7', borderRadius: 14, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>{s.step}</Text>
+              </Box>
+              <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>{s.name}</Text>
+            </Box>
+            <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>{s.desc}</Text>
+          </Box>
+          {i < 4 ? <Text style={{ fontSize: 20, color: '#C2410C' }}>→</Text> : null}
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 16, marginTop: 20 }}>
+      <Box style={{ width: 572, padding: '18px 22px', background: '#E8F2FB', borderRadius: 6, gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>模型不参与算数</Text>
+        <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+          训练、营养、体重统计值全部由后端按固定口径算出。模型只接收统计摘要与本次允许的建议枚举，输出必须含合法的建议编号，多余字段、非法 JSON、截断响应一律拒绝。
+        </Text>
+      </Box>
+      <Box style={{ width: 572, padding: '18px 22px', background: '#E8F2FB', borderRadius: 6, gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0F172A' }}>失败不编造结论</Text>
+        <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+          模型不可达、超时、返回非法建议或响应被截断时，报告标记为仅统计值、正文为空，统计值仍完整保留。接口返回成功，页面明确提示本次未生成解释文本。
+        </Text>
+      </Box>
+    </Box>
+
+    <Box style={{ marginTop: 18, padding: '14px 22px', background: '#0F172A', borderRadius: 6 }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.5 }}>
+        这套设计来自一次真实返工：M4 验收发现模型生成的正文与统计值不一致，随后改为<span style={{ color: '#2DD4BF', fontWeight: 'bold' }}>服务端渲染正文、模型只选建议</span>。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>12 / 24</Text>
+    </Box>
+  </Box>
+</Slide>

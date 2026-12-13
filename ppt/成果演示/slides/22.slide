@@ -1,0 +1,69 @@
+<Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
+  <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 12, color: '#0284C7', letterSpacing: 2 }}>06 · 总结与分工</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A' }}>小组成员及分工</Text>
+      </Box>
+      <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
+    </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 16 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 24, marginTop: 28 }}>
+      {[
+        { name: '方文锦', role: '需求与项目统筹 · 后端与数据库',
+          work: 'SRS、FAR、SDP、接口文档、总体设计、详细设计；建表与 12 张表结构、43 个接口、业务规则实现、AI 模块编排与重构',
+          deliver: '文档 12 份 · 后端源码 88 个文件 · 后端测试 52 项',
+          comment: '需求分析扎实，接口契约清晰；在 M4 验收发现正文事实问题后，把 AI 改为服务端渲染、模型只选建议',
+          score: '95' },
+        { name: '陈智杰', role: '前端与交互 · 测试与文档',
+          work: '8 个页面与组件、7 个 lib 模块、图表组件；Capacitor 封装与 APK 构建、Android 工具链从零搭建；前端测试与用户文档',
+          deliver: '前端源码 18 个文件 · 测试 80 项 · 文档 8 份',
+          comment: '前端分层清晰，保存后回读与部分成功处理细致；移动端工具链从零搭建并完成两轮验收',
+          score: '89' },
+      ].map((m) => (
+        <Box key={m.name} style={{ width: 568, flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, padding: '16px 22px', background: '#0F172A', borderRadius: 6 }}>
+            <Box style={{ width: 56, height: 56, background: '#0284C7', borderRadius: 28, justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#FFFFFF' }}>{m.name.slice(0, 1)}</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', gap: 4, width: 330 }}>
+              <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>{m.name}</Text>
+              <Text style={{ fontSize: 14, color: '#CBD5E1' }}>{m.role}</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}>
+              <Text style={{ fontSize: 12, color: '#94A3B8' }}>会议评分</Text>
+              <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#2DD4BF', lineHeight: 1 }}>{m.score}</Text>
+            </Box>
+          </Box>
+
+          <Box style={{ padding: '14px 20px', background: '#F1F5F9', borderRadius: 6, gap: 7 }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0284C7' }}>主要工作</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{m.work}</Text>
+          </Box>
+
+          <Box style={{ padding: '14px 20px', background: '#F1F5F9', borderRadius: 6, gap: 7 }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0284C7' }}>交付物</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{m.deliver}</Text>
+          </Box>
+
+          <Box style={{ padding: '14px 20px', background: '#E8F2FB', borderRadius: 6, gap: 7 }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0284C7' }}>评价</Text>
+            <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{m.comment}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ marginTop: 14, padding: '12px 20px', background: '#F1F5F9', borderRadius: 6 }}>
+      <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.5 }}>
+        评分为 2026-11-22、11-29、12-13 三次例会的平均值。分工按<span style={{ fontWeight: 'bold' }}>需求与后端</span>、<span style={{ fontWeight: 'bold' }}>前端与测试</span>两条主线划分，文档与测试由两人共同承担。
+      </Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, paddingTop: 12, borderTop: '1px solid #E2E8F0' }}>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#64748B' }}>22 / 24</Text>
+    </Box>
+  </Box>
+</Slide>
