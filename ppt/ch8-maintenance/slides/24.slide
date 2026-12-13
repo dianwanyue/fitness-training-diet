@@ -3,53 +3,59 @@
     <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
       <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
         <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
-          本章小结
+          8.6　软件再工程过程
         </Text>
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
-          七句话带走第 8 章
+          六个活动，从「盘家底」到「再往前做」
         </Text>
       </Box>
       <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
     </Box>
     <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
 
-    <Box style={{ height: 495, flexDirection: 'row', gap: 40 }}>
-      <Box style={{ width: 300, background: '#0F172A', padding: 30, flexDirection: 'column', justifyContent: 'space-between' }}>
-        <Box style={{ flexDirection: 'column', gap: 10 }}>
-          <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>CH. 08</Text>
-          <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25 }}>
-            维护<br />＝<br />让系统<br />活下去
-          </Text>
-        </Box>
-        <Text style={{ fontSize: 15, color: '#CBD5E1', lineHeight: 1.65 }}>
-          交付不是终点。维护阶段的成本，早在需求与设计时就决定了。
-        </Text>
-      </Box>
-
-      <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ height: 495, flexDirection: 'column', gap: 18 }}>
+      <Box style={{ flexDirection: 'row', gap: 0, alignItems: 'stretch', height: 250 }}>
         {[
-          ['维护是最后也是最长、最贵的阶段', '持续时间最长、代价最大'],
-          ['维护包括四类活动', '改正性、适应性、完善性、预防性'],
-          ['五个因素决定可维护性', '可理解性、可测试性、可修改性、可移植性、可重用性'],
-          ['每个阶段都要为维护预做准备', '需求、设计、编码、测试都影响将来好不好改'],
-          ['文档是可维护性的决定因素', '比程序代码更重要，且必须与代码一致'],
-          ['条件具备时应主动做预防性维护', '不要等系统烂到不能改'],
-          ['预防性维护实质是再工程', '库存目录分析、文档重构、逆向工程、代码重构、数据重构、正向工程'],
+          ['01', '库存目录分析', '按业务重要程度、寿命、当前可维护性、预期修改次数排序，选出再工程候选者'],
+          ['02', '文档重构', '不可能全部重写：稳定的老程序保持现状，关键的用「使用时建文档」'],
+          ['03', '逆向工程', '分析程序，在比源代码更高的抽象层次上恢复设计信息'],
+          ['04', '代码重构', '体系结构还行、模块代码难读：标注违背结构化设计之处，重构并复审测试'],
+          ['05', '数据重构', '发生在更低的抽象层次，是「全范围」的再工程活动'],
+          ['06', '正向工程', '不只恢复设计信息，还用这些信息去改变或重构现有系统'],
         ].map((r, i) => (
-          <Box key={i} style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start', paddingBottom: 8, border: { bottom: { width: 1, color: '#E2E8F0' } } }}>
-            <Text style={{ fontSize: 14, fontFamily: 'Consolas', color: '#14B8A6', width: 22, lineHeight: 1.5 }}>{`0${i + 1}`}</Text>
-            <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
-              <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{r[0]}</Text>
-              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.4 }}>{r[1]}</Text>
-            </Box>
+          <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 8, paddingLeft: i > 0 ? 14 : 0, paddingRight: 14, border: { right: { width: i < 5 ? 1 : 0, color: '#E2E8F0' } } }}>
+            <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#14B8A6' }}>{r[0]}</Text>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.35 }}>{r[1]}</Text>
+            <Text style={{ fontSize: 12, color: '#475569', lineHeight: 1.5, flex: 1 }}>{r[2]}</Text>
           </Box>
         ))}
       </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+
+      <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>顺序不是死的</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            教材特别说明：这些活动在某些情况下按线性顺序发生，但并非总是如此 —— 例如为了理解某个程序的内部工作原理，可能在文档重构开始之前就必须先做逆向工程。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 14, color: '#94A3B8', letterSpacing: 2 }}>对应到我们的系统</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+            8 个模块先排序（饮食与训练是核心、AI 是增量）→ 文档按模块补齐 → 从接口文档反推设计 → 重构换算逻辑 → 12 张表规范化 → 再把新需求做进去。
+          </Text>
+        </Box>
+      </Box>
+
+      <Text style={{ fontSize: 15, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold' }}>
+        一句话：再工程不是「重写」，而是先用最小代价把系统「看懂」，再决定改哪一层。
+      </Text>
     </Box>
 
     <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
       <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
-      <Text style={{ fontSize: 11, color: '#94A3B8' }}>24 / 27</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>24 / 29</Text>
     </Box>
   </Box>
 </Slide>

@@ -1,28 +1,90 @@
 <Slide style={{ fontFamily: 'Microsoft YaHei', background: '#FFFFFF', padding: '60px 60px 0 60px', width: '1280px', height: '720px' }}>
   <Box style={{ flexDirection: 'column', width: '100%', height: '100%' }}>
-    <Box style={{ flexDirection: 'row', justifyContent: 'flex-end', height: 30 }}>
+    <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
+        <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
+          8.4　随堂检测　·　可维护性 × 生命周期
+        </Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
+          三问：改得动、敢不敢改、还读得懂吗
+        </Text>
+      </Box>
       <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
     </Box>
+    <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
 
-    <Box style={{ flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 0 }}>
-      <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'center', marginBottom: 18 }}>
-        <Box style={{ width: 4, height: 26, background: '#F97316' }} />
-        <Text style={{ fontSize: 13, color: '#0EA5E9', letterSpacing: 2 }}>PART FOUR　·　8.5 – 8.6</Text>
-      </Box>
-      <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 32 }}>
-        <Text style={{ fontSize: 96, fontWeight: 'bold', color: '#E2E8F0', lineHeight: 1 }}>
-          04
-        </Text>
-        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.25 }}>
-          预防性维护与再工程
-        </Text>
-      </Box>
-      <Box style={{ width: 1160, height: 1, background: '#E2E8F0', marginTop: 32, marginBottom: 26 }} />
-      <Text style={{ fontSize: 17, color: '#475569', lineHeight: 1.7 }}>
-        与其等系统烂到不能改，不如提前动手：预防性维护与再工程，是把「昨天的系统」接到「明天的需求」上的两条路。
+    <Box style={{ height: 495, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+        三题都取自 FTDMS 的真实记录，正确答案的依据都在前面的页里 —— 先各自选，再一起对。
       </Text>
+
+      <Box style={{ flexDirection: 'row', gap: 18, height: 356 }}>
+        {[
+          {
+            n: 'Q1',
+            tag: '案例 · 按比例换算',
+            stem: '改克重时的换算口径要换：只动了 NutritionCalculator 的 2 个私有方法，Controller 与前端一行没改。这份「改得动」主要来自哪个阶段？',
+            opts: [
+              ['A', '测试 —— 回归 15 分钟就能跑完'],
+              ['B', '编码 —— 命名直白、注释说清决策'],
+              ['C', '设计 —— 换算收进纯函数，Service 只做编排'],
+              ['D', '维护 —— 维护人员熟悉这段代码'],
+            ],
+          },
+          {
+            n: 'Q2',
+            tag: '案例 · AI 摘要口径',
+            stem: 'AI 摘要口径改完，全量回归当场抓出「并集写成交集」。如果当时没有这套可复用的回归集，后果是什么？',
+            opts: [
+              ['A', '照样能交付，事后补一份文档即可'],
+              ['B', '维护从「有依据的修改」退化成「赌博」'],
+              ['C', '可维护性不受影响，反正是回归发现的'],
+              ['D', '只要能编译，可测试性与可维护性无关'],
+            ],
+          },
+          {
+            n: 'Q3',
+            tag: '案例 · 文档滞后',
+            stem: 'SRS V1.5 已把有效天数改成并集，代码也改了，详细设计 V1.0 里仍写着「取交集」。半年后新人接手，最准确的判断是？',
+            opts: [
+              ['A', '代码能跑就行，文档滞后不影响可维护性'],
+              ['B', '只要 SRS 是对的，设计文档写反也没关系'],
+              ['C', '文档是维护阶段的事，设计阶段不用管'],
+              ['D', '这份文档可能比没有文档更坏，变更必须回写'],
+            ],
+          },
+        ].map((q, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 9, background: '#F1F5F9', padding: '18px 20px' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+              <Text style={{ fontSize: 15, fontFamily: 'Consolas', fontWeight: 'bold', color: '#0F766E' }}>{q.n}</Text>
+              <Text style={{ fontSize: 11, color: '#64748B' }}>{q.tag}</Text>
+            </Box>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.5 }}>{q.stem}</Text>
+            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2, marginBottom: 2 }} />
+            {q.opts.map((o, j) => (
+              <Box key={j} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#0F766E', width: 13, lineHeight: 1.85 }}>{o[0]}</Text>
+                <Text style={{ fontSize: 13.5, color: '#475569', lineHeight: 1.6, flex: 1 }}>{o[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+        ))}
+      </Box>
+
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 36, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 15, color: '#0F172A', fontWeight: 'bold', lineHeight: 1.6, flex: 1 }}>
+          每题只有一个最准确的选项；答完要说得出来「依据在第几页」。
+        </Text>
+        <Text style={{ fontSize: 13, color: '#94A3B8', width: 340, lineHeight: 1.55 }}>
+          三题的答案与解析都在下一页，讲完再翻。
+        </Text>
+      </Box>
     </Box>
 
-    <Box style={{ height: 30 }} />
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>20 / 29</Text>
+    </Box>
   </Box>
 </Slide>

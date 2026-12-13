@@ -3,10 +3,10 @@
     <Box style={{ height: 78, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
       <Box style={{ flexDirection: 'column', gap: 6, flex: 1 }}>
         <Text style={{ fontSize: 12, color: '#0EA5E9', letterSpacing: 2 }}>
-          附　小组成员评价与贡献
+          8.6　数据重构与实施要点
         </Text>
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0F172A', lineHeight: 1.2 }}>
-          谁做了什么，做得怎么样
+          数据一动，牵动全局
         </Text>
       </Box>
       <Image src='assets/logo-mark.png' style={{ width: 30, height: 30 }} />
@@ -14,82 +14,50 @@
     <Box style={{ width: 52, height: 4, background: '#F97316', marginTop: 12, marginBottom: 21 }} />
 
     <Box style={{ height: 495, flexDirection: 'column', gap: 16 }}>
-      <Box style={{ height: 210, flexDirection: 'row', background: '#F1F5F9', border: '1px solid #DCE3EC' }}>
-        <Box style={{ width: 4, background: '#14B8A6' }} />
-        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', padding: '20px 22px', gap: 22 }}>
-          <Box style={{ width: 148, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
-            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>方文锦</Text>
-            <Text style={{ fontSize: 12, color: '#64748B', lineHeight: 1.6 }}>重点页 · 证据链设计<br />现场讲解</Text>
-            <Box style={{ width: 24, height: 2, background: '#14B8A6', marginTop: 4 }} />
-          </Box>
-          <Box style={{ flex: 1, flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
-            {[
-              '重点页 6 页：8.4 可维护性（14–19），含与生命周期的关系两页',
-              '证据链设计：把「四阶段影响可维护性」落成 FTDMS 的四个证据（FR-12 → 1 个类 → 91 个用例）',
-              '现场讲解 25 分钟，负责节奏控制与答疑',
-            ].map((t, i) => (
-              <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
-                <Text style={{ fontSize: 14, color: '#14B8A6', width: 12, lineHeight: 1.6 }}>·</Text>
-                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
-              </Box>
-            ))}
-            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2 }} />
-            <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-              <Text style={{ fontSize: 11, color: '#14B8A6', lineHeight: 1.7 }}>评价</Text>
-              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>
-                重点部分独立完成，讲解节奏稳；把教材的「阶段影响」讲成了可核查的项目证据。
-              </Text>
+      <Box style={{ flexDirection: 'row', gap: 44, height: 340 }}>
+        <Box style={{ width: 540, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F766E' }}>数据重构为什么更重</Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.65 }}>
+            与代码重构不同，数据重构发生在相当低的抽象层次上，是一种全范围的再工程活动 —— 对数据的修改必然导致体系结构或代码层的改变。
+          </Text>
+          <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.65 }}>
+            多数情况下它始于逆向工程：分解当前使用的数据体系结构，必要时定义数据模型，标识数据对象与属性，并从软件质量角度复审现存的数据结构。
+          </Text>
+          <Text style={{ fontSize: 14, color: '#0F172A', lineHeight: 1.55, fontWeight: 'bold' }}>
+            教材的判断标准：当数据结构较差时（例如关系型方法本可大大简化、却用平坦文件实现），就应该对数据做再工程。
+          </Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0F766E' }}>实施要点：先算账，再动手</Text>
+          {[
+            ['选谁', '按业务重要程度、寿命、可维护性、预期修改次数排序，别对「快退休」的系统大动干戈'],
+            ['文档', '资源有限时用「使用时建文档」：只在真要改的地方补齐，而不是全面重写'],
+            ['顺序', '先逆向工程看懂，再决定重构哪一层；数据重构往往最后做、代价最高'],
+            ['收尾', '重构后的代码必须复审与测试，确认没有引入异常，并同步更新代码文档'],
+          ].map((r, i) => (
+            <Box key={i} style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#0F172A', width: 34, lineHeight: 1.6 }}>{r[0]}</Text>
+              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>{r[1]}</Text>
             </Box>
-          </Box>
-          <Box style={{ width: 96, background: '#0F172A', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>95</Text>
-            <Text style={{ fontSize: 10, color: '#CBD5E1' }}>绩效合格</Text>
-          </Box>
+          ))}
         </Box>
       </Box>
 
-      <Box style={{ height: 198, flexDirection: 'row', background: '#F1F5F9', border: '1px solid #DCE3EC' }}>
-        <Box style={{ width: 4, background: '#0EA5E9' }} />
-        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', padding: '20px 22px', gap: 22 }}>
-          <Box style={{ width: 148, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
-            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0F172A' }}>陈智杰</Text>
-            <Text style={{ fontSize: 12, color: '#64748B', lineHeight: 1.6 }}>资料整理 · 非重点页<br />最后审查</Text>
-            <Box style={{ width: 24, height: 2, background: '#0EA5E9', marginTop: 4 }} />
-          </Box>
-          <Box style={{ flex: 1, flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
-            {[
-              '资料整理：教材第 8 章全章梳理、23 组分工表解读、项目文档与版本记录取证',
-              '非重点页 12 页：8.1–8.3、8.5–8.6 与本章小结',
-              '最后审查：与课件逐条比对关键数字（4 倍、75→4000、14–40 倍、18 项记录、6 类活动），统一版式与页脚',
-            ].map((t, i) => (
-              <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
-                <Text style={{ fontSize: 14, color: '#0EA5E9', width: 12, lineHeight: 1.6 }}>·</Text>
-                <Text style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, flex: 1 }}>{t}</Text>
-              </Box>
-            ))}
-            <Box style={{ height: 1, background: '#DCE3EC', marginTop: 2 }} />
-            <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-              <Text style={{ fontSize: 11, color: '#0EA5E9', lineHeight: 1.7 }}>评价</Text>
-              <Text style={{ fontSize: 13, color: '#475569', lineHeight: 1.6, flex: 1 }}>
-                交付准时；审查环节逐条核对教材数字，全篇版式、页码与页脚统一到位。
-              </Text>
-            </Box>
-          </Box>
-          <Box style={{ width: 96, background: '#0F172A', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>85</Text>
-            <Text style={{ fontSize: 10, color: '#CBD5E1' }}>绩效合格</Text>
-          </Box>
-        </Box>
+      <Box style={{ height: 1, background: '#E2E8F0' }} />
+      <Box style={{ flexDirection: 'row', gap: 36, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 15, color: '#0F172A', lineHeight: 1.6, fontWeight: 'bold', flex: 1 }}>
+          我们的一次取舍：12 张表里有 4 个营养快照字段，按范式看是冗余；但历史记录必须保留当时的食物口径 —— 冗余是刻意的，不能为了「规范」把它拆掉。
+        </Text>
+        <Text style={{ fontSize: 13, color: '#94A3B8', width: 340, lineHeight: 1.55 }}>
+          这正是数据重构要先问业务、再谈范式的原因。
+        </Text>
       </Box>
-
-      <Text style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.7, marginTop: 2 }}>
-        评分依据：承担页数与难度、交付质量、协作与审查贡献。两人同属「绩效合格」档，分值差异主要来自重点部分（8.4 与生命周期）的独立承担量。
-      </Text>
     </Box>
 
     <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
       <Text style={{ fontSize: 11, color: '#94A3B8' }}>健身训练与饮食管理系统 · G13</Text>
-      <Text style={{ fontSize: 11, color: '#94A3B8' }}>25 / 27</Text>
+      <Text style={{ fontSize: 11, color: '#94A3B8' }}>25 / 29</Text>
     </Box>
   </Box>
 </Slide>

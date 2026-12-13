@@ -36,7 +36,7 @@ mysql -uroot -p -e "CREATE USER 'fitness_app'@'%' IDENTIFIED BY 'fitness_app_pwd
 mvn spring-boot:run
 ```
 
-默认连接 `127.0.0.1:3306/fitness_db`，账号 `fitness_app / fitness_app_pwd`。建表脚本使用 `utf8mb4_unicode_ci`，MySQL 5.7 与 8.x 均可直接执行（已在 5.7.44、8.0.46 上验证；8.0.46 的部署与测试记录见 [MySQL 本地部署与验收](../docs/部署/2026-11-22_MySQL8.0本地部署与验收.md)）。
+默认连接 `127.0.0.1:3306/fitness_db`，账号 `fitness_app / fitness_app_pwd`。建表脚本使用 `utf8mb4_unicode_ci`，MySQL 5.7 与 8.x 均可直接执行（已在 5.7.44、8.0.46、8.4.13 上验证；8.4.13 的重装与 12 项验收记录见 [MySQL 8.4.13 重装与验收](../docs/部署/2026-12-12_MySQL8.4重装与验收.md)，8.0.46 见 [MySQL 本地部署与验收](../docs/部署/2026-11-22_MySQL8.0本地部署与验收.md)）。
 可用环境变量覆盖：`DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET`、`SERVER_PORT`。
 
 ### 方式三：打包后运行
