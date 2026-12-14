@@ -150,7 +150,7 @@ public class AuthService {
             return;
         }
         tokenBlacklist.revoke(token, jwtService.expiryOf(token));
-        log.info("用户登出，令牌已加入失效名单，当前名单规模={}", tokenBlacklist.size());
+        log.info("用户登出，令牌已加入失效名单");
     }
 
     /** 判断字符串是否为 null 或空白 */

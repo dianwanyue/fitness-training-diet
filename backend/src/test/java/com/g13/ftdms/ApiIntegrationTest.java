@@ -49,6 +49,28 @@ class ApiIntegrationTest {
     long userId;
     String today;
 
+    @Test
+    void corsAcceptsAppAndDevButRejectsOtherOrigins() throws Exception {
+        for (String origin : List.of("http://localhost", "http://127.0.0.1:5173",
+                "https://unlisted.example", "null")) {
+            var reply = mvc.perform(options("http://localhost:8080" + API + "/users/me").header("Origin", origin)
+                    .header("Access-Control-Request-Method", "GET")
+                    .header("Access-Control-Request-Headers", "authorization")).andReturn().getResponse();
+            boolean allowed = origin.startsWith("http://");
+            assertEquals(allowed ? 200 : 403, reply.getStatus());
+            assertEquals(allowed ? origin : null, reply.getHeader("Access-Control-Allow-Origin"));
+        }
+    }
+
+    @Test
+    void logoutOnlyRevokesOneSession() throws Exception {
+        String other = login(username, PASSWORD);
+        assertNotEquals(token, other);
+        ok(post(API + "/auth/logout"), token, null);
+        assertEquals(userId, ok(get(API + "/users/me"), other, null).path("id").asLong());
+        response(get(API + "/users/me"), token, null, 401);
+    }
+
     @BeforeEach
     void registerAndLogin() throws Exception {
         username = "u" + UUID.randomUUID().toString().replace("-", "").substring(0, 15);

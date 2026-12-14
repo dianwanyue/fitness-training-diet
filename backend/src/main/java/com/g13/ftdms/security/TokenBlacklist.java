@@ -1,64 +1,56 @@
 package com.g13.ftdms.security;
 
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Clock;
+import java.util.HexFormat;
 
-/**
- * 令牌失效名单（登出后使未过期的令牌立即不可用）。
- *
- * <p>实现选择：课程项目的单实例部署，用内存 Map 即可；多实例部署时应替换为 Redis
- * （把 {@link #revoke} / {@link #isRevoked} 换成 Redis 操作即可，调用方无需改动）。</p>
- *
- * <p>内存控制：只保存"令牌 → 过期时间"，并按分钟清理已自然过期的条目，
- * 因此名单大小上限 ≈ 有效期内登出的人数，不会无限增长。</p>
- */
+/** 持久化已验证 JWT 的签名输入摘要，数据库不保存令牌原文。 */
 @Component
 public class TokenBlacklist {
+    private final JdbcTemplate jdbc;
+    private final Clock clock;
 
-    /** key=令牌原文，value=该令牌的过期时间戳（毫秒） */
-    private final Map<String, Long> revoked = new ConcurrentHashMap<>();
+    public TokenBlacklist(JdbcTemplate jdbc, Clock clock) {
+        this.jdbc = jdbc;
+        this.clock = clock;
+    }
 
-    /**
-     * 把令牌加入失效名单。
-     *
-     * @param token     令牌原文
-     * @param expireAt  令牌自然过期时间（毫秒）；到达该时刻后条目可清除
-     */
+    private static String fingerprint(String token) {
+        // 使用已验签的 header.payload，签名的等价编码对应同一条记录。
+        String signed = token.substring(0, token.lastIndexOf('.'));
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+                    .digest(signed.getBytes(StandardCharsets.US_ASCII)));
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
     public void revoke(String token, long expireAt) {
-        revoked.put(token, expireAt);
+        if (expireAt <= clock.millis()) return;
+        try {
+            jdbc.update("INSERT INTO revoked_token (token_hash, expires_at) VALUES (?, ?)",
+                    fingerprint(token), expireAt);
+        } catch (DuplicateKeyException alreadyRevoked) {
+            // 相同的签名输入包含相同的过期时间，并发登出无需重复写入。
+        }
     }
 
-    /**
-     * 判断令牌是否已被登出。
-     *
-     * @param token 令牌原文
-     * @return true 表示已失效，应拒绝该请求
-     */
     public boolean isRevoked(String token) {
-        Long exp = revoked.get(token);
-        if (exp == null) {
-            return false;
-        }
-        if (exp <= System.currentTimeMillis()) {
-            // 自然过期，顺手清掉，避免 Map 长期堆积
-            revoked.remove(token);
-            return false;
-        }
-        return true;
+        return jdbc.queryForObject(
+                "SELECT COUNT(*) FROM revoked_token WHERE token_hash = ? AND expires_at > ?",
+                Integer.class, fingerprint(token), clock.millis()) > 0;
     }
 
-    /** 每分钟清理一次已过期条目；fixedDelay 保证上次执行完才计时，不会堆积任务 */
     @Scheduled(fixedDelay = 60_000L)
     public void purgeExpired() {
-        long now = System.currentTimeMillis();
-        revoked.entrySet().removeIf(e -> e.getValue() <= now);
-    }
-
-    /** 当前名单规模，仅用于日志与自测观察 */
-    public int size() {
-        return revoked.size();
+        jdbc.update("DELETE FROM revoked_token WHERE expires_at <= ?", clock.millis());
     }
 }

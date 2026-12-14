@@ -85,7 +85,7 @@ watch([start, end], async () => {
   <p v-if="loading" role="status">正在加载区间统计…</p>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
   <template v-if="result"
-    ><div class="grid-3">
+    ><div class="grid-3 stats-summary">
       <article class="card">
         <small>计划完成率</small>
         <div class="number">
@@ -109,7 +109,7 @@ watch([start, end], async () => {
         <p class="caption">不计入计划完成率</p>
       </article>
       <article class="card">
-        <small>区间体重均值</small>
+        <small>平均体重</small>
         <div class="number">
           {{ result.weightAverage?.toFixed(1) ?? "—" }} <small>kg</small>
         </div>
@@ -167,3 +167,30 @@ watch([start, end], async () => {
     </section></template
   >
 </template>
+
+<style scoped>
+.stats-summary .card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: 5px;
+}
+@supports (grid-template-rows: subgrid) {
+  .stats-summary .card {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+.stats-summary .caption {
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .stats-summary .card {
+    padding: 12px 8px;
+  }
+  .stats-summary .number {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+}
+</style>

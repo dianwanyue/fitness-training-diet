@@ -183,3 +183,9 @@ CREATE INDEX IF NOT EXISTS idx_report_user_created ON ai_report (user_id, create
 -- 旧版 H2 文件库的 ai_report 列为 VARCHAR(4000)，启动时无损扩宽以容纳 8 KB 摘要
 ALTER TABLE ai_report ALTER COLUMN summary_json VARCHAR(8000);
 ALTER TABLE ai_report ALTER COLUMN content VARCHAR(8000);
+
+CREATE TABLE IF NOT EXISTS revoked_token (
+    token_hash CHAR(64) NOT NULL PRIMARY KEY,
+    expires_at BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_revoked_expiry ON revoked_token(expires_at);

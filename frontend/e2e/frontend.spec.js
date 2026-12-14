@@ -10,6 +10,49 @@ async function demo(page) {
 async function nav(page, path) {
   await page.goto("/#" + path);
 }
+
+test("mobile summaries, chart alternatives and AI navigation", async ({ page }) => {
+  await demo(page);
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await nav(page, "/diet");
+    const totals = page.locator(".daily-totals .number");
+    await expect(totals).toHaveCount(4);
+    const circle = await page.locator(".bottom-nav a.ai span").boundingBox();
+    for (const path of ["/diet", "/body"]) {
+      const link = await page.locator(`.bottom-nav a[href$="${path}"]`).boundingBox();
+      expect(link.x + link.width <= circle.x || link.x >= circle.x + circle.width).toBe(true);
+    }
+    for (const total of await totals.all()) {
+      expect(await total.evaluate(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el.firstChild);
+        const value = range.getBoundingClientRect();
+        const unit = el.querySelector("small").getBoundingClientRect();
+        return unit.top < value.bottom && el.scrollWidth <= el.clientWidth;
+      })).toBe(true);
+    }
+    await page.locator(".daily-totals").screenshot({ path: `test-results/diet-${width}.png` });
+    for (const path of ["/body", "/stats"]) {
+      await nav(page, path);
+      const charts = page.locator(".chart");
+      await expect(charts).toHaveCount(path === "/stats" ? 2 : 1);
+      for (const chart of await charts.all()) {
+        await expect(chart.locator("canvas")).toBeVisible();
+        await expect(chart).toHaveAccessibleName(/^[^，]+，缺失日期不补零$/);
+        await expect(chart.locator("[aria-label*=NaN]")).toHaveCount(0);
+      }
+      await expect(page.locator(".chart-table table").first()).not.toContainText("NaN");
+    }
+    const summary = page.locator(".stats-summary");
+    const tops = await summary.locator(".caption").evaluateAll(items =>
+      items.map(el => el.getBoundingClientRect().top));
+    expect(tops).toHaveLength(3);
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
+    await summary.screenshot({ path: `test-results/stats-${width}.png` });
+    await page.screenshot({ path: `test-results/mobile-${width}.png` });
+  }
+});
 async function accountData(page, username) {
   return page.evaluate(
     (name) =>

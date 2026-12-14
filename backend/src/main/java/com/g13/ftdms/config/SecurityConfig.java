@@ -2,6 +2,7 @@ package com.g13.ftdms.config;
 
 import com.g13.ftdms.security.JwtAuthenticationFilter;
 import com.g13.ftdms.security.RestAuthEntryPoint;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -39,7 +40,14 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final RestAuthEntryPoint restAuthEntryPoint;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter, RestAuthEntryPoint restAuthEntryPoint) {
+    private final List<String> allowedOrigins;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter, RestAuthEntryPoint restAuthEntryPoint,
+                          @Value("${app.cors.allowed-origins}") List<String> allowedOrigins) {
+        if (allowedOrigins.stream().anyMatch(origin -> origin.contains("*") || origin.equals("null"))) {
+            throw new IllegalArgumentException("CORS requires explicit origins");
+        }
+        this.allowedOrigins = allowedOrigins;
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.restAuthEntryPoint = restAuthEntryPoint;
     }
@@ -84,16 +92,11 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /**
-     * CORS 配置。
-     *
-     * <p>开发期前端地址为 {@code http://localhost:5173}，Android 真机通过局域网 IP 访问，
-     * 来源不固定，故放开来源匹配；<b>生产环境应收敛为具体域名</b>（见说明文档「配置改动说明」）。</p>
-     */
+    /** 仅允许明确列出的 Web 和 Capacitor 来源。 */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("*"));
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("X-Trace-Id"));

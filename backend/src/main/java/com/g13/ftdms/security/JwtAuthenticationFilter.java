@@ -63,12 +63,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         try {
+            UserPrincipal claims = jwtService.parse(token);
             if (tokenBlacklist.isRevoked(token)) {
                 // 已登出的令牌：不写入上下文，交给入口点返回 1002
                 log.debug("令牌已登出，拒绝使用 path={}", request.getRequestURI());
                 SecurityContextHolder.clearContext();
             } else {
-                UserPrincipal claims = jwtService.parse(token);
                 // JWT remains signed after an account is disabled/deleted. Check the current row
                 // on every request so account management is an effective authorization boundary.
                 var account = userRepository.findById(claims.id())

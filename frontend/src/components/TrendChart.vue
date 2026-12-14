@@ -6,7 +6,6 @@ import {
   GridComponent,
   TooltipComponent,
   MarkLineComponent,
-  AriaComponent,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 use([
@@ -15,7 +14,6 @@ use([
   GridComponent,
   TooltipComponent,
   MarkLineComponent,
-  AriaComponent,
   CanvasRenderer,
 ]);
 const props = defineProps({
@@ -32,7 +30,6 @@ function draw() {
   if (!chart) return;
   chart.setOption(
     {
-      aria: { enabled: true },
       animation: false,
       color: ["#26755e"],
       tooltip: {

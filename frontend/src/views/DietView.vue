@@ -126,23 +126,24 @@ watch(date, async (value) => {
       >
     </div>
   </div>
-  <div class="grid-3">
+  <div class="daily-totals">
     <div class="card">
       <small>当日能量</small>
       <div class="number">
-        {{ dayTotal.kcal.toFixed(0) }} <small>kcal</small>
+        {{ dayTotal.kcal.toFixed(0) }}&nbsp;<small>kcal</small>
       </div>
     </div>
     <div class="card">
-      <small>蛋白质 / 碳水</small>
-      <div class="number nutrients">
-        {{ dayTotal.protein.toFixed(1) }} / {{ dayTotal.carbs.toFixed(1) }}
-        <small>g</small>
-      </div>
+      <small>蛋白质</small>
+      <div class="number">{{ dayTotal.protein.toFixed(1) }}&nbsp;<small>g</small></div>
+    </div>
+    <div class="card">
+      <small>碳水</small>
+      <div class="number">{{ dayTotal.carbs.toFixed(1) }}&nbsp;<small>g</small></div>
     </div>
     <div class="card">
       <small>脂肪</small>
-      <div class="number">{{ dayTotal.fat.toFixed(1) }} <small>g</small></div>
+      <div class="number">{{ dayTotal.fat.toFixed(1) }}&nbsp;<small>g</small></div>
     </div>
   </div>
   <div class="segmented meals" aria-label="餐次">
@@ -301,18 +302,23 @@ watch(date, async (value) => {
 .rule {
   margin-top: 20px;
 }
-.nutrients {
-  font-size: 23px;
+.daily-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.daily-totals .card {
+  margin-bottom: 0;
+  padding: 12px;
+}
+.daily-totals .number {
+  white-space: nowrap;
+  font-size: 22px;
 }
 @media (max-width: 700px) {
-  .nutrients {
-    font-size: 16px;
-  }
-  .grid-3 .card {
-    padding: 12px 9px;
-  }
-  .number {
-    font-size: 21px;
+  .daily-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

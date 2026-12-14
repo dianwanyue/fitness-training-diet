@@ -223,3 +223,9 @@ CREATE TABLE IF NOT EXISTS `ai_report` (
     KEY `idx_report_user_created` (`user_id`, `created_at`),
     KEY `idx_report_period` (`user_id`, `period_start`, `period_end`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI分析报告表';
+
+CREATE TABLE IF NOT EXISTS revoked_token (
+    token_hash CHAR(64) NOT NULL PRIMARY KEY,
+    expires_at BIGINT NOT NULL,
+    INDEX idx_revoked_expiry (expires_at)
+) ENGINE=InnoDB;

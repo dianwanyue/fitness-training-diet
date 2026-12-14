@@ -715,6 +715,7 @@ progress::-webkit-progress-value {
   }
   /* AI 居中：图标抬起为圆形主按钮，与原型一致 */
   .bottom-nav a.ai {
+    flex: 0 0 52px;
     gap: 0;
   }
   .bottom-nav a.ai span {

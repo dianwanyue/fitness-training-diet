@@ -1,5 +1,9 @@
 # FTDMS 后端服务（数据层与后端核心）
 
+## 2026-12-14 部署变更
+
+新增 revoked_token 表。若 SQL_INIT_MODE=never，请先执行 db/schema.sql 中该表的建表语句。CORS_ALLOWED_ORIGINS 使用逗号分隔的完整来源，覆盖默认列表。Android 调试端需保留 http://localhost。详见[走查回归与升级说明](../docs/测试/2026-12-14_代码走查回归.md)。
+
 健身训练与饮食管理系统（FTDMS）的后端实现，Spring Boot 3.3 + Spring Data JPA + Spring Security(JWT) + MySQL 5.7+（验收环境 8.4）。
 本目录交付**数据层、后端核心与 AI 分析接口**：账户鉴权、每日目标、训练计划与记录、饮食记录、身体数据、统计分析、AI 授权与报告、后台管理。
 AI 分析（G 族）由后端按 F 族口径生成 DS15 摘要和五段报告正文；本地模型只能按 JSON Schema 选择一个当次允许的建议 ID，不生成展示事实。模型不可用、超时或返回非法建议时降级为 `DEGRADED`，仅保留统计值；旧版未核实正文也不再显示。

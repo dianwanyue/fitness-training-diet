@@ -66,6 +66,7 @@ public class JwtService {
         Instant now = Instant.now();
         Instant exp = now.plusSeconds(properties.getExpireSeconds());
         return Jwts.builder()
+                .id(java.util.UUID.randomUUID().toString())
                 .issuer(properties.getIssuer())
                 .subject(String.valueOf(userId))
                 .claim("username", username)
