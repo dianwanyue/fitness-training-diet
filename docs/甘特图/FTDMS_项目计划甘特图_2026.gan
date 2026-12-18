@@ -437,7 +437,7 @@
             </task>
             <task id="196" uid="75acd31cafa543daa18e5485f21898d9" name="D2 详细设计基线" color="#8cb6ce" meeting="false" start="2026-11-26" duration="0" complete="0" expand="true" />
         </task>
-        <task id="197" uid="5b69a451ac5749f39b270c7ac3ec0470" name="11 实现阶段评审专项" color="#8cb6ce" meeting="false" start="2026-12-13" duration="8" complete="60" expand="true">
+        <task id="197" uid="5b69a451ac5749f39b270c7ac3ec0470" name="11 实现阶段评审专项" color="#8cb6ce" meeting="false" start="2026-12-13" duration="8" complete="73" expand="true">
             <task id="198" uid="d525038fcc544272ad3a0773b8fbd96d" name="11.1 评审表核查与缺口诊断" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true">
                 <depend id="199" type="1" difference="0" hardness="Strong" />
                 <depend id="213" type="1" difference="0" hardness="Strong" />
@@ -456,24 +456,31 @@
                 <depend id="208" type="1" difference="0" hardness="Strong" />
                 <depend id="209" type="1" difference="0" hardness="Strong" />
             </task>
-            <task id="201" uid="d692891240d045b48373811266df2dc8" name="11.4 走查问题整改" color="#8cb6ce" meeting="false" start="2026-12-13" duration="5" complete="100" expand="true">
+            <task id="201" uid="d692891240d045b48373811266df2dc8" name="11.4 走查问题整改" color="#8cb6ce" meeting="false" start="2026-12-13" duration="2" complete="100" expand="true">
                 <depend id="202" type="1" difference="0" hardness="Strong" />
                 <depend id="203" type="1" difference="0" hardness="Strong" />
                 <depend id="204" type="1" difference="0" hardness="Strong" />
                 <depend id="205" type="1" difference="0" hardness="Strong" />
                 <depend id="206" type="1" difference="0" hardness="Strong" />
-                <depend id="207" type="1" difference="4" hardness="Strong" />
                 <depend id="212" type="1" difference="0" hardness="Strong" />
                 <depend id="222" type="1" difference="2" hardness="Strong" />
                 <depend id="223" type="1" difference="2" hardness="Strong" />
+                <depend id="207" type="1" difference="1" hardness="Strong" />
+                <depend id="225" type="1" difference="1" hardness="Strong" />
+                <depend id="226" type="1" difference="1" hardness="Strong" />
                 <task id="202" uid="a42661ff33614c778e99613bc78c7f63" name="11.4.1 CR-01 登录失败限流" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true" />
                 <task id="203" uid="9e2d563c29974ea3b4fd8a05266c8ee0" name="11.4.2 CR-03 JWT 密钥启动校验" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true" />
-                <task id="204" uid="78965e20458544fcb7234b0e55f76675" name="11.4.3 CR-06/CR-07 界面缺陷" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true" />
+                <task id="204" uid="78965e20458544fcb7234b0e55f76675" name="11.4.3 CR-06/CR-07 界面缺陷" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true">
+                    <depend id="226" type="2" difference="0" hardness="Strong" />
+                </task>
                 <task id="205" uid="85596036302d4b4b941989171188fe18" name="11.4.4 CR-05 前端技术说明补写" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true" />
                 <task id="206" uid="376f5faf21c348d08f2b5cacc2ef3077" name="11.4.5 CR-09 详细设计升 V1.2" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true">
-                    <depend id="207" type="2" difference="3" hardness="Strong" />
+                    <depend id="207" type="2" difference="0" hardness="Strong" />
+                    <depend id="225" type="2" difference="0" hardness="Strong" />
                 </task>
-                <task id="207" uid="0675256bf4be462bbf3260951ad331a1" name="11.4.6 CR-02 CORS 来源收敛" color="#8cb6ce" meeting="false" start="2026-12-17" duration="1" complete="0" expand="true" />
+                <task id="207" uid="0675256bf4be462bbf3260951ad331a1" name="11.4.6 CR-02 CORS 来源收敛" color="#8cb6ce" meeting="false" start="2026-12-14" duration="1" complete="100" expand="true" />
+                <task id="225" uid="d6d3f44cc327485abc77216a57b96b5c" name="11.4.7 登出失效名单持久化" color="#8cb6ce" meeting="false" start="2026-12-14" duration="1" complete="100" expand="true" />
+                <task id="226" uid="05caf4489c7e498c8cd63fcd86c1ba57" name="11.4.8 界面缺陷 D-05/06/08/09 整改" color="#8cb6ce" meeting="false" start="2026-12-14" duration="1" complete="100" expand="true" />
             </task>
             <task id="208" uid="5d28853b171641b8a86aca9075942b64" name="11.5 测试计划与用例编制" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true">
                 <depend id="209" type="1" difference="0" hardness="Strong" />
@@ -492,6 +499,7 @@
                 <depend id="216" type="1" difference="0" hardness="Strong" />
                 <depend id="217" type="1" difference="0" hardness="Strong" />
                 <depend id="221" type="2" difference="2" hardness="Strong" />
+                <depend id="227" type="2" difference="1" hardness="Strong" />
             </task>
             <task id="213" uid="ea3c2b213d10462d929ad9247cb0cd0e" name="11.7 用户文档编制" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true">
                 <depend id="214" type="1" difference="0" hardness="Strong" />
@@ -517,8 +525,10 @@
                 </task>
                 <task id="219" uid="4410bbd8abbd47dfa3c679f64c44f59f" name="11.8.3 评审辅助提示" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true" />
             </task>
-            <task id="220" uid="ee753b76038e4f619df5803fc0a2b118" name="11.9 计划与甘特图同步" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true" />
-            <task id="221" uid="9b518dd18a814be4bacfb3cfc7ea59e8" name="11.10 成果演示准备" color="#8cb6ce" meeting="false" start="2026-12-16" duration="3" complete="0" expand="true" />
+            <task id="220" uid="ee753b76038e4f619df5803fc0a2b118" name="11.9 计划与甘特图同步" color="#8cb6ce" meeting="false" start="2026-12-13" duration="1" complete="100" expand="true">
+                <depend id="227" type="2" difference="1" hardness="Strong" />
+            </task>
+            <task id="221" uid="9b518dd18a814be4bacfb3cfc7ea59e8" name="11.10 成果演示准备" color="#8cb6ce" meeting="false" start="2026-12-16" duration="3" complete="100" expand="true" />
             <task id="222" uid="7dc56a3a83d94fe28180625a44a4ca53" name="11.11 真机与用户验收" color="#8cb6ce" meeting="false" start="2026-12-15" duration="6" complete="0" expand="true">
                 <depend id="223" type="1" difference="0" hardness="Strong" />
                 <depend id="224" type="1" difference="3" hardness="Strong" />
@@ -527,6 +537,13 @@
                 </task>
                 <task id="224" uid="2c32d8bac3d44c8ab7bcf533a24b00e7" name="11.11.2 用户测试与认可签署" color="#8cb6ce" meeting="false" start="2026-12-18" duration="3" complete="0" expand="true" />
             </task>
+            <task id="227" uid="04221ffdf7864f0aac3252236805cbde" name="11.12 文档版本对齐与真机包重建" color="#8cb6ce" meeting="false" start="2026-12-15" duration="1" complete="100" expand="true">
+                <depend id="228" type="2" difference="2" hardness="Strong" />
+            </task>
+            <task id="228" uid="d58fe6fe37e6450ab839d34e726502e8" name="11.13 分语言规范与测试文档完善" color="#8cb6ce" meeting="false" start="2026-12-18" duration="1" complete="100" expand="true">
+                <depend id="229" type="1" difference="0" hardness="Strong" />
+            </task>
+            <task id="229" uid="dc0cdff2b8e24dad825514aa255c0303" name="11.14 计划与甘特图二次同步" color="#8cb6ce" meeting="false" start="2026-12-18" duration="1" complete="100" expand="true" />
         </task>
     </tasks>
     <resources>
@@ -654,6 +671,12 @@
         <allocation task-id="222" resource-id="1" function="1" responsible="true" load="100.0" />
         <allocation task-id="223" resource-id="1" function="1" responsible="true" load="100.0" />
         <allocation task-id="224" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="225" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="226" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="227" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="228" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="228" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="229" resource-id="0" function="0" responsible="true" load="100.0" />
     </allocations>
     <vacations />
     <previous />
