@@ -1,11 +1,11 @@
 import { computed, reactive, ref } from "vue";
 import { createRepository, foods as demoFoods, exercises as demoExercises } from "./repository.js";
 import { createRemoteRepository, validateRange } from "./remoteRepository.js";
-import { summarize, nutrition, today, dateRange } from "./domain.js";
+import { summarize, nutrition, today, dateRange, uid } from "./domain.js";
 
 const MODE = "ftdms.connection.v1.mode";
 const clone = (value) => JSON.parse(JSON.stringify(value));
-const key = () => globalThis.crypto.randomUUID();
+const key = () => uid();
 
 export function createDataStore(options = {}) {
   const data = ref(null), user = ref(null), ready = ref(false), error = ref(null), busy = ref(false);

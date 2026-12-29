@@ -471,6 +471,23 @@ main#main:not(.auth-layout) {
   font-size: 26px;
   margin-top: 23px;
 }
+.server-panel {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+.server-panel summary {
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: break-all;
+}
+.server-panel form {
+  margin-top: 10px;
+}
 .divider {
   display: flex;
   align-items: center;

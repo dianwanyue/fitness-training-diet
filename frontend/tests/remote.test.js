@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { apiError, createApi, unwrapResponse } from "../src/lib/http.js";
+import { API_BASE_URL_KEY, BUILT_IN_API_BASE_URL, apiError, createApi, getBaseUrl, normalizeBaseUrl, resetBaseUrl, setBaseUrl, unwrapResponse } from "../src/lib/http.js";
 import { createRemoteRepository, validateRange } from "../src/lib/remoteRepository.js";
 import { today, dateRange } from "../src/lib/domain.js";
 
@@ -44,6 +44,25 @@ test("HTTP envelopes preserve null success and reject HTTP-200 business failures
     (error) => error.code === 4003 && error.status === 200 && error.traceId === "t-1" && error.message === "越权");
   for (const data of ["<html>wrong server</html>", {}, { code: "0", data: [] }, { code: 0 }])
     assert.throws(() => unwrapResponse({ status: 200, data }), /响应格式/);
+  // Runtime server address: bare origins gain /api/v1, invalid values never reach storage.
+  assert.equal(normalizeBaseUrl(" https://demo.example.com "), "https://demo.example.com/api/v1");
+  assert.equal(normalizeBaseUrl("http://10.62.49.129:8080/"), "http://10.62.49.129:8080/api/v1");
+  assert.equal(normalizeBaseUrl("https://demo.example.com/api/v1/"), "https://demo.example.com/api/v1");
+  for (const bad of ["", "demo.example.com", "ftp://demo.example.com", "https://u:p@demo.example.com", "https://x.com/api/v1?a=1", 1])
+    assert.equal(normalizeBaseUrl(bad), null);
+  // 固化公网地址：无运行时覆盖时使用内置域名；旧版 v1 键残留的临时地址必须被忽略并清理
+  assert.equal(BUILT_IN_API_BASE_URL, "https://api.yikang666.top/api/v1");
+  assert.equal(API_BASE_URL_KEY, "ftdms.remote.v2.baseUrl");
+  const store = new MemoryStorage();
+  store.setItem("ftdms.remote.v1.baseUrl", "https://stale-tunnel.example.com/api/v1");
+  assert.equal(getBaseUrl(store), BUILT_IN_API_BASE_URL);
+  assert.equal(store.getItem("ftdms.remote.v1.baseUrl"), null);
+  assert.equal(setBaseUrl("https://demo.example.com", store), "https://demo.example.com/api/v1");
+  assert.equal(getBaseUrl(store), "https://demo.example.com/api/v1");
+  store.setItem(API_BASE_URL_KEY, "bad");
+  assert.equal(getBaseUrl(store), BUILT_IN_API_BASE_URL);
+  assert.equal(resetBaseUrl(store), BUILT_IN_API_BASE_URL);
+  assert.equal(store.getItem(API_BASE_URL_KEY), null);
 });
 
 test("Axios adapter propagates business errors and readable offline errors without fallback", async () => {

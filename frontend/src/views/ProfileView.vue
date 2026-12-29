@@ -3,8 +3,10 @@ import { ref, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { useData } from "../lib/useData.js";
 import { today, isBusinessDate } from "../lib/domain.js";
+import { getBaseUrl } from "../lib/http.js";
 const { data, user, busy, mode, saveProfile: persistProfile, saveGoal: persistGoal, logout } = useData(),
-  router = useRouter();
+  router = useRouter(),
+  serverBase = getBaseUrl();
 const profile = reactive({ ...data.value.profile }),
   goal = reactive({
     effectiveDate: today(),
@@ -198,6 +200,9 @@ async function exit() {
     <h2>隐私与版本说明</h2>
     <p class="muted">
       {{ mode === "demo" ? "这是本地模拟，不是真实身份认证或安全存储。请勿输入真实口令或敏感健康数据；清除站点数据会删除本机演示账户及记录。" : "当前使用真实后端接口。页面不使用本地演示记录兜底；退出会清除本机会话，但不会删除服务端记录。请在可信设备和 HTTPS 环境使用。" }}
+    </p>
+    <p class="caption">
+      当前后端地址：{{ serverBase }}（退出登录后可在登录页修改服务器地址）
     </p>
     <p class="caption">
       在「AI 分析」页授权后可生成报告，也可随时撤回授权。报告统计由服务端计算，

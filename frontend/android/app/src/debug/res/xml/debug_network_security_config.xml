@@ -4,13 +4,13 @@
   明文 HTTP 白名单按「最小够用」列出：
     127.0.0.1   本机回环；配合 adb reverse tcp:8080 tcp:8080 时真机/模拟器走此地址
     10.0.2.2    Android 模拟器访问宿主机回环的固定别名
-    10.62.24.119 本机局域网地址；真机经 Wi-Fi 直连后端时使用（IP 变化时需同步修改并重新构建）
+    10.62.49.129 本机局域网地址；真机经 Wi-Fi 直连后端时使用（IP 变化时需同步修改并重新构建）
 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
     <domain-config cleartextTrafficPermitted="true">
         <domain>127.0.0.1</domain>
         <domain>10.0.2.2</domain>
-        <domain>10.62.24.119</domain>
+        <domain>10.62.49.129</domain>
     </domain-config>
 </network-security-config>

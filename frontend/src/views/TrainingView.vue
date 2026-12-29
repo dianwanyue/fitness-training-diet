@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from "vue";
 import { useData } from "../lib/useData.js";
-import { today, dateRange, isBusinessDate } from "../lib/domain.js";
+import { today, dateRange, isBusinessDate, uid } from "../lib/domain.js";
 
 const { data, user, busy, error, mode, exercises, loadRange, savePlan: persistPlan, setPlanStatus, saveWorkout: persistWorkout } = useData();
 const loading = ref(false);
@@ -65,7 +65,7 @@ const statusLabels = {
   cancelled: "已取消",
 };
 
-const key = () => crypto.randomUUID();
+const key = () => uid();
 const newPlanItem = () => ({
   key: key(),
   exerciseId: exercises.value[0]?.id ?? "",

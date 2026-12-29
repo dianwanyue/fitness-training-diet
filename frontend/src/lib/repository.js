@@ -1,5 +1,8 @@
 import { dateRange, nutrition, today } from "./domain.js";
 
+// WebView compatibility: Object.hasOwn requires Chrome 93+.
+const hasOwn = (target, key) => Object.prototype.hasOwnProperty.call(target, key);
+
 // Illustrative per-100g estimates, not a medical or authoritative food database.
 export const foods = [
   {
@@ -328,7 +331,7 @@ export function createRepository(storage = globalThis.localStorage) {
     const value = read(SESSION);
     if (!value) return null;
     if (typeof value.username !== "string") throw new Error("本地会话格式无效");
-    return Object.hasOwn(accounts(), value.username)
+    return hasOwn(accounts(), value.username)
       ? { username: value.username }
       : null;
   }
@@ -342,7 +345,7 @@ export function createRepository(storage = globalThis.localStorage) {
     async login(username, password) {
       const name = credentials(username, password);
       const current = accounts();
-      let account = Object.hasOwn(current, name) ? current[name] : null;
+      let account = hasOwn(current, name) ? current[name] : null;
       if (name === "demo" && !account) {
         // Public demonstration credentials are deliberately not a real identity check.
         if (password !== "demo1234") throw new Error("用户名或密码错误");
@@ -383,7 +386,7 @@ export function createRepository(storage = globalThis.localStorage) {
       const name = credentials(username, password);
       if (name.toLowerCase() === "demo")
         throw new Error("demo 为保留的演示账户");
-      if (Object.hasOwn(accounts(), name))
+      if (hasOwn(accounts(), name))
         throw new Error("此本地用户名已存在");
       const salt = hex(cryptoAPI().getRandomValues(new Uint8Array(16)));
       const account = {
@@ -393,7 +396,7 @@ export function createRepository(storage = globalThis.localStorage) {
         hash: await passwordHash(password, salt, ITERATIONS),
       };
       // Recheck after asynchronous derivation; do not overwrite an existing account.
-      if (Object.hasOwn(accounts(), name))
+      if (hasOwn(accounts(), name))
         throw new Error("此本地用户名已存在");
       write(dataKey(name), emptyData(name));
       write(ACCOUNTS, { ...accounts(), [name]: account });

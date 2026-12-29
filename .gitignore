@@ -43,3 +43,6 @@ docs/甘特图/*.gan.bak-*
 
 # 第 7 章逻辑覆盖 PPT（仅本地保留，不入库）
 ppt/第7章实现-逻辑覆盖.pptx
+
+# Cloudflare Tunnel 连接器 token（本机/部署机私有，不入库）
+cloudflared-token.txt

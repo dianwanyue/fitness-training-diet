@@ -2,9 +2,27 @@
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useData } from "./lib/useData.js";
+import { getBaseUrl, setBaseUrl, resetBaseUrl } from "./lib/http.js";
 const { user, ready, error, busy, mode: connectionMode, setMode, refresh, login, register } = useData();
 const router = useRouter();
 const mode = ref("login"), username = ref(""), password = ref(""), confirm = ref(""), message = ref(""), reloadVersion = ref(0);
+const serverBase = ref(getBaseUrl()), serverInput = ref(""), serverMessage = ref("");
+async function saveServer() {
+  serverMessage.value = "";
+  try {
+    serverBase.value = setBaseUrl(serverInput.value);
+    serverInput.value = "";
+    await refresh().catch(() => {});
+    serverMessage.value = `服务器地址已保存：${serverBase.value}`;
+  } catch (cause) { serverMessage.value = cause.message || "服务器地址保存失败"; }
+}
+async function restoreServer() {
+  serverMessage.value = "";
+  serverBase.value = resetBaseUrl();
+  serverInput.value = "";
+  await refresh().catch(() => {});
+  serverMessage.value = `已恢复默认地址：${serverBase.value}`;
+}
 async function reloadData() {
   message.value = "";
   try { await refresh(); reloadVersion.value++; }
@@ -47,6 +65,21 @@ async function submit(demo = false) {
           <button class="button ghost" :disabled="busy || connectionMode === 'remote'" @click="changeConnection('remote')">真实后端模式</button>
           <button class="button ghost" :disabled="busy || connectionMode === 'demo'" @click="changeConnection('demo')">本地演示模式</button>
         </div>
+        <details v-if="connectionMode === 'remote'" class="server-panel">
+          <summary>服务器：{{ serverBase }}（已内置，无需填写）</summary>
+          <form class="stack" @submit.prevent="saveServer">
+            <label class="field">后端 API 地址（高级设置）
+              <input v-model="serverInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                placeholder="例如 https://api.yikang666.top/api/v1" />
+            </label>
+            <p class="caption">默认已固化公网地址 https://api.yikang666.top/api/v1，后端换到其他主机也由该地址访问；仅在自建或临时测试环境才需要改这里。只填域名/主机时会自动补 /api/v1，保存后立即生效。</p>
+            <p v-if="serverMessage" class="caption" role="status">{{ serverMessage }}</p>
+            <div class="button-row">
+              <button class="button" :disabled="busy || !serverInput.trim()">保存地址</button>
+              <button type="button" class="button ghost" :disabled="busy" @click="restoreServer">恢复默认</button>
+            </div>
+          </form>
+        </details>
         <h2>{{ mode === 'login' ? '欢迎回来' : '开始你的记录' }}</h2>
         <p class="muted" v-if="connectionMode === 'remote'">使用后端账户登录。记录由服务端保存；会话令牌仅保留在当前标签页，密码不会保存在浏览器中。</p>
         <p class="muted" v-else>数据仅保存在当前浏览器，请勿使用真实密码或敏感信息。</p>
