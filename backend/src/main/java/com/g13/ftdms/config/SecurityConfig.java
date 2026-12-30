@@ -83,6 +83,8 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         // 管理接口单独鉴权：只有 ADMIN 角色可调用（对应接口文档 H 族）
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        // AI 模型模式热切换为全局配置，仅管理员可修改；查询仍对已登录用户开放
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/ai/settings").hasRole("ADMIN")
                         // 其余接口一律要求已认证
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e

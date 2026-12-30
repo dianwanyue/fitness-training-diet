@@ -236,6 +236,8 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
     aiConsent: () => get("/ai/consent"),
     grantAiConsent: (scope) => request("POST", "/ai/consent", { scope }),
     revokeAiConsent: () => request("DELETE", "/ai/consent"),
+    getAiSettings: () => get("/ai/settings"),
+    switchAiMode: (mode) => request("PUT", "/ai/settings", { mode }),
     generateAiReport: (periodDays) => request("POST", "/ai/reports", { periodDays }, undefined, true, AI_GENERATION_TIMEOUT_MS),
     listAiReports: (page, size) => get("/ai/reports", { page, size }),
     getAiReport: (reportId) => get(`/ai/reports/${reportId}`),

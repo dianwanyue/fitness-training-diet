@@ -20,12 +20,18 @@ mvn spring-boot:run -Dspring-boot.run.profiles=h2
 启动后访问 <http://localhost:8080/api/v1/exercises> 应返回 401（未带令牌即为正常）。
 H2 数据文件位于 `backend/data/ftdms.mv.db`，删除该目录即可重置。演示管理员 `admin / Admin@12345`。
 
-AI 分析默认连接本机 Ollama（`http://127.0.0.1:11434`）。未启动模型时 G4 仍返回 200，但报告状态为 `DEGRADED`、仅保留统计值；如需换地址或超时：
+AI 分析支持两种模式，默认由 `app.ai.mode` / `AI_MODE` 决定（`local` 或 `api`），运行期可由管理员通过 `PUT /api/v1/ai/settings {"mode":"local|api"}` 或 App「AI 分析」页按钮热切换，无需重启：
+
+- 本地模式：Ollama（`http://127.0.0.1:11434`，模型 `qwen3:4b-instruct-2507-q4_K_M`）；
+- API 模式：OpenAI Chat Completions 兼容接口，默认阿里云百炼 `https://dashscope.aliyuncs.com/compatible-mode/v1` + `qwen-plus`，密钥仅通过环境变量 `AI_API_KEY` 注入。
+
 ```bash
-OLLAMA_BASE_URL=http://127.0.0.1:11434 OLLAMA_MODEL=qwen3:4b-instruct-2507-q4_K_M \
-AI_TIMEOUT_SECONDS=60 mvn spring-boot:run -Dspring-boot.run.profiles=h2
+AI_MODE=api AI_API_KEY=<阿里云百炼密钥> \
+AI_API_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 AI_API_MODEL=qwen-plus \
+mvn spring-boot:run -Dspring-boot.run.profiles=h2
 ```
-`AI_ENABLED=false` 可强制走降级路径，用于演示与测试。
+
+未启动/不可达模型时 G4 仍返回 200，但报告状态为 `DEGRADED`、仅保留统计值；`AI_ENABLED=false` 可强制走降级路径，用于演示与测试。设置查询接口 `GET /api/v1/ai/settings` 对所有登录用户可读，响应不含密钥；修改仅 ADMIN 可用。
 
 ### 方式二：连接 MySQL（正式运行）
 

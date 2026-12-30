@@ -218,6 +218,8 @@ export function createDataStore(options = {}) {
     aiConsent: () => aiRequest((source) => source.aiConsent()),
     grantAiConsent: (scope) => aiRequest((source) => source.grantAiConsent(scope)),
     revokeAiConsent: () => aiRequest((source) => source.revokeAiConsent()),
+    aiSettings: () => aiRequest((source) => source.getAiSettings()),
+    switchAiMode: (mode) => aiRequest((source) => source.switchAiMode(mode)),
     aiPendingPeriod, generateAiReport,
     listAiReports: (page, size) => aiRequest((source) => source.listAiReports(page, size)),
     getAiReport: (reportId) => aiRequest((source) => source.getAiReport(reportId)),

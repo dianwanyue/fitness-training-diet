@@ -77,6 +77,69 @@ class AiModelClientTest {
         assertTrue(pending.isCancelled());
     }
 
+    @Test
+    void apiModeUsesOpenAiCompatibleChatCompletions() throws Exception {
+        AiProperties apiProps = new AiProperties();
+        apiProps.setMode("api");
+        apiProps.getApi().setApiKey("test-key");
+        apiProps.getApi().setBaseUrl("https://dashscope.example/compatible-mode/v1/");
+        apiProps.getApi().setModel("qwen-plus");
+        apiProps.getApi().setTimeoutSeconds(30);
+        AiModelClient apiClient = new AiModelClient(apiProps, mapper, http);
+        respond(200, "{\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,"
+                + "\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"suggestionId\\\":\\\"LOG_MEALS\\\"}\"},"
+                + "\"finish_reason\":\"stop\"}]}");
+
+        AiModelClient.Result result = apiClient.selectSuggestion("{\"validDays\":3}",
+                List.of("LOG_MEALS", "KEEP_LOGGING"));
+
+        assertEquals("{\"suggestionId\":\"LOG_MEALS\"}", result.content());
+        assertEquals("qwen-plus", result.model());
+        assertEquals(AiMode.API, result.mode());
+        ArgumentCaptor<HttpRequest> request = ArgumentCaptor.forClass(HttpRequest.class);
+        verify(http).sendAsync(request.capture(), any());
+        assertEquals("https://dashscope.example/compatible-mode/v1/chat/completions",
+                request.getValue().uri().toString());
+        assertEquals("Bearer test-key", request.getValue().headers().firstValue("Authorization").orElse(""));
+        assertEquals(Duration.ofSeconds(30), request.getValue().timeout().orElseThrow());
+        JsonNode sent = mapper.readTree(bodyOf(request.getValue()));
+        assertEquals("qwen-plus", sent.path("model").asText());
+        assertEquals(mapper.readTree("false"), sent.path("stream"));
+        assertEquals("json_object", sent.path("response_format").path("type").asText());
+        assertEquals(64, sent.path("max_tokens").asInt());
+        assertEquals(0.0, sent.path("temperature").asDouble());
+        assertTrue(sent.path("messages").get(0).path("content").asText().contains("suggestionId"));
+        assertTrue(sent.path("messages").get(1).path("content").asText().contains("LOG_MEALS"));
+    }
+
+    @Test
+    void apiModeRequiresKeyAndRejectsInvalidResponses() {
+        AiProperties apiProps = new AiProperties();
+        apiProps.setMode("api");
+        apiProps.getApi().setApiKey("test-key");
+        AiModelClient apiClient = new AiModelClient(apiProps, mapper, http);
+
+        for (String body : List.of(
+                "{\"choices\":[]}",
+                "{\"choices\":[{\"message\":{\"content\":\" \"},\"finish_reason\":\"stop\"}]}",
+                "{\"choices\":[{\"message\":{\"content\":\"{\\\"suggestionId\\\":\\\"KEEP_LOGGING\\\"}\"},"
+                        + "\"finish_reason\":\"length\"}]}",
+                "not-json")) {
+            respond(200, body);
+            assertThrows(AiModelException.class, () -> apiClient.selectSuggestion("{}", List.of("KEEP_LOGGING")));
+        }
+        respond(401, "{\"error\":{\"message\":\"invalid api key\"}}");
+        AiModelException unauthorized = assertThrows(AiModelException.class,
+                () -> apiClient.selectSuggestion("{}", List.of("KEEP_LOGGING")));
+        assertTrue(unauthorized.getMessage().contains("401"));
+        assertFalse(unauthorized.getMessage().contains("test-key"));
+
+        AiProperties noKey = new AiProperties();
+        noKey.setMode("api");
+        AiModelClient missingKeyClient = new AiModelClient(noKey, mapper, http);
+        assertThrows(AiModelException.class, () -> missingKeyClient.selectSuggestion("{}", List.of("KEEP_LOGGING")));
+    }
+
     private AiModelClient.Result select() {
         return client.selectSuggestion("{}", List.of("KEEP_LOGGING"));
     }

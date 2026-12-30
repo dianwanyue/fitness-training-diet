@@ -14,9 +14,11 @@ import com.g13.ftdms.repository.AiConsentRepository;
 import com.g13.ftdms.repository.AiReportRepository;
 import com.g13.ftdms.repository.UserAccountRepository;
 import com.g13.ftdms.service.ai.AiContentGuard;
+import com.g13.ftdms.service.ai.AiMode;
 import com.g13.ftdms.service.ai.AiModelClient;
 import com.g13.ftdms.service.ai.AiModelException;
 import com.g13.ftdms.service.ai.AiReportContent;
+import com.g13.ftdms.service.ai.AiRuntimeConfig;
 import com.g13.ftdms.service.ai.AiSummary;
 import com.g13.ftdms.service.ai.AiSummaryBuilder;
 import org.slf4j.Logger;
@@ -46,13 +48,14 @@ public class AiService {
     private static final String DEGRADED = "DEGRADED";
     private static final String DEGRADED_NOTICE = "模型服务暂不可用或未返回有效建议，本次仅保留统计值、未生成解释文本；请稍后重试。系统不会编造分析结论。本结果仅供一般健身参考。";
     private static final String LEGACY_NOTICE = "此报告没有可验证的后端正文版本，仅保留统计摘要，不展示原有解释。可在有效授权下重新生成。";
-    private static final String SUCCESS_NOTICE = "正文事实由后端统计摘要生成；本地模型仅选择一项预设建议。已记录摄入不代表全天实际摄入，本报告仅供一般健身参考，不构成医疗或营养处方。";
+    private static final String SUCCESS_NOTICE = "正文事实由后端统计摘要生成；模型仅选择一项预设建议。已记录摄入不代表全天实际摄入，本报告仅供一般健身参考，不构成医疗或营养处方。";
 
     private final AiConsentRepository consentRepository;
     private final AiReportRepository reportRepository;
     private final UserAccountRepository userRepository;
     private final AiSummaryBuilder summaryBuilder;
     private final AiModelClient modelClient;
+    private final AiRuntimeConfig runtimeConfig;
     private final AiProperties properties;
     private final ObjectMapper objectMapper;
     private final Clock clock;
@@ -60,13 +63,14 @@ public class AiService {
 
     public AiService(AiConsentRepository consentRepository, AiReportRepository reportRepository,
                      UserAccountRepository userRepository, AiSummaryBuilder summaryBuilder, AiModelClient modelClient,
-                     AiProperties properties, ObjectMapper objectMapper, Clock clock,
+                     AiRuntimeConfig runtimeConfig, AiProperties properties, ObjectMapper objectMapper, Clock clock,
                      PlatformTransactionManager transactionManager) {
         this.consentRepository = consentRepository;
         this.reportRepository = reportRepository;
         this.userRepository = userRepository;
         this.summaryBuilder = summaryBuilder;
         this.modelClient = modelClient;
+        this.runtimeConfig = runtimeConfig;
         this.properties = properties;
         this.objectMapper = objectMapper;
         this.clock = clock;
@@ -136,18 +140,22 @@ public class AiService {
         report.setPeriodStart(from);
         report.setPeriodEnd(to);
         report.setSummaryJson(summaryJson);
-        report.setModelName(properties.getModelName());
-        report.setModelVersion(properties.getModel());
+        AiMode modeAtStart = runtimeConfig.mode();
+        report.setModelName(modelNameFor(modeAtStart));
+        report.setModelVersion(modelVersionFor(modeAtStart));
         report.setContent("");
         report.setStatus(DEGRADED);
         try {
             AiModelClient.Result result = modelClient.selectSuggestion(summaryJson, allowedIds);
             AiContentGuard.Suggestion suggestion = AiContentGuard.parseSelection(result.content(), allowedIds, objectMapper);
             report.setContent(AiContentGuard.storageValue(suggestion));
+            if (result.mode() != null) {
+                report.setModelName(modelNameFor(result.mode()));
+            }
             report.setModelVersion(result.model());
             report.setStatus(SUCCESS);
         } catch (AiModelException ex) {
-            log.warn("AI 模型调用失败，按 DEGRADED 落库 userId={} reason={}", userId, ex.getMessage());
+            log.warn("AI 模型调用失败，按 DEGRADED 落库 userId={} mode={} reason={}", userId, modeAtStart, ex.getMessage());
         }
 
         AiReport saved = finalizeTransaction.execute(tx -> {
@@ -217,6 +225,16 @@ public class AiService {
 
     private static BizException unauthorized() {
         return new BizException(ErrorCode.AI_NOT_AUTHORIZED, "未授权或已撤回 AI 分析授权，请先开启授权");
+    }
+
+    /** 报告展示用模型名称，随当前模式区分本地 Ollama 与云端 API */
+    private String modelNameFor(AiMode mode) {
+        return mode == AiMode.API ? properties.getApi().getModelName() : properties.getModelName();
+    }
+
+    /** 报告初始模型标识；API 模式成功后会替换为上游返回的模型标识 */
+    private String modelVersionFor(AiMode mode) {
+        return mode == AiMode.API ? properties.getApi().getModel() : properties.getModel();
     }
 
     /** MySQL DATETIME(0) 会舍入小数秒；业务时间进入数据库前先规范到秒。 */

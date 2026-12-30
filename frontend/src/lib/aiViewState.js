@@ -4,12 +4,15 @@ import { today } from "./domain.js";
 
 export function useAiViewState(store, { confirmDelete = (message) => globalThis.confirm(message) } = {}) {
   const { data, mode, user, aiPendingPeriod, aiConsent, grantAiConsent, revokeAiConsent,
-    generateAiReport, listAiReports, getAiReport, deleteAiReport } = store;
+    generateAiReport, listAiReports, getAiReport, deleteAiReport, aiSettings: fetchAiSettings, switchAiMode } = store;
   const consent = ref(null), report = ref(null), history = ref(null), period = ref(7), page = ref(1);
   const consentBusy = ref(false), historyBusy = ref(false), detailBusy = ref(false), deleteBusy = ref(false);
+  const settingsBusy = ref(false), aiSettings = ref(null);
   const submittingPeriod = ref(null), needsHistoryCheck = ref(false);
   const error = ref(""), message = ref("");
   const isDemo = computed(() => mode.value === "demo");
+  const canSwitchMode = computed(() => user.value?.role === "ADMIN");
+  const activeMode = computed(() => aiSettings.value?.mode || "");
   const generatingPeriod = aiPendingPeriod;
   const generating = computed(() => submittingPeriod.value != null || generatingPeriod.value != null);
   const canGenerate = computed(() => !generating.value && (isDemo.value ||
@@ -70,6 +73,29 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
         "已撤回授权，不能再提交新分析。历史报告仍可查看与删除。";
     } catch (cause) { fail(cause); }
     finally { consentBusy.value = false; }
+  }
+
+  async function loadSettings() {
+    if (isDemo.value || !fetchAiSettings) return;
+    try {
+      const result = await fetchAiSettings();
+      if (active) aiSettings.value = result;
+    } catch (cause) { fail(cause); }
+  }
+
+  async function switchMode(next) {
+    if (settingsBusy.value || isDemo.value || !switchAiMode) return;
+    clearFeedback();
+    settingsBusy.value = true;
+    try {
+      const updated = await switchAiMode(next);
+      if (!active) return;
+      aiSettings.value = updated;
+      message.value = updated?.mode === "API"
+        ? "已热切换到阿里云 API 模式，立即生效，无需重启后端。"
+        : "已热切换到本地模型模式，立即生效，无需重启后端。";
+    } catch (cause) { fail(cause); }
+    finally { settingsBusy.value = false; }
   }
 
   async function generate() {
@@ -157,8 +183,9 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
 
   return { consent, report, history, period, page, pages, isDemo, error, message, consentBusy,
     generatingPeriod, generating, canGenerate, historyBusy, detailBusy, deleteBusy, needsHistoryCheck,
+    aiSettings, settingsBusy, canSwitchMode, activeMode, switchMode,
     selectPeriod, generate, open, remove, grant: () => changeConsent(true), revoke: () => changeConsent(false),
-    initialize: () => Promise.all([loadConsent(), loadHistory(1)]),
+    initialize: () => Promise.all([loadConsent(), loadHistory(1), loadSettings()]),
     refreshHistory() {
       if (!historyBusy.value) return loadHistory(needsHistoryCheck.value ? 1 : historyTarget, { confirmSaved: true });
     },

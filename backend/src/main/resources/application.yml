@@ -88,9 +88,11 @@ app:
   login-guard:
     max-failures: 5
     window-seconds: 300
-  # AI 健身分析：服务端本地 Ollama，超时或不可达时按 DEGRADED 降级
+  # AI 健身分析：支持本地 Ollama 与云端 API 两种模式，可在运行期由管理员热切换；超时或不可达时按 DEGRADED 降级
   ai:
     enabled: ${AI_ENABLED:true}
+    # 启动时的默认模式：local（本地 Ollama）/ api（OpenAI 兼容 API，默认阿里云百炼）
+    mode: ${AI_MODE:local}
     base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
     model: ${OLLAMA_MODEL:qwen3:4b-instruct-2507-q4_K_M}
     model-name: ${OLLAMA_MODEL_NAME:Qwen3-4B-Instruct-2507}
@@ -100,6 +102,14 @@ app:
     min-valid-days: 3
     temperature: 0.0
     num-predict: 64
+    # 云端 API 模式（OpenAI Chat Completions 兼容，默认阿里云百炼 DashScope）；密钥只从服务端环境变量 AI_API_KEY 读取
+    api:
+      base-url: ${AI_API_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      api-key: ${AI_API_KEY:}
+      model: ${AI_API_MODEL:qwen-plus}
+      model-name: ${AI_API_MODEL_NAME:通义千问 Qwen-Plus（阿里云百炼）}
+      timeout-seconds: ${AI_API_TIMEOUT_SECONDS:30}
+      connect-timeout-seconds: ${AI_API_CONNECT_TIMEOUT_SECONDS:5}
 
 # ---------------- 日志 ----------------
 logging:

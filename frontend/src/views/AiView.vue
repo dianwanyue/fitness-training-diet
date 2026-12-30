@@ -17,6 +17,7 @@ import {
 
 const { consent, report, history, period, page, pages, isDemo, error, message, consentBusy,
   generatingPeriod, generating, canGenerate, historyBusy, detailBusy, deleteBusy, needsHistoryCheck,
+  aiSettings, settingsBusy, canSwitchMode, activeMode, switchMode,
   selectPeriod, generate, open, remove, grant, revoke, initialize, refreshHistory, go } = useAiViewState(useData());
 const sections = computed(() => reportSections(report.value));
 const metrics = computed(() => summaryMetrics(report.value?.summaryJson));
@@ -59,7 +60,7 @@ onMounted(initialize);
     </template>
     <template v-else>
       <p class="muted">
-        授权范围：<b>{{ CONSENT_SCOPE_LABEL }}</b>。授权后，模型只接收选择建议所需的信息，不接收用户名、手机号或姓名。
+        授权范围：<b>{{ CONSENT_SCOPE_LABEL }}</b>。授权后，模型只接收选择建议所需的信息，不接收用户名、手机号或姓名。本地模式在服务端本地推理；API 模式会把仅含统计值与基础档案的摘要发送至阿里云百炼。
       </p>
       <ul class="ai-scope">
         <li>报告事实和统计卡片使用同一份服务端统计快照。</li>
@@ -91,6 +92,46 @@ onMounted(initialize);
     </template>
   </section>
 
+  <section v-if="!isDemo" class="card">
+    <div class="section-heading">
+      <h2>模型服务 · 热切换</h2>
+      <span :class="activeMode === 'API' ? 'badge' : 'badge warm'">
+        {{ activeMode === "API" ? "阿里云 API 模式" : activeMode === "LOCAL" ? "本地模型模式" : "读取中…" }}
+      </span>
+    </div>
+    <p class="muted">
+      本地 Ollama 与阿里云百炼 API 可随时切换；点击按钮立即生效，无需重启后端，只影响之后生成的报告。
+    </p>
+    <div class="segmented" role="group" aria-label="AI 模型服务模式">
+      <button
+        type="button"
+        :aria-pressed="activeMode === 'LOCAL'"
+        :disabled="!canSwitchMode || settingsBusy || !aiSettings"
+        @click="switchMode('LOCAL')"
+      >本地模型（Ollama）</button>
+      <button
+        type="button"
+        :aria-pressed="activeMode === 'API'"
+        :disabled="!canSwitchMode || settingsBusy || !aiSettings || !aiSettings.apiConfigured"
+        @click="switchMode('API')"
+      >阿里云 API</button>
+    </div>
+    <p v-if="aiSettings" class="caption">
+      本地：{{ aiSettings.localModelName }}（{{ aiSettings.localModel }}） ·
+      阿里云：{{ aiSettings.apiModelName }}（{{ aiSettings.apiModel }}）
+    </p>
+    <p v-if="aiSettings && !aiSettings.apiConfigured" class="caption">
+      服务端尚未配置环境变量 AI_API_KEY，API 模式暂不可切换。
+    </p>
+    <p v-if="!canSwitchMode" class="caption">
+      当前账号不是管理员，仅可查看当前模式；请使用管理员账号切换。
+    </p>
+    <p v-if="settingsBusy" class="caption" role="status">正在切换模型模式…</p>
+    <p v-else-if="aiSettings?.switchedAt" class="caption">
+      最近切换：{{ formatDateTime(aiSettings.switchedAt) }}<span v-if="aiSettings.switchedBy"> · 操作人 {{ aiSettings.switchedBy }}</span>
+    </p>
+  </section>
+
   <section class="card">
     <div class="section-heading">
       <h2>2 · 生成分析</h2>
@@ -109,7 +150,7 @@ onMounted(initialize);
       </button>
       <span v-if="isDemo" class="caption">演示模式只展示本地统计值，不调用模型。</span>
       <span v-else-if="generatingPeriod != null" class="caption" role="status">
-        正在生成最近 {{ generatingPeriod }} 天的报告。模型冷启动可能需要约 1 分钟，你可以同时查看历史或离开本页。
+        正在生成最近 {{ generatingPeriod }} 天的报告。{{ activeMode === "API" ? "已调用阿里云百炼 API，通常数秒内返回。" : "本地模型冷启动可能需要约 1 分钟。" }}你可以同时查看历史或离开本页。
       </span>
       <span v-else-if="generating" class="caption" role="status">正在读取已保存的报告及统计摘要…</span>
       <span v-else-if="needsHistoryCheck" class="caption">请先使用下方「刷新历史报告」，确认是否已保存。</span>

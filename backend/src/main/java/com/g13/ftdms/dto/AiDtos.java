@@ -91,4 +91,32 @@ public final class AiDtos {
                                JsonNode summaryJson, String modelName, String modelVersion,
                                int validDays, LocalDateTime createdAt, String notice) {
     }
+
+    /**
+     * AI 模型服务设置视图：当前生效模式与两种模式的展示信息（绝不包含 API 密钥）。
+     *
+     * @param mode           当前生效模式：LOCAL 或 API
+     * @param apiConfigured  服务端是否已配置 API 密钥
+     * @param localModel     本地模型标识
+     * @param localModelName 本地模型展示名称
+     * @param apiModel       API 模型标识
+     * @param apiModelName   API 模型展示名称
+     * @param switchedAt     最近一次热切换时间；从未热切换时为 null
+     * @param switchedBy     最近一次热切换操作人；从未热切换时为 null
+     */
+    public record AiSettingsResponse(String mode, boolean apiConfigured,
+                                     String localModel, String localModelName,
+                                     String apiModel, String apiModelName,
+                                     LocalDateTime switchedAt, String switchedBy) {
+    }
+
+    /**
+     * 热切换 AI 模型服务模式的请求。
+     */
+    public record AiModeUpdateRequest(
+            @NotBlank(message = "模式不能为空")
+            @Pattern(regexp = "(?i)^(local|api)$", message = "模式只能是 local 或 api")
+            String mode
+    ) {
+    }
 }

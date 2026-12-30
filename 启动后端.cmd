@@ -11,6 +11,9 @@ if not defined JAVA if exist "D:\DevEnv\java\jdk-21\bin\java.exe" set "JAVA=D:\D
 if not defined JAVA set "JAVA=java"
 if not defined JWT_SECRET set "JWT_SECRET=ftdms-local-demo-jwt-secret-key-0123456789-2026"
 
+rem ---------- 0. 本机私有环境变量（backend\data\local-env.cmd，已在 .gitignore 中，可配置 AI_MODE / AI_API_KEY / CORS_ALLOWED_ORIGINS 等） ----------
+if exist "%ROOT%backend\data\local-env.cmd" call "%ROOT%backend\data\local-env.cmd"
+
 echo ============================================
 echo   循练 FTDMS 后端一键启动
 echo   本机 API: http://127.0.0.1:8080/api/v1

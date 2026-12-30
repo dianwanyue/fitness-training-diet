@@ -30,7 +30,8 @@
 | 默认开发凭据 | `fitness_app` / `fitness_app_pwd`（**仅本机开发；部署必须改**） |
 | JWT | `JWT_SECRET` 必须 ≥ 32 字节随机串；有效期 `JWT_EXPIRE_SECONDS=7200` |
 | CORS | 必须保留 `http://localhost`（手机 WebView 的 Origin；Capacitor `androidScheme=http`） |
-| Ollama（AI，可选） | `http://127.0.0.1:11434`，模型 `qwen3:4b-instruct-2507-q4_K_M` |
+| Ollama（AI 本地模式，可选） | `http://127.0.0.1:11434`，模型 `qwen3:4b-instruct-2507-q4_K_M` |
+| 阿里云百炼（AI API 模式） | OpenAI 兼容入口 `https://dashscope.aliyuncs.com/compatible-mode/v1`，默认模型 `qwen-plus`；密钥由 `AI_API_KEY` 注入 |
 | 公网入口（共享隧道） | `https://api.yikang666.top/api/v1`（隧道 `ftdms-local`；域名在 Cloudflare 托管） |
 | 隧道出网要求 | 出站 TCP `7844` 可达 `region1.v2.argotunnel.com`、`region2.v2.argotunnel.com`（`--protocol http2`），以及 443 |
 
@@ -204,9 +205,14 @@ mysql -h127.0.0.1 -ufitness_app -p --default-character-set=utf8mb4 fitness_db < 
 | `SQL_INIT_MODE` | 否 | 默认 `always`；已有数据的库可设 `never` |
 | `JWT_EXPIRE_SECONDS` | 否 | 默认 `7200` |
 | `AI_ENABLED` | 否 | 默认 `true`；`false` 强制 AI 降级 |
+| `AI_MODE` | 否 | 启动默认模式：`local`（默认）或 `api`；运行期可由管理员在 AI 页热切换，无需重启 |
 | `OLLAMA_BASE_URL` | 否 | 默认 `http://127.0.0.1:11434` |
 | `OLLAMA_MODEL` / `OLLAMA_MODEL_NAME` | 否 | 默认 `qwen3:4b-instruct-2507-q4_K_M` / `Qwen3-4B-Instruct-2507` |
-| `AI_TIMEOUT_SECONDS` / `AI_CONNECT_TIMEOUT_SECONDS` | 否 | 默认 `60` / `3` |
+| `AI_API_BASE_URL` | 否 | 默认 `https://dashscope.aliyuncs.com/compatible-mode/v1`（OpenAI 兼容） |
+| `AI_API_KEY` | API 模式必填 | 阿里云百炼 API Key，仅服务端环境变量注入，禁止提交仓库/下发前端 |
+| `AI_API_MODEL` / `AI_API_MODEL_NAME` | 否 | 默认 `qwen-plus` / `通义千问 Qwen-Plus（阿里云百炼）` |
+| `AI_TIMEOUT_SECONDS` / `AI_CONNECT_TIMEOUT_SECONDS` | 否 | 本地模式默认 `60` / `3` |
+| `AI_API_TIMEOUT_SECONDS` / `AI_API_CONNECT_TIMEOUT_SECONDS` | 否 | API 模式默认 `30` / `5` |
 | `LOG_LEVEL` | 否 | 默认 `INFO`，排查可 `DEBUG` |
 
 **推荐（Linux）**：写 `/etc/ftdms/ftdms.env`（`chmod 600`，`root:root`），由 systemd `EnvironmentFile=` 加载：
@@ -364,9 +370,14 @@ curl -s -i -X OPTIONS https://api.yikang666.top/api/v1/auth/register \
 
 ---
 
-## 7. AI 报告（可选，`need_ai=false` 可跳过）
+## 7. AI 报告（本地 Ollama 与阿里云 API 双模式，运行期可热切换）
 
-不安装 Ollama 时 AI 接口仍返回 `code=0` 但 `status=DEGRADED`（仅统计值），其他功能不受影响。
+两种模式均可用；都不可用时 AI 接口仍返回 `code=0` 但 `status=DEGRADED`（仅统计值），其他功能不受影响。
+
+- 启动默认模式由 `AI_MODE=local|api` 决定；API 模式需同时配置 `AI_API_KEY`（阿里云百炼）。管理员可在 App「AI 分析」页「模型服务 · 热切换」卡片点击「本地模型（Ollama）」/「阿里云 API」按钮切换，立即生效、无需重启后端；切换后只影响后续生成的报告，历史报告保留原模型名称与版本。
+- 设置接口：`GET /api/v1/ai/settings`（所有登录用户可读，不返回密钥）；`PUT /api/v1/ai/settings {"mode":"local|api"}`（仅 `ADMIN`，响应 `mode/apiConfigured/localModel/apiModel/switchedAt/switchedBy`）。未配置 `AI_API_KEY` 时拒绝切到 API（`code=1001`）。
+- API 模式通过 OpenAI Chat Completions 兼容接口调用 `https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions`，默认模型 `qwen-plus`；仅发送 ≤8 KB 统计摘要与允许的建议 ID 枚举，不发送姓名、手机号、用户名；失败/超时按 `DEGRADED` 降级。
+- 本地模式仍走 Ollama `/api/chat`，要求如下。
 
 ```bash
 # 1) 安装 Ollama 后拉模型（约 2.5 GB）
@@ -381,6 +392,7 @@ curl -s http://127.0.0.1:11434/api/tags | grep -o 'qwen3:4b-instruct-2507-q4_K_M
 
 - 模型在另一台机器：后端设 `OLLAMA_BASE_URL=http://<模型机内网IP>:11434`（11434 只应内网可达）。
 - 模型推理超时/不可用：自动 `DEGRADED`；可调 `AI_TIMEOUT_SECONDS`；纯 CPU 可能需调大。
+- 启动脚本自动读取密钥（可选）：如在 `backend/data/local-env.cmd` 中设置 `AI_MODE`、`AI_API_KEY` 等环境变量，`启动后端.cmd` 会继承并加载；该目录已在 `.gitignore` 中，勿提交密钥。
 - 业务规则：区间只能 7 或 30 天；有效记录（饮食∪训练∪体重按日去重）< 3 天返回 `code=5003`（正常提示，非故障）；新账号需先 `POST /api/v1/ai/consent {"scope":"BODY_DIET_TRAINING_30D"}` 再生成。
 - 想验证真实模型：先准备 ≥3 天数据，再调用 `POST /api/v1/ai/reports {"periodDays":7}`，期望 `data.status=SUCCESS` 且 `data.content` 为五段式正文。
 

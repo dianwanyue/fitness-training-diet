@@ -132,7 +132,15 @@ weightKg20–300。列表仅有效日，不补零；note不在当前读DTO中。
 - 有效天数 = 饮食记录日 ∪ 实际训练记录日 ∪ 体重记录日；缺失日不补零、不参与均值。饮食仅为已记录的摄入，不代表全天实际摄入。训练完成率分母排除取消计划，无可用分母时不显示为 0%。
 - 正文五段：【数据概况】【训练执行】【营养摄入】【体重趋势】【可采取的调整】。区间、覆盖天数、训练、营养和体重事实直接从摘要确定性渲染；最后一段由服务端输出已审核的建议模板，不用模型正文。旧版未验证正文不再向用户展示，历史列表/详情仍可查看统计并删除旧报告。
 - `summaryJson` 为生成时快照，序列化≤8KB；`validDays` 与报告列表同源；公开接口路径及字段不变。
-- 服务端配置：`OLLAMA_BASE_URL`（默认 `http://127.0.0.1:11434`）、`OLLAMA_MODEL`、`AI_TIMEOUT_SECONDS`（默认 60 秒）、`AI_ENABLED`。生成接口等待模型时不占用数据库连接；模型进程未启动时连接快速失败并降级。
+- 服务端配置：本地模式 `OLLAMA_BASE_URL`（默认 `http://127.0.0.1:11434`）、`OLLAMA_MODEL`、`AI_TIMEOUT_SECONDS`（默认 60 秒）、`AI_ENABLED`；API 模式 `AI_API_BASE_URL`（默认阿里云百炼 OpenAI 兼容入口）、`AI_API_KEY`、`AI_API_MODEL`（默认 `qwen-plus`）、`AI_API_TIMEOUT_SECONDS`。生成接口等待模型时不占用数据库连接；模型进程未启动时连接快速失败并降级。
+- 两种模式可通过设置接口运行期热切换（无需重启）：
+
+| 方法/路径 | 权限 | 请求 | data |
+| --- | --- | --- | --- |
+| GET `/ai/settings` | 已登录 | 无 | `{mode,apiConfigured,localModel,localModelName,apiModel,apiModelName,switchedAt?,switchedBy?}`；绝不返回 API 密钥 |
+| PUT `/ai/settings` | 仅 ADMIN（否则 HTTP 403/code 1003） | `{mode:"local"或"api"}` | 切换后的设置视图；`mode=api` 但未配置 `AI_API_KEY` 返回 1001 |
+
+- `mode` 为当前生效模式（`LOCAL`/`API`），热切换立即作用于后续 G4 生成；`switchedAt/switchedBy` 记录最近一次热切换，重启后回到 `AI_MODE` 配置的默认模式。报告 `modelName/modelVersion` 随模式记录（本地为 Qwen3-4B；API 为阿里云百炼与上游返回模型标识）。
 
 ## H 管理（仅 ADMIN）
 - POST `/admin/exercises`：`{name,muscleGroup?,equipment?}`。
