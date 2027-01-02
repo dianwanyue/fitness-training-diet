@@ -35,8 +35,8 @@ public record AiSummary(
         List<String> notices
 ) {
 
-    /** 基础档案：仅发送分析所需字段，身份信息不进入摘要 */
-    public record Profile(String gender, Integer age, BigDecimal heightCm, BigDecimal weightKg) {
+    /** 基础档案：仅发送分析所需字段，身份信息不进入摘要；fitnessGoal 为用户注册后选择的健身目标（可为空） */
+    public record Profile(String gender, Integer age, BigDecimal heightCm, BigDecimal weightKg, String fitnessGoal) {
     }
 
     /** 区间末生效的每日目标 */

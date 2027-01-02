@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.g13.ftdms.entity.AiReport;
 import com.g13.ftdms.repository.AiReportRepository;
+import com.g13.ftdms.service.ai.AiContentGuard;
 import com.g13.ftdms.service.ai.AiModelClient;
 import com.g13.ftdms.service.ai.AiModelException;
 import org.junit.jupiter.api.DisplayName;
@@ -25,7 +26,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -53,7 +54,8 @@ class AiApiIntegrationTest {
     private static final String SCOPE = "BODY_DIET_TRAINING_30D";
     private static final String PASSWORD = "Passw0rd123";
 
-    private static final String MODEL_SELECTION = "{\"suggestionId\":\"LOG_MEALS\"}";
+    private static final String MODEL_SELECTION = "{\"suggestionId\":\"LOG_MEALS\",\"videoId\":\"VIDEO_STRENGTH_FORM\","
+            + "\"dietId\":\"DIET_PORTION_REGULAR\",\"planId\":\"PLAN_MUSCLE_GAIN_3D\"}";
 
     @Autowired
     private MockMvc mockMvc;
@@ -207,7 +209,7 @@ class AiApiIntegrationTest {
     @Test
     @DisplayName("G4–G6：成功生成五段正文，历史与详情可读且带输入摘要")
     void generateSuccessThenListAndDetail() throws Exception {
-        when(modelClient.selectSuggestion(anyString(), anyList()))
+        when(modelClient.selectSuggestion(anyString(), any(AiContentGuard.Allowed.class)))
                 .thenReturn(new AiModelClient.Result(MODEL_SELECTION, "qwen3:test"));
 
         String token = newUser();
@@ -235,8 +237,11 @@ class AiApiIntegrationTest {
         String body = created.path("content").asText();
         assertTrue(body.contains("统计区间：" + created.path("periodStart").asText() + " 至 " + created.path("periodEnd").asText()));
         assertTrue(body.contains("可以优先补齐餐次和份量记录"));
+        assertTrue(body.contains("健身视频推荐："));
+        assertTrue(body.contains("饮食推荐："));
+        assertTrue(body.contains("健身计划推荐："));
         assertFalse(body.contains("FTDMS:ADVICE"));
-        assertTrue(reports.findById(id).orElseThrow().getContent().startsWith("\u001fFTDMS:ADVICE:1:"));
+        assertTrue(reports.findById(id).orElseThrow().getContent().startsWith("\u001fFTDMS:ADVICE:2:"));
 
         mockMvc.perform(get("/api/v1/ai/reports").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
@@ -278,8 +283,8 @@ class AiApiIntegrationTest {
 
     @Test
     void invalidSuggestionDegradesWithoutRenderingOrStoringAnyModelOutput() throws Exception {
-        when(modelClient.selectSuggestion(anyString(), anyList())).thenReturn(new AiModelClient.Result(
-                "{\"suggestionId\":\"LOG_MEALS\",\"text\":\"错误解释\"}", "qwen3:test"));
+        when(modelClient.selectSuggestion(anyString(), any(AiContentGuard.Allowed.class))).thenReturn(new AiModelClient.Result(
+                MODEL_SELECTION.replace("}", ",\"text\":\"错误解释\"}"), "qwen3:test"));
         String owner = newUser();
         grant(owner);
         seedThreeDays(owner);
@@ -297,7 +302,7 @@ class AiApiIntegrationTest {
         String owner = newUser();
         grant(owner);
         seedThreeDays(owner);
-        when(modelClient.selectSuggestion(anyString(), anyList())).thenAnswer(ignored -> {
+        when(modelClient.selectSuggestion(anyString(), any(AiContentGuard.Allowed.class))).thenAnswer(ignored -> {
             mockMvc.perform(delete("/api/v1/ai/consent").header("Authorization", "Bearer " + owner))
                     .andExpect(jsonPath("$.code").value(0));
             grant(owner);
@@ -318,7 +323,7 @@ class AiApiIntegrationTest {
     @Test
     @DisplayName("模型失败按 DEGRADED 落库；删除后不可见；跨账号返回 1004")
     void degradedDeleteAndIsolation() throws Exception {
-        when(modelClient.selectSuggestion(anyString(), anyList()))
+        when(modelClient.selectSuggestion(anyString(), any(AiContentGuard.Allowed.class)))
                 .thenThrow(new AiModelException("connect timed out"));
 
         String owner = newUser();

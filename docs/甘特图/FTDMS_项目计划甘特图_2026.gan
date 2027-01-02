@@ -545,6 +545,54 @@
             </task>
             <task id="229" uid="dc0cdff2b8e24dad825514aa255c0303" name="11.14 计划与甘特图二次同步" color="#8cb6ce" meeting="false" start="2026-12-18" duration="1" complete="100" expand="true" />
         </task>
+        <task id="230" uid="56fee7eb0052474ea9728a97cc7aef74" name="12 总结评审整改与缺失项补全" color="#8cb6ce" meeting="false" start="2027-01-02" duration="6" complete="0" expand="true">
+            <notes>总结评审整改与缺失项补全阶段（M1–M9），2027-01-02—2027-01-08；对应《缺失项补全方案》与 SDP V2.6 阶段十二 WBS（表 7-8）。</notes>
+            <task id="231" uid="cace7a30f19540888166e8226e9035d9" name="12.1 M1 25 分钟演示视频录制与验收" color="#8cb6ce" meeting="false" start="2027-01-03" duration="2" complete="0" expand="true">
+                <notes>按脚本分镜录制与剪辑 25 分钟演示视频，导出 MP4 与 SHA-256；方文锦核对脚本与敏感信息。</notes>
+                <depend id="237" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="232" uid="59f7be9cbf834937971e0a801e2da9d8" name="12.2 M2 用户代表测试与认可确认签署" color="#8cb6ce" meeting="false" start="2027-01-03" duration="2" complete="0" expand="true">
+                <notes>按用户测试方案 14 项任务组织用户代表裘易楠现场测试，填写记录表并签署认可确认书。</notes>
+                <depend id="237" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="233" uid="6c54a670e9d440ee936f5e2ab362428d" name="12.3 M3 模拟器系统复测（20270102 APK）" color="#8cb6ce" meeting="false" start="2027-01-02" duration="1" complete="100" expand="true">
+                <notes>在 Android 15（API 35）模拟器安装 20270102 APK，完成目标引导、自定义食物闭环、AI 四类推荐、用户端无切换入口与干净界面复测；记录与 29 张截图见 docs/测试/system-20270102/。已完成。</notes>
+                <depend id="235" type="2" difference="0" hardness="Strong" />
+                <depend id="236" type="2" difference="0" hardness="Strong" />
+                <depend id="240" type="2" difference="0" hardness="Strong" />
+                <depend id="231" type="2" difference="0" hardness="Strong" />
+                <depend id="232" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="234" uid="50a0d9af3e2740bc94873296a48fe940" name="12.4 M4 真机低版本覆盖范围确认与文档标注" color="#8cb6ce" meeting="false" start="2027-01-02" duration="1" complete="100" expand="true">
+                <notes>按用户 2027-01-02 指示不纳入原生 Android 真机低版本覆盖，在补全方案与复测记录中标注范围。已完成。</notes>
+            </task>
+            <task id="235" uid="e42669cde4fb4d2b901389a7c2c7af4e" name="12.5 M5 用户手册 V1.2 合并新增功能章节" color="#8cb6ce" meeting="false" start="2027-01-03" duration="2" complete="0" expand="true">
+                <notes>将用户手册功能补充说明合并入手册 V1.2：目标引导、自定义食物、AI 四类推荐、无用户端切换说明。</notes>
+                <depend id="239" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="236" uid="3934feead3bc475bb66f0ef755303b5b" name="12.6 M6 SRS/接口/详细设计/PDL 合并升版" color="#8cb6ce" meeting="false" start="2027-01-03" duration="3" complete="0" expand="true">
+                <notes>合并 A7/A8、D8–D10（50 接口）、user_fitness_profile（14 表）、AI 四字段与后端 /admin/ 设计；升 SRS V1.7、接口 V1.7、详细设计 V1.6 并补 PDL。</notes>
+                <depend id="239" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="237" uid="70c4b742fae84860b15d67b2a7e903c9" name="12.7 M7 整改成果 Git 提交与双远端推送" color="#8cb6ce" meeting="false" start="2027-01-07" duration="1" complete="0" expand="true">
+                <notes>提交后端/前端/文档/25分钟视频/测试截图并推送 origin 与 atomgit，登记提交哈希。</notes>
+                <depend id="241" type="1" difference="0" hardness="Strong" />
+            </task>
+            <task id="238" uid="856733ecbdf64a8f88433e1229de2384" name="12.8 M8 WBS 与甘特图纳入补全阶段（本次）" color="#8cb6ce" meeting="false" start="2027-01-02" duration="1" complete="100" expand="true">
+                <notes>新增阶段十二 WBS、SDP V2.6 表 7-1/7-8 等与甘特图阶段十二任务（133 任务、128 依赖、里程碑 R1）。已完成。</notes>
+            </task>
+            <task id="239" uid="a9adf2b4008d480b9d4874e8eb9d08e8" name="12.9 M8 SDP V2.6 正文与里程碑状态合并" color="#8cb6ce" meeting="false" start="2027-01-06" duration="1" complete="0" expand="true">
+                <notes>核验 M5/M6/M9 结果后定稿 SDP V2.6 与甘特图进度，同步 M6/M7 实际状态与阶段十二完成度。</notes>
+                <depend id="237" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="240" uid="c7a89829676848d1ad6678a227e6a138" name="12.10 M9 2027-01-02 增量代码走查与整改" color="#8cb6ce" meeting="false" start="2027-01-03" duration="2" complete="0" expand="true">
+                <notes>按小组代码规范 V1.1 走查新增/修改的 Java 与 Vue 文件（Food、FitnessGoal、AI 四字段、管理页、前端清理），登记问题并整改。</notes>
+                <depend id="239" type="2" difference="0" hardness="Strong" />
+            </task>
+            <task id="241" uid="f6991d5112504bacaa13c7c9599bd0de" name="12.11 R1 缺失项补全验收与归档" color="#8cb6ce" meeting="false" start="2027-01-07" duration="0" complete="0" expand="true">
+                <notes>逐项验收 M1–M9 交付物；确认 SDP/WBS/甘特图/文档口径一致后归档（里程碑）。</notes>
+            </task>
+        </task>
     </tasks>
     <resources>
         <resource id="0" name="方文锦" function="0" contacts="" phone="">
@@ -677,6 +725,20 @@
         <allocation task-id="228" resource-id="0" function="0" responsible="true" load="100.0" />
         <allocation task-id="228" resource-id="1" function="1" responsible="true" load="100.0" />
         <allocation task-id="229" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="231" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="231" resource-id="0" function="0" responsible="false" load="100.0" />
+        <allocation task-id="232" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="233" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="234" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="235" resource-id="1" function="1" responsible="true" load="100.0" />
+        <allocation task-id="236" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="237" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="238" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="239" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="240" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="240" resource-id="1" function="1" responsible="false" load="100.0" />
+        <allocation task-id="241" resource-id="0" function="0" responsible="true" load="100.0" />
+        <allocation task-id="241" resource-id="1" function="1" responsible="false" load="100.0" />
     </allocations>
     <vacations />
     <previous />

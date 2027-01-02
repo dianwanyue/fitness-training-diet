@@ -59,8 +59,8 @@ public class AiProperties {
     /** 模型只选择一个建议 ID；默认不引入随机采样 */
     private double temperature = 0.0;
 
-    /** 最大生成 token 数，只需容纳一个短 JSON 对象 */
-    private int numPredict = 64;
+    /** 最大生成 token 数，需容纳含四项 ID 的短 JSON 对象 */
+    private int numPredict = 128;
 
     /** 云端 API 模式配置（OpenAI Chat Completions 兼容接口） */
     private Api api = new Api();

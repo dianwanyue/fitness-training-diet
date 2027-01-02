@@ -93,14 +93,16 @@ backend/
 | D 饮食 | 食物库、记录 CRUD、当日汇总 | `/foods*`、`/diets*` |
 | E 身体 | 体重 upsert、列表、删除 | `/body-records*` |
 | F 统计 | 完成率、摄入趋势、体重趋势 | `/stats/*` |
-| G AI 分析 | 授权/撤回、报告生成/历史/详情/删除 | `/ai/consent`、`/ai/reports*` |
+| G AI 分析 | 授权/撤回、报告生成/历史/详情/删除、模型服务设置与热切换 | `/ai/consent`、`/ai/reports*`、`/ai/settings`（G8 登录可读 / G9 仅 ADMIN） |
 | H 管理 | 动作/食物维护、账户状态 | `/admin/*`（需 ADMIN） |
 
-实际 Controller/DTO 的字段、分页、日期限制、响应封套、计划/训练记录关系与 AI 降级口径见 [联调契约](API_CONTRACT.md)。需求基线另见 `docs/接口文档/健身训练与饮食管理系统_接口文档V1.5.docx`。
+实际 Controller/DTO 的字段、分页、日期限制、响应封套、计划/训练记录关系与 AI 降级口径见 [联调契约](API_CONTRACT.md)。接口契约见 `docs/接口文档/健身训练与饮食管理系统_接口文档V1.6.docx`（8 族 45 个，G1–G9）。
 
 > 业务错误通常仍返回 HTTP 200，调用方必须检查 `code`；不要仅依赖 HTTP 状态判断保存成功。注册不返回 token，需另调用登录。
 
 ## 测试与构建环境
+
+**当前基线（2027-01-02 实测）**：`mvn test` **60/60 通过**（12 个测试类；36 项单元/纯组件 + 24 项 Spring/MockMvc 集成，含 `AiSettingsIntegrationTest` 1 项），JaCoCo 行覆盖 **87.1%**（1544/1773）、分支 **67.4%**（354/525）。以下 2026-11-22 的记录保留为历史快照。
 
 ```bash
 mvn test

@@ -1,12 +1,10 @@
-import { dateRange, summarize } from "./domain.js";
-
 /** 五段式正文的固定小标题，与后端系统提示、详细设计 F 模块一致 */
 export const REPORT_SECTIONS = ["数据概况", "训练执行", "营养摄入", "体重趋势", "可采取的调整"];
 
 /** 授权范围说明：首版只有一种范围 */
 export const CONSENT_SCOPE = "BODY_DIET_TRAINING_30D";
 export const CONSENT_SCOPE_LABEL = "身体数据 · 饮食 · 训练记录（最近 30 天）";
-export const FACTS_NOTICE = "事实段落由服务端按记录统计生成；本地模型只从预设的非医疗建议中选择一项调整重点。";
+export const FACTS_NOTICE = "事实段落由服务端按记录统计生成；模型只从预设的非医疗建议与推荐中选择，不生成自由正文。";
 export const RECORDED_INTAKE_NOTICE = "日均已记录摄入仅按有饮食记录的日期计算，不代表全天实际摄入；没有记录的日期不按零计算。";
 
 /**
@@ -26,17 +24,17 @@ export function parseReportSections(content) {
   return sections.length ? sections : [{ title: "分析正文", body: text }];
 }
 
-/** DEGRADED/LOCAL reports expose only their saved statistics, not arbitrary text. */
+/** DEGRADED reports expose only their saved statistics, not arbitrary text. */
 export function reportSections(report) {
   return report?.status === "SUCCESS" ? parseReportSections(report.content) : [];
 }
 
 /**
  * 状态文案。
- * SUCCESS 正常；DEGRADED 模型不可用仅保留统计值；LOCAL 为本地演示，不调用模型。
+ * SUCCESS 正常；DEGRADED 模型不可用仅保留统计值。
  */
 export function statusLabel(status) {
-  return { SUCCESS: "已生成", DEGRADED: "仅统计值", LOCAL: "本地演示" }[status] || "未知状态";
+  return { SUCCESS: "已生成", DEGRADED: "仅统计值" }[status] || "未知状态";
 }
 
 /** 状态对应的样式类，供模板区分颜色 */
@@ -86,72 +84,4 @@ export function summaryMetrics(summary) {
     { label: "体重变化", value: weight.change == null || (weight.validDays != null && weight.validDays < 2) ? "—" : `${Number(weight.change) > 0 ? "+" : ""}${decimal(weight.change)}`, unit: "kg" },
     { label: "近七日体重均值", value: decimal(weight.sevenDayAvg), unit: "kg" },
   ];
-}
-
-/** 本地演示的统计口径说明，与真实后端 DEGRADED 提示同义但明确“未调用模型” */
-export const DEMO_NOTICE =
-  "本地演示模式不调用模型，仅展示按 F1–F3 口径算出的统计值；切换到「真实后端模式」可生成解释文本。";
-
-/**
- * 本地演示报告：只用演示数据算统计值，不编造任何分析结论。
- * @param {object} data 演示数据仓库（plans/workouts/diet/body）
- * @param {number} periodDays 7 或 30
- * @param {string} end 结束日期（业务日期）
- */
-export function buildDemoReport(data, periodDays, end) {
-  const start = dateRange(end, periodDays)[0];
-  const result = summarize(data, start, end);
-  const dates = new Set();
-  for (const record of data?.diet ?? []) {
-    if (record.date >= start && record.date <= end) dates.add(record.date);
-  }
-  for (const record of data?.body ?? []) {
-    if (record.date >= start && record.date <= end) dates.add(record.date);
-  }
-  for (const record of data?.workouts ?? []) {
-    if (record.date >= start && record.date <= end) dates.add(record.date);
-  }
-  const weights = result.weights.filter((value) => value != null);
-  const first = weights.length ? weights[0] : null;
-  const last = weights.length ? weights[weights.length - 1] : null;
-  const within = (record) => record.date >= start && record.date <= end;
-  const plans = (data?.plans ?? []).filter(within);
-  const cancelledCount = plans.filter((plan) => plan.status === "cancelled").length;
-  const completedCount = plans.filter((plan) => plan.status === "completed").length;
-  const denominator = plans.length - cancelledCount;
-  return {
-    id: `local-${periodDays}-${end}`,
-    periodStart: start,
-    periodEnd: end,
-    periodDays,
-    status: "LOCAL",
-    content: "",
-    modelName: "未调用模型",
-    modelVersion: "local",
-    validDays: dates.size,
-    createdAt: `${end} 00:00:00`,
-    notice: DEMO_NOTICE,
-    summaryJson: {
-      periodDays,
-      periodStart: start,
-      periodEnd: end,
-      validDays: dates.size,
-      training: {
-        plannedCount: plans.length,
-        completedCount,
-        cancelledCount,
-        completionRate: denominator ? completedCount / denominator : null,
-        workoutCount: (data?.workouts ?? []).filter(within).length,
-        extraWorkoutCount: result.temporaryWorkouts,
-      },
-      intake: { validDays: result.dietDays, avgKcal: null },
-      weight: {
-        validDays: result.weightDays,
-        first,
-        last,
-        change: first != null && last != null ? Number((last - first).toFixed(2)) : null,
-        sevenDayAvg: result.weightAverage,
-      },
-    },
-  };
 }

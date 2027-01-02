@@ -28,13 +28,21 @@ class AiModelClientTest {
     private final ObjectMapper mapper = new ObjectMapper();
     private final AiProperties properties = new AiProperties();
     private final AiModelClient client = new AiModelClient(properties, mapper, http);
+    private final AiContentGuard.Allowed allowed = new AiContentGuard.Allowed(
+            List.of("LOG_MEALS", "KEEP_LOGGING"),
+            List.of("VIDEO_STRENGTH_FORM", "VIDEO_CARDIO_BEGINNER"),
+            List.of("DIET_PORTION_REGULAR", "DIET_PROTEIN_EACH_MEAL"),
+            List.of("PLAN_MUSCLE_GAIN_3D", "PLAN_FAT_LOSS_COMBO"));
+    private static final String SELECTION = "{\"suggestionId\":\"LOG_MEALS\",\"videoId\":\"VIDEO_STRENGTH_FORM\","
+            + "\"dietId\":\"DIET_PORTION_REGULAR\",\"planId\":\"PLAN_MUSCLE_GAIN_3D\"}";
+    private static final String SELECTION_JSON = SELECTION.replace("\"", "\\\"");
 
     @Test
     void sendsStrictSchemaAndReadsOnlyChatResponse() throws Exception {
         properties.setModel("qwen3:4b-test");
-        respond(200, "{\"model\":\"qwen3:4b-test\",\"message\":{\"content\":\"{\\\"suggestionId\\\":\\\"LOG_MEALS\\\"}\"}}");
-        AiModelClient.Result result = client.selectSuggestion("{\"validDays\":3}", List.of("LOG_MEALS", "KEEP_LOGGING"));
-        assertEquals("{\"suggestionId\":\"LOG_MEALS\"}", result.content());
+        respond(200, "{\"model\":\"qwen3:4b-test\",\"message\":{\"content\":\"" + SELECTION_JSON + "\"}}");
+        AiModelClient.Result result = client.selectSuggestion("{\"validDays\":3}", allowed);
+        assertEquals(SELECTION, result.content());
         assertEquals("qwen3:4b-test", result.model());
         ArgumentCaptor<HttpRequest> request = ArgumentCaptor.forClass(HttpRequest.class);
         verify(http).sendAsync(request.capture(), any());
@@ -44,12 +52,20 @@ class AiModelClientTest {
         assertEquals("qwen3:4b-test", sent.path("model").asText());
         assertEquals(mapper.readTree("false"), sent.path("stream"));
         assertEquals(mapper.readTree("false"), sent.path("think"));
-        assertEquals(64, sent.path("options").path("num_predict").asInt());
+        assertEquals(128, sent.path("options").path("num_predict").asInt());
         assertEquals(mapper.readTree("""
-                {"type":"object","additionalProperties":false,"required":["suggestionId"],
-                 "properties":{"suggestionId":{"type":"string","enum":["LOG_MEALS","KEEP_LOGGING"]}}}
+                {"type":"object","additionalProperties":false,"required":["suggestionId","videoId","dietId","planId"],
+                 "properties":{
+                   "suggestionId":{"type":"string","enum":["LOG_MEALS","KEEP_LOGGING"]},
+                   "videoId":{"type":"string","enum":["VIDEO_STRENGTH_FORM","VIDEO_CARDIO_BEGINNER"]},
+                   "dietId":{"type":"string","enum":["DIET_PORTION_REGULAR","DIET_PROTEIN_EACH_MEAL"]},
+                   "planId":{"type":"string","enum":["PLAN_MUSCLE_GAIN_3D","PLAN_FAT_LOSS_COMBO"]}}}
                 """), sent.path("format"));
-        assertTrue(sent.path("messages").get(1).path("content").asText().contains("{\"validDays\":3}"));
+        String prompt = sent.path("messages").get(1).path("content").asText();
+        assertTrue(prompt.contains("{\"validDays\":3}"));
+        assertTrue(prompt.contains("健身视频推荐"));
+        assertTrue(prompt.contains("VIDEO_STRENGTH_FORM"));
+        assertTrue(sent.path("messages").get(0).path("content").asText().contains("健身视频推荐"));
     }
 
     @Test
@@ -87,13 +103,12 @@ class AiModelClientTest {
         apiProps.getApi().setTimeoutSeconds(30);
         AiModelClient apiClient = new AiModelClient(apiProps, mapper, http);
         respond(200, "{\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,"
-                + "\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"suggestionId\\\":\\\"LOG_MEALS\\\"}\"},"
+                + "\"message\":{\"role\":\"assistant\",\"content\":\"" + SELECTION_JSON + "\"},"
                 + "\"finish_reason\":\"stop\"}]}");
 
-        AiModelClient.Result result = apiClient.selectSuggestion("{\"validDays\":3}",
-                List.of("LOG_MEALS", "KEEP_LOGGING"));
+        AiModelClient.Result result = apiClient.selectSuggestion("{\"validDays\":3}", allowed);
 
-        assertEquals("{\"suggestionId\":\"LOG_MEALS\"}", result.content());
+        assertEquals(SELECTION, result.content());
         assertEquals("qwen-plus", result.model());
         assertEquals(AiMode.API, result.mode());
         ArgumentCaptor<HttpRequest> request = ArgumentCaptor.forClass(HttpRequest.class);
@@ -106,9 +121,10 @@ class AiModelClientTest {
         assertEquals("qwen-plus", sent.path("model").asText());
         assertEquals(mapper.readTree("false"), sent.path("stream"));
         assertEquals("json_object", sent.path("response_format").path("type").asText());
-        assertEquals(64, sent.path("max_tokens").asInt());
+        assertEquals(128, sent.path("max_tokens").asInt());
         assertEquals(0.0, sent.path("temperature").asDouble());
         assertTrue(sent.path("messages").get(0).path("content").asText().contains("suggestionId"));
+        assertTrue(sent.path("messages").get(0).path("content").asText().contains("健身计划推荐"));
         assertTrue(sent.path("messages").get(1).path("content").asText().contains("LOG_MEALS"));
     }
 
@@ -122,26 +138,26 @@ class AiModelClientTest {
         for (String body : List.of(
                 "{\"choices\":[]}",
                 "{\"choices\":[{\"message\":{\"content\":\" \"},\"finish_reason\":\"stop\"}]}",
-                "{\"choices\":[{\"message\":{\"content\":\"{\\\"suggestionId\\\":\\\"KEEP_LOGGING\\\"}\"},"
+                "{\"choices\":[{\"message\":{\"content\":\"" + SELECTION_JSON + "\"},"
                         + "\"finish_reason\":\"length\"}]}",
                 "not-json")) {
             respond(200, body);
-            assertThrows(AiModelException.class, () -> apiClient.selectSuggestion("{}", List.of("KEEP_LOGGING")));
+            assertThrows(AiModelException.class, () -> apiClient.selectSuggestion("{}", allowed));
         }
         respond(401, "{\"error\":{\"message\":\"invalid api key\"}}");
         AiModelException unauthorized = assertThrows(AiModelException.class,
-                () -> apiClient.selectSuggestion("{}", List.of("KEEP_LOGGING")));
+                () -> apiClient.selectSuggestion("{}", allowed));
         assertTrue(unauthorized.getMessage().contains("401"));
         assertFalse(unauthorized.getMessage().contains("test-key"));
 
         AiProperties noKey = new AiProperties();
         noKey.setMode("api");
         AiModelClient missingKeyClient = new AiModelClient(noKey, mapper, http);
-        assertThrows(AiModelException.class, () -> missingKeyClient.selectSuggestion("{}", List.of("KEEP_LOGGING")));
+        assertThrows(AiModelException.class, () -> missingKeyClient.selectSuggestion("{}", allowed));
     }
 
     private AiModelClient.Result select() {
-        return client.selectSuggestion("{}", List.of("KEEP_LOGGING"));
+        return client.selectSuggestion("{}", allowed);
     }
 
     @SuppressWarnings("unchecked")

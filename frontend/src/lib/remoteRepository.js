@@ -8,6 +8,7 @@ const meals = { 早餐: "BREAKFAST", 午餐: "LUNCH", 晚餐: "DINNER", 加餐: 
 const mealNames = Object.fromEntries(Object.entries(meals).map(([name, code]) => [code, name]));
 const statuses = { PLANNED: "pending", COMPLETED: "completed", CANCELLED: "cancelled" };
 const foodStates = { RAW: "生", COOKED: "熟", BRAND: "品牌食品" };
+const foodStateCodes = { 生: "RAW", 熟: "COOKED", 品牌食品: "BRAND", RAW: "RAW", COOKED: "COOKED", BRAND: "BRAND" };
 const id = (value) => value == null ? null : String(value);
 const number = (value) => value == null ? null : Number(value);
 const goalView = (value) => value && ({
@@ -17,6 +18,8 @@ const goalView = (value) => value && ({
 const profileView = (value) => ({
   nickname: value.nickname || value.username, height: number(value.heightCm),
   birthday: value.birthDate || "", gender: value.gender,
+  fitnessGoal: value.fitnessGoal || null, fitnessGoalLabel: value.fitnessGoalLabel || "",
+  presetPlanTitle: value.presetPlanTitle || "",
 });
 function planView(value) {
   return { id: id(value.id), date: value.plannedDate, title: value.title || "训练计划",
@@ -46,8 +49,14 @@ function dietView(value, date) {
 }
 const foodView = (value) => ({ id: id(value.id), name: value.name,
   state: foodStates[value.state] || value.state, source: value.source || "来源未标注",
+  brand: value.brand || "", isPublic: value.isPublic == null ? true : value.isPublic !== 0,
   kcal: number(value.kcalPer100g), protein: number(value.proteinPer100g),
   carbs: number(value.carbPer100g), fat: number(value.fatPer100g) });
+function customFoodPayload(value) {
+  return { name: value.name, brand: value.brand || "", kcalPer100g: value.kcal,
+    proteinPer100g: value.protein, carbPer100g: value.carbs, fatPer100g: value.fat,
+    state: foodStateCodes[value.state] || value.state, source: value.source };
+}
 
 export function validateRange(from, to) {
   if (!isBusinessDate(from) || !isBusinessDate(to) || from > to) throw new Error("请选择有效的起止日期");
@@ -143,13 +152,15 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
     return result;
   }
   async function load() {
-    const [profile, history, exercises, foodList, range] = await Promise.all([
+    const [profile, history, exercises, foodList, range, presets] = await Promise.all([
       get("/users/me"), goals(), pages("/exercises"), pages("/foods"), loadRange(today(), today()),
+      get("/fitness-goals/presets").catch(() => []),
     ]);
     const foods = await mapLimited(foodList, (food) => get(`/foods/${food.id}`).then(foodView));
     return { user: { id: id(profile.id), username: profile.username, role: profile.role },
       foods, exercises: exercises.map((value) => ({ id: id(value.id), name: value.name,
         muscle: value.muscleGroup || "未分类", equipment: value.equipment })),
+      fitnessPresets: Array.isArray(presets) ? presets : [],
       data: { profile: profileView(profile), goals: history, plans: range.plans,
         workouts: range.workouts, body: range.body, diet: range.diet || [] } };
   }
@@ -194,6 +205,14 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
         sevenDayAverage: number(weight.sevenDayAvg), sevenDayDays: weight.validDays,
         sevenDayValidDays: weight.validDays };
     },
+    saveFitnessGoal: (goal) => request("PUT", "/users/me/fitness-goal", { goal }),
+    async saveCustomFood(value) {
+      return foodView(await request("POST", "/foods", customFoodPayload(value)));
+    },
+    async updateCustomFood(foodId, value) {
+      return foodView(await request("PUT", `/foods/${foodId}`, customFoodPayload(value)));
+    },
+    deleteCustomFood: (foodId) => request("DELETE", `/foods/${foodId}`),
     async saveProfile(value) {
       await request("PUT", "/users/me", { nickname: value.nickname, heightCm: value.height,
         birthDate: value.birthday || "", gender: value.gender });
@@ -236,8 +255,6 @@ export function createRemoteRepository({ client = api, storage = globalThis.sess
     aiConsent: () => get("/ai/consent"),
     grantAiConsent: (scope) => request("POST", "/ai/consent", { scope }),
     revokeAiConsent: () => request("DELETE", "/ai/consent"),
-    getAiSettings: () => get("/ai/settings"),
-    switchAiMode: (mode) => request("PUT", "/ai/settings", { mode }),
     generateAiReport: (periodDays) => request("POST", "/ai/reports", { periodDays }, undefined, true, AI_GENERATION_TIMEOUT_MS),
     listAiReports: (page, size) => get("/ai/reports", { page, size }),
     getAiReport: (reportId) => get(`/ai/reports/${reportId}`),

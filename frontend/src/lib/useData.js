@@ -1,38 +1,33 @@
 import { computed, reactive, ref } from "vue";
-import { createRepository, foods as demoFoods, exercises as demoExercises } from "./repository.js";
 import { createRemoteRepository, validateRange } from "./remoteRepository.js";
-import { summarize, nutrition, today, dateRange, uid } from "./domain.js";
 
-const MODE = "ftdms.connection.v1.mode";
-const clone = (value) => JSON.parse(JSON.stringify(value));
-const key = () => uid();
-
+/**
+ * 应用数据仓库：只连接真实后端服务，不再保留本地模拟数据分支。
+ * 页面状态与接口调用统一经由此处，便于测试与账户切换时清理。
+ */
 export function createDataStore(options = {}) {
   const data = ref(null), user = ref(null), ready = ref(false), error = ref(null), busy = ref(false);
-  const mode = ref("remote"), foods = ref([]), exercises = ref([]), loading = ref(false);
+  const mode = ref("remote"), foods = ref([]), exercises = ref([]), fitnessPresets = ref([]), loading = ref(false);
   // A pending G4 belongs to its account, not to a mounted page or the current selection.
   const aiGenerations = reactive(new Map());
-  const aiAccount = () => mode.value === "remote" && user.value ? user.value.id ?? user.value.username : null;
+  const aiAccount = () => user.value ? user.value.id ?? user.value.username : null;
   const aiPendingPeriod = computed(() => aiGenerations.get(aiAccount()) ?? null);
   let generation = 0, revision = 0, reads = 0;
-  let local, remote;
-  const storage = () => options.modeStorage ?? globalThis.sessionStorage;
+  let remote;
   function reset() {
     generation++; revision++;
-    data.value = null; user.value = null; foods.value = []; exercises.value = [];
+    data.value = null; user.value = null; foods.value = []; exercises.value = []; fitnessPresets.value = [];
   }
-  const repo = () => mode.value === "demo"
-    ? (local ??= options.localRepository ?? createRepository())
-    : (remote ??= options.remoteRepository ?? createRemoteRepository({ onUnauthorized(cause) {
-      if (mode.value === "remote") { reset(); ready.value = true; error.value = cause.message; }
-    } }));
+  const repo = () => (remote ??= options.remoteRepository ?? createRemoteRepository({
+    onUnauthorized(cause) { reset(); ready.value = true; error.value = cause.message; },
+  }));
   function check(version) {
     if (version !== generation) throw new Error("账户已切换，已忽略旧请求，请重新加载");
   }
   function fail(cause, version) {
     if (version !== generation) return;
     error.value = cause instanceof Error ? cause.message : String(cause);
-    if (mode.value === "remote" && (cause.status === 401 || cause.code === 1002 || cause.code === 2002)) {
+    if (cause.status === 401 || cause.code === 1002 || cause.code === 2002) {
       remote?.clear?.(); reset(); ready.value = true;
     }
   }
@@ -48,38 +43,18 @@ export function createDataStore(options = {}) {
     const source = repo();
     const current = source.session();
     if (!current) { check(version); user.value = null; data.value = null; ready.value = true; return; }
-    if (mode.value === "demo") {
-      const records = await source.load(); check(version);
-      user.value = current; data.value = records; foods.value = demoFoods; exercises.value = demoExercises;
-    } else {
-      const result = await source.load(); check(version);
-      data.value = result.data; foods.value = result.foods; exercises.value = result.exercises; user.value = result.user;
-    }
+    const result = await source.load();
+    check(version);
+    data.value = result.data; foods.value = result.foods; exercises.value = result.exercises;
+    fitnessPresets.value = result.fitnessPresets || []; user.value = result.user;
     ready.value = true;
   }
   async function refresh() {
     return operation(async (version) => {
       revision++;
-      try {
-        if (!ready.value) {
-          const saved = storage().getItem(MODE);
-          mode.value = saved === "demo" ? "demo" : "remote";
-        }
-        await readCurrent(version);
-      }
+      try { await readCurrent(version); }
       catch (cause) { if (version === generation) { user.value = null; data.value = null; } throw cause; }
       finally { ready.value = true; }
-    });
-  }
-  async function setMode(next) {
-    if (!["remote", "demo"].includes(next)) throw new Error("连接模式无效");
-    if (mode.value === next) return;
-    return operation(async () => {
-      if (user.value) {
-        try { await repo().logout(); } finally { reset(); }
-      } else reset();
-      storage().setItem(MODE, next);
-      mode.value = next; error.value = null; ready.value = true;
     });
   }
   async function authenticate(method, username, password) {
@@ -117,7 +92,6 @@ export function createDataStore(options = {}) {
   }
   async function loadRange(from, to) {
     validateRange(from, to); requireData();
-    if (mode.value === "demo") return;
     const version = generation, currentRevision = revision;
     reads++; loading.value = true;
     try {
@@ -129,22 +103,14 @@ export function createDataStore(options = {}) {
   }
   async function getStats(from, to) {
     validateRange(from, to); requireData();
-    if (mode.value === "demo") {
-      const result = summarize(data.value, from, to);
-      const first = dateRange(to, 7)[0];
-      const seven = summarize(data.value, first < from ? from : first, to);
-      return { ...result, sevenDayAverage: seven.weightAverage, sevenDayDays: seven.weightDays,
-        sevenDayValidDays: seven.weightDays };
-    }
     const version = generation;
     try { const result = await repo().getStats(from, to); check(version); return result; }
     catch (cause) { fail(cause, version); throw cause; }
   }
-  // AI 调用不占用全局 busy：模型可能耗时数十秒，期间仍允许浏览与记录。
+  // AI 调用不占用全局 busy：生成可能耗时数十秒，期间仍允许浏览与记录。
   // 也只在认证类失败时写入全局错误，5001/5003 属于业务状态，由页面就地提示。
   async function aiRequest(work) {
     requireData();
-    if (mode.value === "demo") throw new Error("本地演示模式不调用 AI 模型");
     const version = generation;
     try {
       const result = await work(repo());
@@ -163,20 +129,9 @@ export function createDataStore(options = {}) {
     try { return await aiRequest((source) => source.generateAiReport(periodDays)); }
     finally { aiGenerations.delete(account); }
   }
-  async function localCommit(mutator) {    const version = generation, username = user.value.username;
-    const source = repo();
-    const next = clone(data.value);
-    await mutator(next);
-    check(version);
-    if (source.session()?.username !== username) throw new Error("账户已切换，未保存此次修改");
-    await source.save(next);
-    check(version);
-    data.value = next;
-  }
-  async function mutate(method, value, mutator, date) {
+  async function mutate(method, value, date) {
     return operation(async (version) => {
       requireData(); revision++;
-      if (mode.value === "demo") return localCommit(mutator);
       let result;
       try { result = method === "setPlanStatus"
         ? await repo().setPlanStatus(value.recordId, value.status)
@@ -204,6 +159,42 @@ export function createDataStore(options = {}) {
       return result;
     });
   }
+  async function saveFitnessGoal(goal) {
+    return operation(async (version) => {
+      requireData();
+      const result = await repo().saveFitnessGoal(goal);
+      check(version);
+      await readCurrent(version);
+      revision++;
+      return result;
+    });
+  }
+  async function createCustomFood(value) {
+    return operation(async (version) => {
+      requireData();
+      const saved = await repo().saveCustomFood(value);
+      check(version);
+      foods.value = [...foods.value.filter((food) => String(food.id) !== String(saved.id)), saved];
+      return saved;
+    });
+  }
+  async function updateCustomFood(foodId, value) {
+    return operation(async (version) => {
+      requireData();
+      const saved = await repo().updateCustomFood(foodId, value);
+      check(version);
+      foods.value = foods.value.map((food) => String(food.id) === String(saved.id) ? saved : food);
+      return saved;
+    });
+  }
+  async function deleteCustomFood(foodId) {
+    return operation(async (version) => {
+      requireData();
+      await repo().deleteCustomFood(foodId);
+      check(version);
+      foods.value = foods.value.filter((food) => String(food.id) !== String(foodId));
+    });
+  }
   const recordDate = (collection, recordId) => {
     requireData();
     const record = data.value[collection].find((item) => item.id === recordId);
@@ -211,77 +202,36 @@ export function createDataStore(options = {}) {
     return record.date;
   };
   const store = {
-    data, user, ready, error, busy, loading, mode, foods, exercises, refresh, setMode, loadRange, getStats, logout,
+    data, user, ready, error, busy, loading, mode, foods, exercises, fitnessPresets,
+    refresh, loadRange, getStats, logout,
     login: (username, password) => authenticate("login", username, password),
     register: (username, password) => authenticate("register", username, password),
-    // G 族：AI 分析。演示模式由页面改用本地统计值，不会调用这些方法。
+    saveFitnessGoal, createCustomFood, updateCustomFood, deleteCustomFood,
+    // G 族：AI 分析
     aiConsent: () => aiRequest((source) => source.aiConsent()),
     grantAiConsent: (scope) => aiRequest((source) => source.grantAiConsent(scope)),
     revokeAiConsent: () => aiRequest((source) => source.revokeAiConsent()),
-    aiSettings: () => aiRequest((source) => source.getAiSettings()),
-    switchAiMode: (mode) => aiRequest((source) => source.switchAiMode(mode)),
     aiPendingPeriod, generateAiReport,
     listAiReports: (page, size) => aiRequest((source) => source.listAiReports(page, size)),
     getAiReport: (reportId) => aiRequest((source) => source.getAiReport(reportId)),
     deleteAiReport: (reportId) => aiRequest((source) => source.deleteAiReport(reportId)),
-    // Legacy mutators are strictly demo-only. Real pages use explicit endpoint operations.
-    commit: (mutator) => operation(async () => {
-      requireData(); if (mode.value !== "demo") throw new Error("真实模式不能直接修改本地数据");
-      return localCommit(mutator);
-    }),
-    saveProfile: (value) => mutate("saveProfile", value, (draft) => { draft.profile = { ...value }; }),
-    saveGoal: (value) => mutate("saveGoal", value, (draft) => {
-      const old = draft.goals.find((goal) => goal.effectiveDate === value.effectiveDate);
-      if (old) Object.assign(old, value); else draft.goals.push({ ...value, id: key() });
-    }),
-    savePlan: (value) => mutate("savePlan", value, (draft) => {
-      if (value.id) {
-        const old = draft.plans.find((plan) => plan.id === value.id);
-        if (!old || old.status !== "pending") throw new Error("仅待完成计划可以修改");
-        Object.assign(old, value);
-      } else draft.plans.push({ ...value, id: key(), status: "pending" });
-    }, value.date),
+    saveProfile: (value) => mutate("saveProfile", value),
+    saveGoal: (value) => mutate("saveGoal", value),
+    savePlan: (value) => mutate("savePlan", value, value.date),
     setPlanStatus: (recordId, status) => {
       const date = recordDate("plans", recordId);
-      return mutate("setPlanStatus", { recordId, status }, (draft) => {
-        const plan = draft.plans.find((record) => record.id === recordId);
-        if (plan.status !== "pending") throw new Error("计划已变更，不能重复操作");
-        plan.status = status;
-      }, date);
+      return mutate("setPlanStatus", { recordId, status }, date);
     },
-    saveWorkout: (value) => mutate("saveWorkout", value, (draft) => {
-      draft.workouts.push({ id: key(), date: value.date, planId: value.planId || null, items: clone(value.items) });
-      if (value.completePlan && value.planId) {
-        const plan = draft.plans.find((record) => record.id === value.planId);
-        if (!plan || plan.status !== "pending") throw new Error("计划已变更，请刷新");
-        plan.status = "completed";
-      }
-    }, value.date),
-    saveDiet: (value) => mutate("saveDiet", value, (draft) => {
-      if (value.id) {
-        const old = draft.diet.find((record) => record.id === value.id);
-        if (!old) throw new Error("记录已不存在");
-        const ratio = Number(value.grams) / old.grams;
-        old.snapshot = Object.fromEntries(Object.entries(old.snapshot).map(([name, amount]) => [name, amount * ratio]));
-        old.grams = Number(value.grams); old.meal = value.meal;
-      } else {
-        const food = demoFoods.find((record) => record.id === value.foodId);
-        if (!food) throw new Error("请选择食物");
-        draft.diet.push({ ...value, id: key(), foodName: food.name, source: food.source, state: food.state,
-          grams: Number(value.grams), snapshot: nutrition(food, value.grams) });
-      }
-    }, value.date),
+    saveWorkout: (value) => mutate("saveWorkout", value, value.date),
+    saveDiet: (value) => mutate("saveDiet", value, value.date),
     deleteDiet: (recordId) => {
       const date = recordDate("diet", recordId);
-      return mutate("deleteDiet", recordId, (draft) => { draft.diet = draft.diet.filter((record) => record.id !== recordId); }, date);
+      return mutate("deleteDiet", recordId, date);
     },
-    saveBody: (value) => mutate("saveBody", value, (draft) => {
-      const old = draft.body.find((record) => record.date === value.date);
-      if (old) old.weight = value.weight; else draft.body.push({ ...value, id: key() });
-    }, value.date),
+    saveBody: (value) => mutate("saveBody", value, value.date),
     deleteBody: (recordId) => {
       const date = recordDate("body", recordId);
-      return mutate("deleteBody", recordId, (draft) => { draft.body = draft.body.filter((record) => record.id !== recordId); }, date);
+      return mutate("deleteBody", recordId, date);
     },
   };
   return store;

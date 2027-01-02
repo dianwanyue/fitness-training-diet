@@ -32,8 +32,16 @@ public final class UserDtos {
             BigDecimal heightCm,
             String role,
             String status,
-            LocalDateTime createdAt
+            LocalDateTime createdAt,
+            String fitnessGoal,
+            String fitnessGoalLabel,
+            String presetPlanTitle
     ) {
+        /** 兼容旧调用方（未绑定健身目标时三个扩展字段为空） */
+        public ProfileResponse(Long id, String username, String nickname, String gender, LocalDate birthDate,
+                               BigDecimal heightCm, String role, String status, LocalDateTime createdAt) {
+            this(id, username, nickname, gender, birthDate, heightCm, role, status, createdAt, null, null, null);
+        }
     }
 
     /**

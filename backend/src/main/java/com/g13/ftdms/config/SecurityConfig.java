@@ -81,6 +81,8 @@ public class SecurityConfig {
                         // 注册与登录必须匿名可访问；错误页放行以免掩盖真实错误码
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()
+                        // 后端管理静态页面（仅含管理员登录表单与切换界面，数据接口仍需 ADMIN 令牌）
+                        .requestMatchers(HttpMethod.GET, "/admin", "/admin/", "/admin/index.html").permitAll()
                         // 管理接口单独鉴权：只有 ADMIN 角色可调用（对应接口文档 H 族）
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         // AI 模型模式热切换为全局配置，仅管理员可修改；查询仍对已登录用户开放

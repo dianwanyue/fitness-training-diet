@@ -25,10 +25,58 @@ public final class CatalogDtos {
     public record FoodItem(Long id, String name, BigDecimal kcalPer100g, String state, Integer isPublic) {
     }
 
-    /** D2 食物详情 */
+    /** D2 食物详情（isPublic 用于区分公共食物与本人自定义食物） */
     public record FoodDetail(Long id, String name, String brand, BigDecimal kcalPer100g,
                              BigDecimal proteinPer100g, BigDecimal carbPer100g, BigDecimal fatPer100g,
-                             String state, String source) {
+                             String state, String source, Integer isPublic) {
+    }
+
+    /**
+     * D8 新增 / D9 修改个人自定义食物请求（整单提交）。
+     *
+     * <p>营养值必须完整填写并保留来源说明，保证与公共食物同样"可追溯"；
+     * 个人自定义食物固定 {@code is_public=0}、创建人为当前登录用户，仅本人可见可用。</p>
+     */
+    public record PersonalFoodRequest(
+            @NotBlank(message = "食物名称不能为空")
+            @Pattern(regexp = ValidationPatterns.NAME100, message = "食物名称需为 1–100 字，首尾不得为空白")
+            String name,
+
+            @Pattern(regexp = "^$|" + ValidationPatterns.TEXT100, message = "品牌或规格需为 0–100 字")
+            String brand,
+
+            @jakarta.validation.constraints.NotNull(message = "每 100 g 能量不能为空")
+            @DecimalMin(value = "0", message = "每 100 g 能量需在 0–900 kcal 之间")
+            @DecimalMax(value = "900", message = "每 100 g 能量需在 0–900 kcal 之间")
+            @Digits(integer = 3, fraction = 2, message = "能量最多 2 位小数")
+            BigDecimal kcalPer100g,
+
+            @jakarta.validation.constraints.NotNull(message = "每 100 g 蛋白质不能为空")
+            @DecimalMin(value = "0", message = "每 100 g 蛋白质需在 0–100 g 之间")
+            @DecimalMax(value = "100", message = "每 100 g 蛋白质需在 0–100 g 之间")
+            @Digits(integer = 3, fraction = 2, message = "蛋白质最多 2 位小数")
+            BigDecimal proteinPer100g,
+
+            @jakarta.validation.constraints.NotNull(message = "每 100 g 碳水不能为空")
+            @DecimalMin(value = "0", message = "每 100 g 碳水需在 0–100 g 之间")
+            @DecimalMax(value = "100", message = "每 100 g 碳水需在 0–100 g 之间")
+            @Digits(integer = 3, fraction = 2, message = "碳水最多 2 位小数")
+            BigDecimal carbPer100g,
+
+            @jakarta.validation.constraints.NotNull(message = "每 100 g 脂肪不能为空")
+            @DecimalMin(value = "0", message = "每 100 g 脂肪需在 0–100 g 之间")
+            @DecimalMax(value = "100", message = "每 100 g 脂肪需在 0–100 g 之间")
+            @Digits(integer = 3, fraction = 2, message = "脂肪最多 2 位小数")
+            BigDecimal fatPer100g,
+
+            @NotBlank(message = "生熟状态不能为空")
+            @Pattern(regexp = ValidationPatterns.FOOD_STATE, message = "生熟状态取值需为 RAW / COOKED / BRAND")
+            String state,
+
+            @NotBlank(message = "营养数据来源不能为空")
+            @Pattern(regexp = ValidationPatterns.TEXT255, message = "营养数据来源需为 1–255 字")
+            String source
+    ) {
     }
 
     /**

@@ -2,9 +2,12 @@ package com.g13.ftdms.service;
 
 import com.g13.ftdms.common.exception.BizException;
 import com.g13.ftdms.common.util.DateGuard;
+import com.g13.ftdms.dto.FitnessGoalDtos;
 import com.g13.ftdms.dto.UserDtos;
 import com.g13.ftdms.entity.UserAccount;
+import com.g13.ftdms.entity.UserFitnessProfile;
 import com.g13.ftdms.repository.UserAccountRepository;
+import com.g13.ftdms.repository.UserFitnessProfileRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,11 +29,14 @@ public class UserService {
     private static final Logger log = LoggerFactory.getLogger(UserService.class);
 
     private final UserAccountRepository userRepository;
+    private final UserFitnessProfileRepository fitnessProfileRepository;
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
 
-    public UserService(UserAccountRepository userRepository, PasswordEncoder passwordEncoder, Clock clock) {
+    public UserService(UserAccountRepository userRepository, UserFitnessProfileRepository fitnessProfileRepository,
+                       PasswordEncoder passwordEncoder, Clock clock) {
         this.userRepository = userRepository;
+        this.fitnessProfileRepository = fitnessProfileRepository;
         this.passwordEncoder = passwordEncoder;
         this.clock = clock;
     }
@@ -45,9 +51,13 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserDtos.ProfileResponse me(Long userId) {
         UserAccount user = load(userId);
+        UserFitnessProfile fitness = fitnessProfileRepository.findById(userId).orElse(null);
+        String goal = fitness == null ? null : fitness.getGoal();
+        FitnessGoalDtos.GoalPresetView preset = goal == null ? null : FitnessGoalPresets.find(goal);
         return new UserDtos.ProfileResponse(user.getId(), user.getUsername(), user.getNickname(),
                 user.getGender(), user.getBirthDate(), user.getHeightCm(),
-                user.getRole(), user.getStatus(), user.getCreatedAt());
+                user.getRole(), user.getStatus(), user.getCreatedAt(),
+                goal, preset == null ? null : preset.label(), preset == null ? null : preset.planTitle());
     }
 
     /**

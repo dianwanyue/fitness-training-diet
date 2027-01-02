@@ -17,7 +17,6 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -26,18 +25,19 @@ import java.util.concurrent.TimeoutException;
 /**
  * 模型调用客户端：按当前运行模式路由到本地 Ollama 或云端 API。
  *
- * <p>本地模式调用 Ollama 原生 {@code /api/chat}，使用 JSON Schema 约束只输出
- * {@code suggestionId}；API 模式调用 OpenAI Chat Completions 兼容接口
- * （默认阿里云百炼 DashScope），使用 {@code response_format=json_object} 约束输出。
- * 两种模式返回的正文都只允许是一个含 {@code suggestionId} 的 JSON 对象，由
- * {@link AiContentGuard} 再做严格校验；任何失败都抛出 {@link AiModelException}，
- * 由上层按 DEGRADED 降级，不编造结论。</p>
+ * <p>提示词要求模型依据统计摘要分析当前训练与饮食情况，并给出后续健身建议
+ * （总体建议、健身视频推荐、饮食推荐、健身计划推荐）。本地模式调用 Ollama 原生
+ * {@code /api/chat}，使用 JSON Schema 约束只输出含 {@code suggestionId}、{@code videoId}、
+ * {@code dietId}、{@code planId} 四个枚举字段的 JSON 对象；API 模式调用 OpenAI Chat
+ * Completions 兼容接口（默认阿里云百炼 DashScope），使用 {@code response_format=json_object}
+ * 约束输出。两种模式返回的正文都只允许是这一个 JSON 对象，由 {@link AiContentGuard}
+ * 再做严格校验；任何失败都抛出 {@link AiModelException}，由上层按 DEGRADED 降级，不编造结论。</p>
  */
 @Component
 public class AiModelClient {
     private static final String SYSTEM_PROMPT = """
-            从允许的 suggestionId 枚举里选一项适合这份统计摘要的一般记录或计划建议。
-            最终只返回含 suggestionId 的 JSON 对象，不返回解释、事实、统计值或其他字段。
+            你是健身与饮食管理应用的分析助手。请依据统计摘要分析用户当前的训练与饮食情况，并给出后续健身建议：从允许的枚举里各选一项，包括总体调整建议 suggestionId、健身视频推荐 videoId、饮食推荐 dietId 和健身计划推荐 planId；若摘要含健身目标 fitnessGoal，应优先选择与之匹配的计划与饮食建议。
+            最终只返回含 suggestionId、videoId、dietId、planId 四个字段的 JSON 对象，不返回解释、事实、统计值或其他字段。
             """;
     private static final String MODEL_PATTERN = "[A-Za-z0-9._:/-]{1,50}";
 
@@ -70,39 +70,40 @@ public class AiModelClient {
     }
 
     /**
-     * 让模型从允许的建议中选择一项。
+     * 让模型依据摘要选择总体建议、健身视频、饮食推荐与健身计划推荐各一项。
      *
-     * @param summaryJson  ≤8 KB 的统计摘要 JSON
-     * @param allowedIds   本次允许的 suggestionId 枚举
+     * @param summaryJson ≤8 KB 的统计摘要 JSON
+     * @param allowed     本次允许的四类枚举值
      * @return 模型返回的原始 JSON 文本与实际模型标识
      */
-    public Result selectSuggestion(String summaryJson, List<String> allowedIds) {
+    public Result selectSuggestion(String summaryJson, AiContentGuard.Allowed allowed) {
         if (!properties.isEnabled()) {
             throw new AiModelException("AI 模型调用已关闭（app.ai.enabled=false）");
         }
         AiMode mode = runtime.mode();
         return mode == AiMode.API
-                ? selectViaApi(mode, summaryJson, allowedIds)
-                : selectViaLocal(mode, summaryJson, allowedIds);
+                ? selectViaApi(mode, summaryJson, allowed)
+                : selectViaLocal(mode, summaryJson, allowed);
     }
 
     /** 本地 Ollama：/api/chat + JSON Schema 结构化输出 */
-    private Result selectViaLocal(AiMode mode, String summaryJson, List<String> allowedIds) {
+    private Result selectViaLocal(AiMode mode, String summaryJson, AiContentGuard.Allowed allowed) {
         ObjectNode body = objectMapper.createObjectNode();
         body.put("model", properties.getModel());
         body.put("stream", false);
         body.put("think", false);
         ArrayNode messages = body.putArray("messages");
         messages.addObject().put("role", "system").put("content", SYSTEM_PROMPT);
-        messages.addObject().put("role", "user").put("content", userPrompt(summaryJson, allowedIds));
+        messages.addObject().put("role", "user").put("content", userPrompt(summaryJson, allowed));
         ObjectNode format = body.putObject("format");
         format.put("type", "object");
         format.put("additionalProperties", false);
-        format.putArray("required").add("suggestionId");
-        ObjectNode field = format.putObject("properties").putObject("suggestionId");
-        field.put("type", "string");
-        ArrayNode choices = field.putArray("enum");
-        allowedIds.forEach(choices::add);
+        ArrayNode required = format.putArray("required");
+        ObjectNode schemaProps = format.putObject("properties");
+        addEnumField(schemaProps, required, "suggestionId", allowed.suggestions());
+        addEnumField(schemaProps, required, "videoId", allowed.videos());
+        addEnumField(schemaProps, required, "dietId", allowed.diets());
+        addEnumField(schemaProps, required, "planId", allowed.plans());
         ObjectNode options = body.putObject("options");
         options.put("temperature", properties.getTemperature());
         options.put("num_predict", properties.getNumPredict());
@@ -148,8 +149,16 @@ public class AiModelClient {
         }
     }
 
+    private static void addEnumField(ObjectNode properties, ArrayNode required, String name, java.util.List<String> values) {
+        required.add(name);
+        ObjectNode field = properties.putObject(name);
+        field.put("type", "string");
+        ArrayNode choices = field.putArray("enum");
+        values.forEach(choices::add);
+    }
+
     /** 云端 API：OpenAI 兼容 /chat/completions + response_format=json_object */
-    private Result selectViaApi(AiMode mode, String summaryJson, List<String> allowedIds) {
+    private Result selectViaApi(AiMode mode, String summaryJson, AiContentGuard.Allowed allowed) {
         AiProperties.Api api = properties.getApi();
         String apiKey = blankToEmpty(api.getApiKey()).trim();
         if (apiKey.isEmpty()) {
@@ -170,7 +179,7 @@ public class AiModelClient {
         responseFormat.put("type", "json_object");
         ArrayNode messages = body.putArray("messages");
         messages.addObject().put("role", "system").put("content", SYSTEM_PROMPT);
-        messages.addObject().put("role", "user").put("content", userPrompt(summaryJson, allowedIds));
+        messages.addObject().put("role", "user").put("content", userPrompt(summaryJson, allowed));
 
         int timeoutSeconds = Math.max(api.getTimeoutSeconds(), 1);
         HttpRequest request;
@@ -213,8 +222,12 @@ public class AiModelClient {
         }
     }
 
-    private static String userPrompt(String summaryJson, List<String> allowedIds) {
-        return "允许的建议 ID：" + String.join("、", allowedIds)
+    private static String userPrompt(String summaryJson, AiContentGuard.Allowed allowed) {
+        return "请分析下列统计摘要中的当前训练与饮食情况，并给出后续健身建议（总体建议、健身视频推荐、饮食推荐、健身计划推荐）。"
+                + "\n允许的总体建议 suggestionId：" + String.join("、", allowed.suggestions())
+                + "\n允许的健身视频 videoId：" + String.join("、", allowed.videos())
+                + "\n允许的饮食推荐 dietId：" + String.join("、", allowed.diets())
+                + "\n允许的健身计划 planId：" + String.join("、", allowed.plans())
                 + "\n统计摘要（JSON）：\n" + summaryJson;
     }
 

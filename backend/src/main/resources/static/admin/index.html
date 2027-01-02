@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>循练 FTDMS · 后端管理控制台</title>
+<style>
+  :root {
+    --bg: #f4f7f5; --card: #ffffff; --line: #dfe8e2; --ink: #1e2c26; --muted: #65756d;
+    --brand: #2c6e5b; --brand-ink: #ffffff; --warm: #b45309; --warm-bg: #fff5e8; --ok: #2f7d5c; --ok-bg: #e9f6ef;
+    --danger: #b42318; --danger-bg: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #173a2f; color: #fff; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+  header .brand span.mark { width: 34px; height: 34px; border-radius: 10px; background: #f0d9a8; color: #173a2f; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+  header small { display: block; font-weight: 400; opacity: .78; font-size: 12px; margin-top: 2px; }
+  header .who { font-size: 13px; opacity: .9; }
+  main { max-width: 880px; margin: 28px auto; padding: 0 18px 48px; display: grid; gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(23, 58, 47, .06); }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  p { line-height: 1.65; margin: 8px 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.ok { color: var(--ok); background: var(--ok-bg); }
+  .pill.warm { color: var(--warm); background: var(--warm-bg); }
+  .pill.off { color: var(--muted); background: #eef2ef; }
+  form { display: grid; gap: 12px; margin-top: 12px; }
+  label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  input { height: 42px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font-size: 15px; color: var(--ink); background: #fbfdfc; }
+  input:focus { outline: 2px solid rgba(44, 110, 91, .25); border-color: var(--brand); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent; font-size: 14px; font-weight: 600; cursor: pointer; transition: .15s; }
+  button.primary { background: var(--brand); color: var(--brand-ink); }
+  button.primary:hover:not(:disabled) { background: #245b4b; }
+  button.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+  button.ghost:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  button.danger { background: transparent; border-color: #f2c7c3; color: var(--danger); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .msg.show { display: block; }
+  .msg.error { background: var(--danger-bg); color: var(--danger); }
+  .msg.success { background: var(--ok-bg); color: var(--ok); }
+  .hidden { display: none !important; }
+  .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  .mode-option { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #fbfdfc; display: grid; gap: 8px; align-content: start; }
+  .mode-option.active { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(44, 110, 91, .12); background: #f4faf7; }
+  .mode-option b { font-size: 15px; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 13px; margin-top: 10px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; word-break: break-all; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark">循</span>
+    <div>循练 FTDMS · 后端管理控制台<small>AI 模型服务管理（仅后端管理员）</small></div>
+  </div>
+  <div class="who" id="who"></div>
+</header>
+<main>
+  <section class="card" id="loginCard">
+    <h1>管理员登录</h1>
+    <p class="muted">本页面由后端服务直接提供，仅用于后端管理员配置 AI 模型服务；普通用户账号无法登录，App 客户端不提供任何模型切换入口。</p>
+    <form id="loginForm">
+      <label>管理员用户名<input id="username" autocomplete="username" required /></label>
+      <label>口令<input id="password" type="password" autocomplete="current-password" required /></label>
+      <div class="msg error" id="loginMsg"></div>
+      <div class="row"><button class="primary" type="submit" id="loginBtn">登录</button></div>
+    </form>
+  </section>
+
+  <section class="card hidden" id="panel">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <h1>AI 模型服务</h1>
+        <p class="muted">选择当前生效的模型服务；保存后立即作用于后续生成的 AI 报告，无需重启后端，历史报告保留生成时的模型信息。</p>
+      </div>
+      <button class="danger" id="logoutBtn" type="button">退出登录</button>
+    </div>
+    <div class="msg" id="panelMsg"></div>
+    <div class="kv">
+      <dt>当前生效模式</dt><dd id="currentMode">—</dd>
+      <dt>最近操作</dt><dd id="switchedInfo">—</dd>
+      <dt>本地模型（Ollama）</dt><dd id="localModel">—</dd>
+      <dt>云端 API 模型</dt><dd id="apiModel">—</dd>
+      <dt>API 密钥配置</dt><dd id="keyState">—</dd>
+    </div>
+    <div class="mode-grid">
+      <div class="mode-option" id="optLocal">
+        <div class="row" style="justify-content: space-between;"><b>本地模型（Ollama）</b><span class="pill off" id="tagLocal">未启用</span></div>
+        <p class="muted">模型运行在部署后端的主机内，数据不出服务器；适合本机已安装 Ollama 与模型的部署环境。</p>
+        <button class="primary" id="btnLocal" type="button">使用本地模型</button>
+      </div>
+      <div class="mode-option" id="optApi">
+        <div class="row" style="justify-content: space-between;"><b>阿里云百炼 API</b><span class="pill off" id="tagApi">未启用</span></div>
+        <p class="muted">通过 OpenAI 兼容接口调用云端模型，无需本机 GPU；要求后端环境变量已配置 AI_API_KEY。</p>
+        <button class="primary" id="btnApi" type="button">使用云端 API</button>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px;">说明：模型模式运行态仅保存在内存中，后端重启后回到部署配置 AI_MODE 的默认值；本页面不会显示或下发 API 密钥。</p>
+  </section>
+</main>
+<footer>循练 FTDMS · G13 · 后端管理页面（/admin/）</footer>
+<script>
+(function () {
+  var TOKEN_KEY = "ftdms.admin.token";
+  var state = { token: sessionStorage.getItem(TOKEN_KEY) || "", settings: null, user: null };
+  function $(id) { return document.getElementById(id); }
+  function show(el, text, kind) {
+    el.textContent = text || "";
+    el.className = "msg" + (text ? " show " + (kind || "") : " " + (kind || ""));
+  }
+  async function api(method, url, body, auth) {
+    var headers = { "Accept": "application/json" };
+    if (body) headers["Content-Type"] = "application/json";
+    if (auth && state.token) headers["Authorization"] = "Bearer " + state.token;
+    var res = await fetch(url, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined });
+    var json = null;
+    try { json = await res.json(); } catch (e) { throw new Error("后端响应格式不正确（HTTP " + res.status + "）"); }
+    if (!json || typeof json.code !== "number") throw new Error("后端响应格式不正确（HTTP " + res.status + "）");
+    if (json.code !== 0) {
+      var err = new Error(json.message || "操作失败");
+      err.code = json.code; err.status = res.status;
+      throw err;
+    }
+    return json.data;
+  }
+  async function login(username, password) {
+    var data = await api("POST", "/api/v1/auth/login", { username: username, password: password }, false);
+    if (!data || !data.user || data.user.role !== "ADMIN") {
+      throw new Error("该账号不是管理员，无法进入后端模型管理页面");
+    }
+    state.token = data.token;
+    state.user = data.user;
+    sessionStorage.setItem(TOKEN_KEY, data.token);
+  }
+  function render() {
+    var s = state.settings || {};
+    $("who").textContent = state.user ? ("管理员：" + state.user.username) : "";
+    $("loginCard").classList.add("hidden");
+    $("panel").classList.remove("hidden");
+    var isApi = s.mode === "API";
+    $("currentMode").innerHTML = '<span class="pill ' + (isApi ? "ok" : "warm") + '">' +
+      (isApi ? "阿里云 API 模式" : "本地模型模式（Ollama）") + "</span>";
+    $("switchedInfo").textContent = s.switchedAt
+      ? (String(s.switchedAt).replace("T", " ").slice(0, 19) + (s.switchedBy ? " · 操作人 " + s.switchedBy : ""))
+      : "尚未在运行期修改（使用启动默认配置）";
+    $("localModel").textContent = (s.localModelName || "—") + (s.localModel ? "（" + s.localModel + "）" : "");
+    $("apiModel").textContent = (s.apiModelName || "—") + (s.apiModel ? "（" + s.apiModel + "）" : "");
+    $("keyState").innerHTML = s.apiConfigured
+      ? '<span class="pill ok">已配置</span>'
+      : '<span class="pill warm">未配置（无法启用云端 API）</span>';
+    $("optLocal").classList.toggle("active", !isApi);
+    $("optApi").classList.toggle("active", isApi);
+    $("tagLocal").className = "pill " + (!isApi ? "ok" : "off");
+    $("tagLocal").textContent = !isApi ? "当前生效" : "未启用";
+    $("tagApi").className = "pill " + (isApi ? "ok" : "off");
+    $("tagApi").textContent = isApi ? "当前生效" : "未启用";
+    $("btnLocal").disabled = !isApi;
+    $("btnApi").disabled = isApi || !s.apiConfigured;
+  }
+  async function loadSettings() {
+    state.settings = await api("GET", "/api/v1/ai/settings", null, true);
+    render();
+  }
+  async function switchTo(mode) {
+    var labels = { LOCAL: "本地模型（Ollama）", API: "阿里云百炼 API" };
+    show($("panelMsg"), "正在保存…", "");
+    try {
+      state.settings = await api("PUT", "/api/v1/ai/settings", { mode: mode }, true);
+      render();
+      show($("panelMsg"), "已启用：" + labels[state.settings.mode] + "，后续生成的 AI 报告立即使用当前模式。", "success");
+    } catch (e) {
+      if (e.status === 401 || e.code === 1002) { logout(); show($("loginMsg"), "登录已过期，请重新登录", "error"); return; }
+      show($("panelMsg"), e.message || "切换失败", "error");
+    }
+  }
+  function logout() {
+    state.token = ""; state.settings = null; state.user = null;
+    sessionStorage.removeItem(TOKEN_KEY);
+    $("panel").classList.add("hidden");
+    $("loginCard").classList.remove("hidden");
+    $("who").textContent = "";
+    $("password").value = "";
+    show($("panelMsg"), "", "");
+  }
+  $("loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    show($("loginMsg"), "", "");
+    $("loginBtn").disabled = true;
+    try {
+      await login($("username").value.trim(), $("password").value);
+      $("password").value = "";
+      await loadSettings();
+    } catch (err) {
+      if (state.token) { sessionStorage.removeItem(TOKEN_KEY); state.token = ""; }
+      show($("loginMsg"), err.message || "登录失败", "error");
+    } finally { $("loginBtn").disabled = false; }
+  });
+  $("btnLocal").addEventListener("click", function () { switchTo("LOCAL"); });
+  $("btnApi").addEventListener("click", function () { switchTo("API"); });
+  $("logoutBtn").addEventListener("click", logout);
+  if (state.token) {
+    loadSettings().catch(function () { logout(); });
+  }
+})();
+</script>
+</body>
+</html>

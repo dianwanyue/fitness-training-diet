@@ -3,12 +3,24 @@ package com.g13.ftdms.service.ai;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** 从同一份 DS15 快照确定性地渲染事实；第五段只使用预审过的模板。 */
+/** 从同一份 DS15 快照确定性地渲染事实；第五段只使用预审过的建议与推荐模板。 */
 public final class AiReportContent {
     private AiReportContent() {
     }
 
+    public static String render(AiSummary summary, AiContentGuard.Selection selection) {
+        return render(summary, selection.suggestion(), selection.video(), selection.diet(), selection.plan());
+    }
+
     public static String render(AiSummary summary, AiContentGuard.Suggestion suggestion) {
+        return render(summary, new AiContentGuard.Selection(suggestion,
+                AiContentGuard.VideoAdvice.VIDEO_STRENGTH_FORM, AiContentGuard.DietAdvice.DIET_PORTION_REGULAR,
+                AiContentGuard.PlanAdvice.PLAN_RECOVERY_CONSISTENCY));
+    }
+
+    public static String render(AiSummary summary, AiContentGuard.Suggestion suggestion,
+                                AiContentGuard.VideoAdvice video, AiContentGuard.DietAdvice diet,
+                                AiContentGuard.PlanAdvice plan) {
         AiSummary.Training training = summary.training();
         String completion = training.completionRate() == null ? "完成率暂无（无未取消计划）"
                 : "完成率 " + number(training.completionRate().movePointRight(2)) + "%（已完成计划数 ÷ 未取消计划数）";
@@ -20,7 +32,10 @@ public final class AiReportContent {
                                 completion, training.workoutCount(), training.extraWorkoutCount()),
                 "【营养摄入】" + intake(summary),
                 "【体重趋势】" + weight(summary),
-                "【可采取的调整】" + suggestion.text());
+                "【可采取的调整】" + suggestion.text()
+                        + "\n健身视频推荐：" + video.title() + "——" + video.text()
+                        + "\n饮食推荐：" + diet.text()
+                        + "\n健身计划推荐：" + plan.text());
     }
 
     private static String intake(AiSummary summary) {

@@ -1,8 +1,8 @@
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, reactive, computed, watch } from "vue";
 import { useData } from "../lib/useData.js";
 import { today, nutrition, totals, isBusinessDate } from "../lib/domain.js";
-const { data, busy, mode, foods, loadRange, saveDiet, deleteDiet } = useData();
+const { data, busy, foods, loadRange, saveDiet, deleteDiet, createCustomFood, updateCustomFood, deleteCustomFood } = useData();
 const loading = ref(false);
 let loadVersion = 0;
 const date = ref(today()),
@@ -14,6 +14,8 @@ const message = ref(""),
   error = ref(""),
   editing = ref(null),
   deleting = ref(null);
+const customDeleting = ref(null), customBusy = ref(false), customError = ref(""), showCustomForm = ref(false), customEditingId = ref(null);
+const customForm = reactive({ name: "", brand: "", kcal: 100, protein: 10, carbs: 10, fat: 3, state: "熟", source: "" });
 const meals = ["早餐", "午餐", "晚餐", "加餐"];
 const matches = computed(() =>
   foods.value.filter((x) => x.name.includes(query.value.trim())),
@@ -23,6 +25,7 @@ watch(matches, (list) => {
     foodId.value = list[0]?.id || "";
 });
 const selected = computed(() => foods.value.find((x) => x.id === foodId.value));
+const isCustomSelected = computed(() => selected.value && selected.value.isPublic === false);
 const records = computed(() =>
   data.value.diet.filter((x) => x.date === date.value && x.meal === meal.value),
 );
@@ -49,6 +52,71 @@ function reset() {
   editing.value = null;
   grams.value = 100;
   error.value = "";
+}
+function openCustomCreate() {
+  customEditingId.value = null;
+  Object.assign(customForm, { name: "", brand: "", kcal: 100, protein: 10, carbs: 10, fat: 3, state: "熟", source: "" });
+  customError.value = "";
+  showCustomForm.value = true;
+}
+function openCustomEdit(food) {
+  customEditingId.value = food.id;
+  Object.assign(customForm, {
+    name: food.name, brand: food.brand || "", kcal: food.kcal, protein: food.protein,
+    carbs: food.carbs, fat: food.fat, state: food.state, source: food.source,
+  });
+  customError.value = "";
+  showCustomForm.value = true;
+}
+function closeCustomForm() {
+  showCustomForm.value = false;
+  customEditingId.value = null;
+  customError.value = "";
+}
+function validCustom() {
+  const text = customForm.name.trim(), source = customForm.source.trim();
+  const nums = ["kcal", "protein", "carbs", "fat"].map((key) => Number(customForm[key]));
+  if (!text || !source) return "请填写食物名称与数据来源（如包装标签或自测记录）";
+  if (nums.some((value) => !Number.isFinite(value) || value < 0)) return "营养值须为不小于 0 的数字";
+  if (nums[0] > 900) return "每 100 g 能量不能超过 900 kcal";
+  if (nums.slice(1).some((value) => value > 100)) return "每 100 g 蛋白质、碳水、脂肪不能超过 100 g";
+  return "";
+}
+async function saveCustom() {
+  if (customBusy.value || busy.value) return;
+  customError.value = validCustom();
+  if (customError.value) return;
+  customBusy.value = true;
+  try {
+    const payload = {
+      name: customForm.name.trim(), brand: customForm.brand.trim(), kcal: Number(customForm.kcal),
+      protein: Number(customForm.protein), carbs: Number(customForm.carbs), fat: Number(customForm.fat),
+      state: customForm.state, source: customForm.source.trim(),
+    };
+    const saved = customEditingId.value
+      ? await updateCustomFood(customEditingId.value, payload)
+      : await createCustomFood(payload);
+    query.value = saved.name;
+    foodId.value = saved.id;
+    message.value = customEditingId.value ? "自定义食物已更新" : "自定义食物已保存，可直接选择并添加到餐次";
+    closeCustomForm();
+  } catch (e) { customError.value = e.message || "自定义食物保存失败"; }
+  finally { customBusy.value = false; }
+}
+async function removeCustom(food) {
+  if (customBusy.value || busy.value) return;
+  customBusy.value = true;
+  customError.value = "";
+  try {
+    await deleteCustomFood(food.id);
+    if (String(foodId.value) === String(food.id)) {
+      foodId.value = matches.value[0]?.id || "";
+    }
+    if (String(customEditingId.value) === String(food.id)) closeCustomForm();
+    customDeleting.value = null;
+    message.value = "自定义食物已删除，历史饮食记录保留原营养快照";
+  } catch (e) { customError.value = e.message || "删除失败，请稍后重试"; }
+  finally { customBusy.value = false; }
 }
 function edit(record) {
   editing.value = JSON.parse(JSON.stringify(record));
@@ -159,29 +227,59 @@ watch(date, async (value) => {
       {{ m }}
     </button>
   </div>
-  <p class="caption">{{ mode === "demo" ? "本地演示食物与记录，不会发送到后端。" : "真实服务记录；营养快照由服务端计算。" }}</p>
+  <p class="caption">营养快照由服务端按录入时的食物数据计算；缺失日期不补零。</p>
   <p v-if="loading" role="status">正在加载当日饮食…</p>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
   <p v-if="message" class="success" role="status">{{ message }}</p>
   <div class="grid-2">
     <section class="card">
-      <h2>{{ editing ? "修改摄入克重" : "添加一份食物" }}</h2>
+      <div class="section-heading">
+        <h2>{{ editing ? "修改摄入克重" : "添加一份食物" }}</h2>
+        <button v-if="!editing" class="button ghost small" type="button" @click="openCustomCreate">＋ 自定义食物</button>
+      </div>
+      <div v-if="!editing && isCustomSelected" class="custom-tools">
+        <span class="badge warm">我的自定义食物</span>
+        <button class="button ghost small" type="button" @click="openCustomEdit(selected)">编辑</button>
+        <button v-if="customDeleting === selected.id" class="button danger small" type="button" :disabled="customBusy" @click="removeCustom(selected)">确认删除</button>
+        <button v-else class="button ghost small" type="button" @click="customDeleting = selected.id">删除</button>
+        <button v-if="customDeleting === selected.id" class="button ghost small" type="button" @click="customDeleting = null">取消</button>
+      </div>
+      <p v-if="customError && !showCustomForm" class="error" role="alert">{{ customError }}</p>
+      <form v-if="showCustomForm" class="stack custom-form" @submit.prevent="saveCustom">
+        <h3>{{ customEditingId ? "编辑自定义食物" : "新增自定义食物" }}</h3>
+        <p class="caption">填写每 100 g 营养值并注明来源；保存后仅本人可见、可用于饮食记录。</p>
+        <div class="form-grid">
+          <label class="field">名称<input v-model="customForm.name" type="text" maxlength="100" required placeholder="如：自制番茄鸡胸" /></label>
+          <label class="field">品牌或规格（可选）<input v-model="customForm.brand" type="text" maxlength="100" placeholder="如：自制 / 某品牌" /></label>
+          <label class="field">每 100 g 能量（kcal）<input v-model.number="customForm.kcal" type="number" min="0" max="900" step="0.1" required /></label>
+          <label class="field">每 100 g 蛋白质（g）<input v-model.number="customForm.protein" type="number" min="0" max="100" step="0.1" required /></label>
+          <label class="field">每 100 g 碳水（g）<input v-model.number="customForm.carbs" type="number" min="0" max="100" step="0.1" required /></label>
+          <label class="field">每 100 g 脂肪（g）<input v-model.number="customForm.fat" type="number" min="0" max="100" step="0.1" required /></label>
+          <label class="field">生熟状态<select v-model="customForm.state"><option>生</option><option>熟</option><option>品牌食品</option></select></label>
+          <label class="field">数据来源<input v-model="customForm.source" type="text" maxlength="255" required placeholder="如：包装营养成分表 / 自测记录" /></label>
+        </div>
+        <p v-if="customError" class="error" role="alert">{{ customError }}</p>
+        <div class="actions">
+          <button class="button" type="submit" :disabled="customBusy || busy">{{ customBusy ? "保存中…" : "保存自定义食物" }}</button>
+          <button class="button ghost" type="button" :disabled="customBusy" @click="closeCustomForm">取消</button>
+        </div>
+      </form>
       <form class="stack" @submit.prevent="save">
         <template v-if="!editing"
           ><label class="field"
-            >{{ mode === "demo" ? "搜索演示食物" : "搜索食物" }}<input
+            >搜索食物<input
               v-model="query"
               type="search"
               placeholder="如：米饭、鸡胸肉" /></label
           ><label class="field"
             >选择食物<select v-model="foodId" required>
               <option v-for="f in matches" :key="f.id" :value="f.id">
-                {{ f.name }} · {{ f.state }}
+                {{ f.name }} · {{ f.state }}{{ f.isPublic === false ? "（自定义）" : "" }}
               </option>
             </select></label
           >
           <p v-if="!matches.length" class="empty">
-            没有找到食物，请尝试其他关键词。
+            没有找到食物，请尝试其他关键词，或点击「＋ 自定义食物」添加。
           </p></template
         >
         <div v-if="selected || editing" class="food-info">
@@ -271,7 +369,7 @@ watch(date, async (value) => {
         </div>
       </article>
       <p class="caption rule">
-        保存的是录入时的营养快照。食物数据均为模拟示例，请勿用于真实营养决策。
+        保存的是录入时的营养快照；食物营养值以来源标注为准，个人自定义食物仅本人可见。
       </p>
     </section>
   </div>
@@ -315,6 +413,29 @@ watch(date, async (value) => {
 .daily-totals .number {
   white-space: nowrap;
   font-size: 22px;
+}
+.custom-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.custom-form {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: #fbfdfc;
+}
+.custom-form h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.button.small {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
 }
 @media (max-width: 700px) {
   .daily-totals {

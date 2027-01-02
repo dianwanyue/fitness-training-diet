@@ -1,22 +1,17 @@
 import { computed, onScopeDispose, ref, watch } from "vue";
-import { CONSENT_SCOPE, buildDemoReport } from "./ai.js";
-import { today } from "./domain.js";
+import { CONSENT_SCOPE } from "./ai.js";
 
 export function useAiViewState(store, { confirmDelete = (message) => globalThis.confirm(message) } = {}) {
-  const { data, mode, user, aiPendingPeriod, aiConsent, grantAiConsent, revokeAiConsent,
-    generateAiReport, listAiReports, getAiReport, deleteAiReport, aiSettings: fetchAiSettings, switchAiMode } = store;
+  const { user, aiPendingPeriod, aiConsent, grantAiConsent, revokeAiConsent,
+    generateAiReport, listAiReports, getAiReport, deleteAiReport } = store;
   const consent = ref(null), report = ref(null), history = ref(null), period = ref(7), page = ref(1);
   const consentBusy = ref(false), historyBusy = ref(false), detailBusy = ref(false), deleteBusy = ref(false);
-  const settingsBusy = ref(false), aiSettings = ref(null);
   const submittingPeriod = ref(null), needsHistoryCheck = ref(false);
   const error = ref(""), message = ref("");
-  const isDemo = computed(() => mode.value === "demo");
-  const canSwitchMode = computed(() => user.value?.role === "ADMIN");
-  const activeMode = computed(() => aiSettings.value?.mode || "");
   const generatingPeriod = aiPendingPeriod;
   const generating = computed(() => submittingPeriod.value != null || generatingPeriod.value != null);
-  const canGenerate = computed(() => !generating.value && (isDemo.value ||
-    (consent.value?.granted === true && !consentBusy.value && !needsHistoryCheck.value)));
+  const canGenerate = computed(() => !generating.value &&
+    consent.value?.granted === true && !consentBusy.value && !needsHistoryCheck.value);
   const pageSize = 7;
   const pages = computed(() => Math.max(1, Math.ceil((history.value?.total ?? 0) / pageSize)));
   let active = true, resultRevision = 0, historyRevision = 0, historyTarget = 1;
@@ -32,7 +27,7 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
   }
 
   async function loadConsent() {
-    if (isDemo.value || consentBusy.value) return;
+    if (consentBusy.value) return;
     consentBusy.value = true;
     try {
       const result = await aiConsent();
@@ -42,7 +37,7 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
   }
 
   async function loadHistory(next = historyTarget, { confirmSaved = false } = {}) {
-    if (!active || isDemo.value || !user.value) return;
+    if (!active || !user.value) return;
     historyTarget = next;
     const revision = ++historyRevision;
     historyBusy.value = true;
@@ -62,7 +57,7 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
   }
 
   async function changeConsent(grant) {
-    if (consentBusy.value || isDemo.value) return;
+    if (consentBusy.value) return;
     clearFeedback();
     consentBusy.value = true;
     try {
@@ -75,39 +70,12 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
     finally { consentBusy.value = false; }
   }
 
-  async function loadSettings() {
-    if (isDemo.value || !fetchAiSettings) return;
-    try {
-      const result = await fetchAiSettings();
-      if (active) aiSettings.value = result;
-    } catch (cause) { fail(cause); }
-  }
-
-  async function switchMode(next) {
-    if (settingsBusy.value || isDemo.value || !switchAiMode) return;
-    clearFeedback();
-    settingsBusy.value = true;
-    try {
-      const updated = await switchAiMode(next);
-      if (!active) return;
-      aiSettings.value = updated;
-      message.value = updated?.mode === "API"
-        ? "已热切换到阿里云 API 模式，立即生效，无需重启后端。"
-        : "已热切换到本地模型模式，立即生效，无需重启后端。";
-    } catch (cause) { fail(cause); }
-    finally { settingsBusy.value = false; }
-  }
-
   async function generate() {
     if (!canGenerate.value) return;
     clearFeedback();
     const submitted = period.value, selection = ++resultRevision;
-    if (isDemo.value) {
-      report.value = buildDemoReport(data.value, submitted, today());
-      return;
-    }
     const account = user.value?.username;
-    const isCurrent = () => active && account != null && user.value?.username === account && !isDemo.value;
+    const isCurrent = () => active && account != null && user.value?.username === account;
     submittingPeriod.value = submitted;
     try {
       let created;
@@ -181,11 +149,10 @@ export function useAiViewState(store, { confirmDelete = (message) => globalThis.
     if (previous != null && next == null && submittingPeriod.value == null) void loadHistory();
   });
 
-  return { consent, report, history, period, page, pages, isDemo, error, message, consentBusy,
+  return { consent, report, history, period, page, pages, error, message, consentBusy,
     generatingPeriod, generating, canGenerate, historyBusy, detailBusy, deleteBusy, needsHistoryCheck,
-    aiSettings, settingsBusy, canSwitchMode, activeMode, switchMode,
     selectPeriod, generate, open, remove, grant: () => changeConsent(true), revoke: () => changeConsent(false),
-    initialize: () => Promise.all([loadConsent(), loadHistory(1), loadSettings()]),
+    initialize: () => Promise.all([loadConsent(), loadHistory(1)]),
     refreshHistory() {
       if (!historyBusy.value) return loadHistory(needsHistoryCheck.value ? 1 : historyTarget, { confirmSaved: true });
     },

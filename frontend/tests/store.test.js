@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { createDataStore } from "../src/lib/useData.js";
-import { createRepository } from "../src/lib/repository.js";
 import { apiError } from "../src/lib/http.js";
 import { today, dateRange } from "../src/lib/domain.js";
 
@@ -42,8 +41,19 @@ function makeRemote() {
     async load() {
       calls.push(["load", server.current]);
       return { user: { id: server.current, username: server.current, role: "USER" }, data: clone(currentData()),
-        foods: [{ id: "server-food", name: "server food" }], exercises: [{ id: "server-exercise", name: "server exercise" }] };
+        foods: [{ id: "server-food", name: "server food" }], exercises: [{ id: "server-exercise", name: "server exercise" }],
+        fitnessPresets: [{ goal: "MUSCLE_GAIN", label: "增肌" }] };
     },
+    async saveCustomFood(value) {
+      calls.push(["saveCustomFood", clone(value)]);
+      return { id: "custom-1", ...value, isPublic: false };
+    },
+    async updateCustomFood(id, value) {
+      calls.push(["updateCustomFood", id, clone(value)]);
+      return { id, ...value, isPublic: false };
+    },
+    async deleteCustomFood(id) { calls.push(["deleteCustomFood", id]); },
+    async saveFitnessGoal(goal) { calls.push(["saveFitnessGoal", goal]); currentData().profile.fitnessGoal = goal; return { goal }; },
     async loadRange(from, to) {
       calls.push(["loadRange", from, to]);
       const data = currentData();
@@ -80,12 +90,10 @@ function makeRemote() {
   return { server, remote, calls };
 }
 async function fixture() {
-  const context = makeRemote(), modeStorage = new MemoryStorage();
-  const localStorage = new MemoryStorage();
-  const state = createDataStore({ remoteRepository: context.remote, modeStorage,
-    localRepository: createRepository(localStorage) });
+  const context = makeRemote(), localStorage = new MemoryStorage();
+  const state = createDataStore({ remoteRepository: context.remote });
   await state.refresh();
-  return { ...context, state, modeStorage, localStorage };
+  return { ...context, state, localStorage };
 }
 
 test("store defaults to remote and publishes authenticated server catalogs and profile", async () => {
@@ -108,7 +116,7 @@ test("saveBody waits for authoritative server reread before publishing records",
   assert.equal(state.busy.value, false);
 });
 
-test("rejected remote writes keep published state and never save to demo storage", async () => {
+test("rejected remote writes keep published state and never touch local storage", async () => {
   const { state, remote, calls, localStorage } = await fixture();
   const before = state.data.value;
   remote.saveBody = async () => { throw apiError("拒绝写入", { status: 403 }); };
@@ -116,7 +124,6 @@ test("rejected remote writes keep published state and never save to demo storage
   await assert.rejects(state.saveBody({ date: today(), weight: 80 }), /拒绝写入/);
   assert.equal(state.data.value, before);
   assert.equal(state.data.value.body.length, 0);
-  assert.equal(state.mode.value, "remote");
   assert.equal(calls.length, count);
   assert.equal(localStorage.entries.size, 0);
   assert.equal(state.busy.value, false);
@@ -161,7 +168,7 @@ test("getStats returns server results without rebuilding metrics from locally lo
   assert.equal(calls.at(-1)[0], "getStats");
 });
 
-test("401 clears private records and catalogs and does not switch to demo", async () => {
+test("401 clears private records and catalogs", async () => {
   const { state, remote, server } = await fixture();
   remote.loadRange = async () => { throw apiError("登录过期", { status: 401, code: 1002 }); };
   await assert.rejects(state.loadRange(today(), today()), /登录过期/);
@@ -169,7 +176,7 @@ test("401 clears private records and catalogs and does not switch to demo", asyn
   assert.equal(state.data.value, null);
   assert.deepEqual(state.foods.value, []);
   assert.deepEqual(state.exercises.value, []);
-  assert.equal(state.mode.value, "remote");
+  assert.deepEqual(state.fitnessPresets.value, []);
   assert.equal(server.current, null);
   assert.equal(state.loading.value, false);
 });
@@ -182,37 +189,29 @@ test("HTTP-200 unauthorized business codes also clear the store", async () => {
   assert.equal(state.user.value, null);
 });
 
-test("stats transport failures remain errors rather than falling back to local summaries", async () => {
+test("stats transport failures remain errors without inventing local summaries", async () => {
   const { state, remote, localStorage } = await fixture();
   remote.getStats = async () => { throw new Error("offline stats"); };
   await assert.rejects(state.getStats(today(), today()), /offline stats/);
-  assert.equal(state.mode.value, "remote");
   assert.equal(state.user.value.username, "alice");
   assert.equal(localStorage.entries.size, 0);
 });
 
-test("legacy commit is blocked in remote mode before the mutator can run", async () => {
-  const { state } = await fixture();
-  let invoked = false;
-  await assert.rejects(state.commit(() => { invoked = true; }), /真实模式/);
-  assert.equal(invoked, false);
-  assert.equal(state.busy.value, false);
-});
-
-test("explicit demo mode is isolated from server records and remote requests", async () => {
+test("custom foods and fitness goal update the store after server confirmation", async () => {
   const { state, calls, server } = await fixture();
-  await state.setMode("demo");
-  const count = calls.length;
-  await state.login("demo", "demo1234");
-  await state.saveBody({ date: today(), weight: 81 });
-  assert.equal(state.mode.value, "demo");
-  assert.equal(calls.length, count);
-  assert.equal(state.data.value.body.find((entry) => entry.date === today()).weight, 81);
-  assert.deepEqual(server.accounts.get("alice").body, []);
-  await state.setMode("remote");
-  await state.login("alice", "password-not-used-by-fake");
-  assert.deepEqual(state.data.value.body, []);
-  assert.equal(state.foods.value[0].id, "server-food");
+  const saved = await state.createCustomFood({ name: "自制鸡胸", kcal: 150, protein: 20, carbs: 6, fat: 5, state: "熟", source: "自测" });
+  assert.equal(saved.id, "custom-1");
+  assert.ok(state.foods.value.some((food) => food.id === "custom-1" && food.isPublic === false));
+  await state.updateCustomFood("custom-1", { name: "自制鸡胸2", kcal: 140, protein: 21, carbs: 5, fat: 4, state: "熟", source: "自测" });
+  assert.equal(state.foods.value.find((food) => food.id === "custom-1").name, "自制鸡胸2");
+  await state.deleteCustomFood("custom-1");
+  assert.equal(state.foods.value.some((food) => food.id === "custom-1"), false);
+  await state.saveFitnessGoal("MUSCLE_GAIN");
+  assert.equal(state.data.value.profile.fitnessGoal, "MUSCLE_GAIN");
+  assert.equal(state.user.value.username, "alice");
+  assert.ok(calls.some((entry) => entry[0] === "saveFitnessGoal" && entry[1] === "MUSCLE_GAIN"));
+  assert.equal(state.busy.value, false);
+  assert.equal(server.current, "alice");
 });
 
 test("an old loadRange cannot merge private records after logout and a new login", async () => {

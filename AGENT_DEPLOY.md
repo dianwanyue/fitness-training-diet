@@ -22,9 +22,10 @@
 
 | 常量 | 值 |
 | --- | --- |
-| 后端 jar | `backend/target/ftdms-backend-1.0.0.jar`（约 56 MB，git 未跟踪，新克隆需构建或另行拷贝） |
+| 后端 jar | `backend/target/ftdms-backend-1.0.0.jar`（约 53 MB，git 未跟踪，新克隆需构建或另行拷贝） |
 | 后端端口 | `8080`（`0.0.0.0`，`SERVER_PORT` 可改，但共享隧道时不要改） |
 | 健康探针 | `GET http://127.0.0.1:8080/api/v1/users/me` → 期望 **HTTP 401**，JSON `code=1002` |
+| 接口规模 | 8 族 45 个（G1–G9，含 G8/G9 模型服务设置与热切换） |
 | API 前缀 | `/api/v1`；统一响应 `{code,message,data,timestamp,traceId}`；业务错误常返回 HTTP 200，**必须检查 `code`** |
 | 数据库 | MySQL 8.4（脚本兼容 5.7+）；库 `fitness_db`；脚本 `backend/src/main/resources/db/schema.sql`、`data.sql` |
 | 默认开发凭据 | `fitness_app` / `fitness_app_pwd`（**仅本机开发；部署必须改**） |
@@ -102,7 +103,7 @@ ls -l backend/target/ftdms-backend-1.0.0.jar 2>/dev/null || echo "JAR_MISSING"
 ```bash
 cd backend
 mvn -q -DskipTests package        # 产物 backend/target/ftdms-backend-1.0.0.jar
-# 想跑回归测试：mvn test（后端 55 项）
+# 想跑回归测试：mvn test（后端 60 项，12 个测试类）
 cd ..
 ```
 
@@ -111,7 +112,7 @@ cd ..
   - Linux：`cloudflared` 二进制放入 `PATH`（`cloudflared --version` 可用）。
   - 版本无需严格一致，能 `tunnel run --token` 即可。
 
-**失败处理**：`mvn` 无法联网 → 换可用镜像/离线仓库；无法构建且无 jar → 让委托人提供 `ftdms-backend-1.0.0.jar`（约 56 MB）。
+**失败处理**：`mvn` 无法联网 → 换可用镜像/离线仓库；无法构建且无 jar → 让委托人提供 `ftdms-backend-1.0.0.jar`（约 53 MB）。
 
 ---
 
@@ -412,8 +413,9 @@ curl -s http://127.0.0.1:11434/api/tags | grep -o 'qwen3:4b-instruct-2507-q4_K_M
 | 6 | CORS 允许 WebView | 带 `Origin: http://localhost` 的请求/预检响应含 `Access-Control-Allow-Origin: http://localhost` |
 | 7 | （共享隧道）连接器在线 | 日志含 `Registered tunnel connection` ≥ 4 条 |
 | 8 | （共享隧道）公网可达 | `https://api.yikang666.top/api/v1/users/me` → 401 + CORS 头；手机浏览器同样返回 JSON |
-| 9 | AI（可选） | Ollama `/api/tags` 含模型；有 ≥3 天数据时生成报告 `SUCCESS`；无 Ollama 时 `DEGRADED` 且 `code=0` |
+| 9 | AI（可选，本地模式） | Ollama `/api/tags` 含模型；有 ≥3 天数据时生成报告 `SUCCESS`；无 Ollama 时 `DEGRADED` 且 `code=0` |
 | 10 | 安全 | `JWT_SECRET` 非默认值；DB 非默认强密码；3306/8080/11434 未暴露公网；token 仅存在于 600 权限文件 |
+| 11 | AI 设置与热切换 | `GET /api/v1/ai/settings` 登录可读、响应不含密钥；普通用户 `PUT` → 403/1003；配置 `AI_API_KEY` 后管理员 `PUT {"mode":"api"}` 成功，下一次 G4 报告按 API 模式记录模型信息；未配置密钥时切 API → 1001 |
 
 ---
 

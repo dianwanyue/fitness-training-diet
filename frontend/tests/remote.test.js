@@ -70,7 +70,7 @@ test("Axios adapter propagates business errors and readable offline errors witho
   client.defaults.adapter = async (config) => ({ config, status: 200, headers: {}, data: { code: 1002, message: "令牌失效", data: null } });
   await assert.rejects(client.get("/test"), (error) => error.code === 1002 && error.status === 200);
   client.defaults.adapter = async () => { throw Object.assign(new Error("offline"), { code: "ERR_NETWORK" }); };
-  await assert.rejects(client.get("/test"), /未切换为演示数据/);
+  await assert.rejects(client.get("/test"), /无法连接后端服务/);
 });
 
 test("remote login stores a session without password and supplies bearer token on subsequent requests", async () => {
@@ -101,7 +101,8 @@ test("expired and corrupt sessions are cleared before any authenticated request"
 test("catalog loading paginates, fetches food and plan details, and normalizes DTOs", async () => {
   const { repository, calls } = fixture((config) => {
     const { url, params } = config;
-    if (url === "/users/me") return { id: 1, username: "alice", nickname: "训练者", heightCm: "175.50", birthDate: "2000-01-01", role: "USER" };
+    if (url === "/users/me") return { id: 1, username: "alice", nickname: "训练者", heightCm: "175.50", birthDate: "2000-01-01", role: "USER", fitnessGoal: "MUSCLE_GAIN", fitnessGoalLabel: "增肌", presetPlanTitle: "增肌入门 · 全身力量三天计划" };
+    if (url === "/fitness-goals/presets") return [{ goal: "MUSCLE_GAIN", label: "增肌" }, { goal: "FAT_LOSS", label: "减脂减重" }];
     if (url === "/goals/history") return [goal];
     if (url === "/goals/current") return goal;
     if (url === "/exercises") return { total: 2, list: [{ id: params.page, name: `动作${params.page}`, muscleGroup: "腿" }] };
@@ -117,7 +118,9 @@ test("catalog loading paginates, fetches food and plan details, and normalizes D
   });
   const result = await repository.load();
   assert.equal(result.user.username, "alice");
-  assert.deepEqual(result.data.profile, { nickname: "训练者", height: 175.5, birthday: "2000-01-01", gender: undefined });
+  assert.deepEqual(result.data.profile, { nickname: "训练者", height: 175.5, birthday: "2000-01-01", gender: undefined,
+    fitnessGoal: "MUSCLE_GAIN", fitnessGoalLabel: "增肌", presetPlanTitle: "增肌入门 · 全身力量三天计划" });
+  assert.equal(result.fitnessPresets.length, 2);
   assert.equal(result.data.goals.length, 1);
   assert.equal(result.data.goals[0].carbs, null);
   assert.equal(result.foods.length, 2);
@@ -281,3 +284,52 @@ for (const outcome of ["success", "unauthorized"]) {
     assert.ok(calls.slice(2).every((call) => call.headers.Authorization === "Bearer token-B"));
   });
 }
+
+test("custom food payload maps Chinese state to API code and normalizes isPublic", async () => {
+  const { repository, calls } = fixture(({ url, method }) => {
+    if (method === "POST" && url === "/foods") return { id: 88, name: "自制鸡胸", brand: "自制", state: "COOKED",
+      source: "自测", kcalPer100g: "150", proteinPer100g: "20", carbPer100g: "6", fatPer100g: "5", isPublic: 0 };
+    if (method === "PUT" && url === "/foods/88") return { id: 88, name: "自制鸡胸2", brand: "自制", state: "COOKED",
+      source: "自测", kcalPer100g: "140", proteinPer100g: "21", carbPer100g: "5", fatPer100g: "4", isPublic: 0 };
+    if (method === "DELETE" && url === "/foods/88") return null;
+    if (method === "PUT" && url === "/users/me/fitness-goal") return { goal: "FAT_LOSS", label: "减脂减重",
+      presetKey: "FAT_LOSS", planTitle: "减脂入门 · 力量 + 有氧三天计划", createdPlans: [] };
+    throw new Error(`Unexpected request ${method} ${url}`);
+  });
+  const created = await repository.saveCustomFood({ name: "自制鸡胸", brand: "自制", kcal: 150, protein: 20,
+    carbs: 6, fat: 5, state: "熟", source: "自测" });
+  assert.equal(created.id, "88");
+  assert.equal(created.isPublic, false);
+  assert.equal(created.state, "熟");
+  assert.deepEqual(calls[0].data, { name: "自制鸡胸", brand: "自制", kcalPer100g: 150,
+    proteinPer100g: 20, carbPer100g: 6, fatPer100g: 5, state: "COOKED", source: "自测" });
+  const updated = await repository.updateCustomFood("88", { name: "自制鸡胸2", brand: "自制", kcal: 140, protein: 21,
+    carbs: 5, fat: 4, state: "熟", source: "自测" });
+  assert.equal(updated.name, "自制鸡胸2");
+  assert.equal(updated.isPublic, false);
+  await repository.deleteCustomFood("88");
+  assert.equal(calls[2].method, "DELETE");
+  assert.equal(calls[2].url, "/foods/88");
+  const goal = await repository.saveFitnessGoal("FAT_LOSS");
+  assert.equal(goal.goal, "FAT_LOSS");
+  assert.deepEqual(calls[3].data, { goal: "FAT_LOSS" });
+  assert.equal(calls[3].url, "/users/me/fitness-goal");
+});
+
+test("food list items default to public when isPublic is omitted", async () => {
+  const { repository } = fixture(({ url }) => {
+    if (url === "/users/me") return { id: 1, username: "alice", role: "USER" };
+    if (url === "/goals/history") return [];
+    if (url === "/goals/current") return null;
+    if (url === "/exercises") return { total: 0, list: [] };
+    if (url === "/foods") return { total: 1, list: [{ id: 1, name: "米饭" }] };
+    if (url === "/foods/1") return { id: 1, name: "米饭", state: "COOKED", source: "资料库", kcalPer100g: "116" };
+    if (url === "/fitness-goals/presets") return [];
+    if (url === "/plans" || url === "/workouts") return [];
+    if (url === "/body-records") return { list: [] };
+    if (url === "/diets/summary") return { meals: {}, kcal: 0, proteinG: 0, carbG: 0, fatG: 0 };
+    throw new Error(`Unexpected request ${url}`);
+  });
+  const result = await repository.load();
+  assert.equal(result.foods[0].isPublic, true);
+});

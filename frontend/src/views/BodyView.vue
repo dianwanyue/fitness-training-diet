@@ -3,7 +3,7 @@ import { ref, computed, watch } from "vue";
 import { useData } from "../lib/useData.js";
 import { today, dateRange, isBusinessDate } from "../lib/domain.js";
 import TrendChart from "../components/TrendChart.vue";
-const { data, busy, mode, loadRange, getStats, saveBody, deleteBody } = useData();
+const { data, busy, loadRange, getStats, saveBody, deleteBody } = useData();
 const loading = ref(false);
 const summary = ref(null);
 let loadVersion = 0;
@@ -80,7 +80,7 @@ watch(date, async (value) => {
     </div>
     <RouterLink to="/stats" class="button secondary">查看统计 ↗</RouterLink>
   </div>
-  <p class="caption">{{ mode === "demo" ? "本地演示记录与统计。" : "真实服务记录与统计。" }}缺失日期不补零。</p>
+  <p class="caption">体重记录与统计来自服务端，缺失日期不补零。</p>
   <p v-if="loading" role="status">正在加载体重记录…</p>
   <div class="grid-2">
     <section class="card">

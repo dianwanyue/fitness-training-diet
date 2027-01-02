@@ -4,9 +4,10 @@ import { useRouter } from "vue-router";
 import { useData } from "../lib/useData.js";
 import { today, isBusinessDate } from "../lib/domain.js";
 import { getBaseUrl } from "../lib/http.js";
-const { data, user, busy, mode, saveProfile: persistProfile, saveGoal: persistGoal, logout } = useData(),
+const { data, user, busy, fitnessPresets, saveProfile: persistProfile, saveGoal: persistGoal, saveFitnessGoal, logout } = useData(),
   router = useRouter(),
   serverBase = getBaseUrl();
+const goalSaving = ref(false), goalFeedback = ref(""), goalError = ref("");
 const profile = reactive({ ...data.value.profile }),
   goal = reactive({
     effectiveDate: today(),
@@ -62,6 +63,17 @@ async function saveGoal() {
     error.value = e.message;
   }
 }
+async function changeGoal(goal) {
+  if (goalSaving.value || data.value.profile.fitnessGoal === goal) return;
+  goalError.value = ""; goalFeedback.value = "";
+  goalSaving.value = true;
+  try {
+    await saveFitnessGoal(goal);
+    goalFeedback.value = `健身目标已更新为「${data.value.profile.fitnessGoalLabel}」，已绑定「${data.value.profile.presetPlanTitle}」训练计划。`;
+  } catch (e) {
+    goalError.value = e.message || "目标保存失败，请稍后重试";
+  } finally { goalSaving.value = false; }
+}
 async function exit() {
   try {
     await logout();
@@ -77,7 +89,7 @@ async function exit() {
       <p class="eyebrow">YOUR OWN PACE</p>
       <h1>为自己，设定一个方向。</h1>
       <p class="muted">
-        {{ user.username }} · {{ mode === "demo" ? "本地演示账户，数据仅保存在本机浏览器。" : "真实服务账户，记录由后端保存。" }}
+        {{ user.username }} · 已登录，记录由服务器保存
       </p>
     </div>
     <button class="button secondary" :disabled="busy" @click="exit">
@@ -86,6 +98,24 @@ async function exit() {
   </div>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
   <p v-if="message" class="success" role="status">{{ message }}</p>
+  <section class="card">
+    <div class="section-heading">
+      <h2>健身目标与配套训练计划</h2>
+      <span class="badge">{{ data.profile.fitnessGoalLabel || "未选择" }}</span>
+    </div>
+    <p class="muted">
+      当前目标：<b>{{ data.profile.fitnessGoalLabel || "尚未选择" }}</b>
+      <span v-if="data.profile.presetPlanTitle"> · 已绑定计划：{{ data.profile.presetPlanTitle }}</span>
+    </p>
+    <p class="caption">更换目标后，系统会按新目标绑定对应的入门训练计划，并保留已有历史计划与记录。</p>
+    <div class="button-row" role="group" aria-label="健身目标">
+      <button v-for="preset in fitnessPresets" :key="preset.goal" type="button" class="button ghost"
+        :aria-pressed="data.profile.fitnessGoal === preset.goal" :disabled="goalSaving"
+        @click="changeGoal(preset.goal)">{{ preset.label }}</button>
+    </div>
+    <p v-if="goalError" class="error" role="alert">{{ goalError }}</p>
+    <p v-if="goalFeedback" class="success" role="status">{{ goalFeedback }}</p>
+  </section>
   <div class="grid-2">
     <section class="card">
       <h2>个人资料</h2>
@@ -177,7 +207,7 @@ async function exit() {
     </section>
   </div>
   <section class="card">
-    <h2>{{ mode === "demo" ? "目标历史" : "近一年及未来 7 天目标历史" }}</h2>
+    <h2>近一年及未来 7 天目标历史</h2>
     <div v-if="!data.goals.length" class="empty">暂无目标</div>
     <div
       v-for="g in [...data.goals].sort((a, b) =>
@@ -199,14 +229,14 @@ async function exit() {
   <section class="card">
     <h2>隐私与版本说明</h2>
     <p class="muted">
-      {{ mode === "demo" ? "这是本地模拟，不是真实身份认证或安全存储。请勿输入真实口令或敏感健康数据；清除站点数据会删除本机演示账户及记录。" : "当前使用真实后端接口。页面不使用本地演示记录兜底；退出会清除本机会话，但不会删除服务端记录。请在可信设备和 HTTPS 环境使用。" }}
+      当前使用服务端账户与接口。退出会清除本机会话，但不会删除服务端记录；请在可信设备和 HTTPS 环境使用。
     </p>
     <p class="caption">
       当前后端地址：{{ serverBase }}（退出登录后可在登录页修改服务器地址）
     </p>
     <p class="caption">
-      在「AI 分析」页授权后可生成报告，也可随时撤回授权。报告统计由服务端计算，
-      模型可用时只接收选择预设建议所需的统计摘要。
+      在「AI 分析」页授权后可生成报告，也可随时撤回授权。报告统计与正文由服务端生成，
+      模型只接收选择预设建议与推荐所需的统计摘要和基础档案。
     </p>
   </section>
 </template>

@@ -50,6 +50,17 @@ CREATE TABLE IF NOT EXISTS `daily_goal` (
     KEY `idx_goal_date` (`effective_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='每日能量与营养目标表';
 
+-- 1.3 用户健身目标：注册后选择目标并绑定一款入门预设训练计划（每个用户一条）
+CREATE TABLE IF NOT EXISTS `user_fitness_profile` (
+    `user_id`     BIGINT       NOT NULL                COMMENT '所属用户，主键',
+    `goal`        VARCHAR(24)  NOT NULL                COMMENT '健身目标：MUSCLE_GAIN 增肌 / FAT_LOSS 减脂减重 / GENERAL_FITNESS 简单锻炼增强体质',
+    `preset_key`  VARCHAR(64)  NOT NULL                COMMENT '绑定的预设训练计划标识',
+    `bound_at`    DATETIME     NOT NULL                COMMENT '首次绑定时间',
+    `updated_at`  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`user_id`),
+    KEY `idx_fitness_goal` (`goal`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户健身目标与预设计划绑定表';
+
 -- ---------------------------------------------------------------------
 -- 2. 基础数据（动作库 / 食物库）
 -- ---------------------------------------------------------------------

@@ -3,10 +3,8 @@ import assert from "node:assert/strict";
 import { createApi } from "../src/lib/http.js";
 import { createRemoteRepository } from "../src/lib/remoteRepository.js";
 import {
-  DEMO_NOTICE,
   FACTS_NOTICE,
   RECORDED_INTAKE_NOTICE,
-  buildDemoReport,
   formatDateTime,
   parseReportSections,
   reportSections,
@@ -64,7 +62,7 @@ test("历史降级报告只展示统计摘要，忽略旧自由正文", () => {
 test("状态与时间的展示文案不猜测未知值", () => {
   assert.equal(statusLabel("SUCCESS"), "已生成");
   assert.equal(statusLabel("DEGRADED"), "仅统计值");
-  assert.equal(statusLabel("LOCAL"), "本地演示");
+  assert.equal(statusLabel("LOCAL"), "未知状态");
   assert.equal(statusLabel(null), "未知状态");
   assert.equal(statusTone("SUCCESS"), "badge");
   assert.match(statusTone("DEGRADED"), /warm/);
@@ -106,37 +104,6 @@ test("统计值核对表来自摘要，缺项显示破折号", () => {
   assert.equal(oneWeight.find((item) => item.label === "体重变化").value, "—");
   const unchanged = summaryMetrics({ validDays: 3, weight: { validDays: 2, change: 0 } });
   assert.equal(unchanged.find((item) => item.label === "体重变化").value, "0.0");
-});
-
-test("本地演示报告只算统计值，不生成任何分析正文", () => {
-  const data = {
-    plans: [
-      { date: "2026-11-19", status: "completed" },
-      { date: "2026-11-20", status: "cancelled" },
-    ],
-    workouts: [{ date: "2026-11-21", planId: null }],
-    body: [
-      { date: "2026-11-16", weight: 70 },
-      { date: "2026-11-17", weight: 70.5 },
-      { date: "2026-11-18", weight: 71 },
-    ],
-    diet: [],
-  };
-  const report = buildDemoReport(data, 7, "2026-11-22");
-  assert.equal(report.periodStart, "2026-11-16");
-  assert.equal(report.periodEnd, "2026-11-22");
-  assert.equal(report.status, "LOCAL");
-  assert.equal(report.content, "");
-  assert.equal(report.notice, DEMO_NOTICE);
-  // 有效日 = 饮食 ∪ 训练 ∪ 体重 = 16、17、18、21
-  assert.equal(report.validDays, 4);
-  assert.equal(report.summaryJson.training.plannedCount, 2);
-  assert.equal(report.summaryJson.training.cancelledCount, 1);
-  assert.equal(report.summaryJson.training.completionRate, 1);
-  assert.equal(report.summaryJson.training.workoutCount, 1);
-  assert.equal(report.summaryJson.weight.change, 1);
-  const sections = parseReportSections(report.content);
-  assert.deepEqual(sections, []);
 });
 
 test("远端仓储按接口文档调用 G 族：路径、方法、请求体与鉴权头", async () => {
@@ -205,7 +172,7 @@ test("只给 POST /ai/reports 85 秒，Axios 合并后的 G1–G3、G5–G7 和�
 
 test("AI 页面说明把服务端事实、允许的建议和记录摄入与全天总量区分开", () => {
   assert.match(FACTS_NOTICE, /事实段落由服务端按记录统计生成/);
-  assert.match(FACTS_NOTICE, /模型只从预设的非医疗建议中选择/);
+  assert.match(FACTS_NOTICE, /模型只从预设的非医疗建议与推荐中选择/);
   assert.match(RECORDED_INTAKE_NOTICE, /仅按有饮食记录的日期计算/);
   assert.match(RECORDED_INTAKE_NOTICE, /不代表全天实际摄入/);
 });

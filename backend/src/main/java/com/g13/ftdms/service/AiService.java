@@ -37,7 +37,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-/** AI 健身分析服务（G1–G7）。模型只选建议，所有展示事实来自持久化 DS15 快照。 */
+/** AI 健身分析服务（G1–G7）。模型只从预设枚举中选择建议与推荐，所有展示事实来自持久化 DS15 快照。 */
 @Service
 public class AiService {
     private static final Logger log = LoggerFactory.getLogger(AiService.class);
@@ -48,7 +48,7 @@ public class AiService {
     private static final String DEGRADED = "DEGRADED";
     private static final String DEGRADED_NOTICE = "模型服务暂不可用或未返回有效建议，本次仅保留统计值、未生成解释文本；请稍后重试。系统不会编造分析结论。本结果仅供一般健身参考。";
     private static final String LEGACY_NOTICE = "此报告没有可验证的后端正文版本，仅保留统计摘要，不展示原有解释。可在有效授权下重新生成。";
-    private static final String SUCCESS_NOTICE = "正文事实由后端统计摘要生成；模型仅选择一项预设建议。已记录摄入不代表全天实际摄入，本报告仅供一般健身参考，不构成医疗或营养处方。";
+    private static final String SUCCESS_NOTICE = "正文事实由后端统计摘要生成；模型仅从预设建议与推荐中各选择一项。已记录摄入不代表全天实际摄入，本报告仅供一般健身参考，不构成医疗或营养处方。";
 
     private final AiConsentRepository consentRepository;
     private final AiReportRepository reportRepository;
@@ -132,7 +132,7 @@ public class AiService {
                     "分析区间内有效记录少于 " + properties.getMinValidDays() + " 天，暂不生成报告");
         }
         String summaryJson = summaryBuilder.toJson(summary);
-        List<String> allowedIds = AiContentGuard.eligibleIds(summary);
+        AiContentGuard.Allowed allowed = AiContentGuard.allowed(summary);
         assertSameConsent(userId, consentId);
 
         AiReport report = new AiReport();
@@ -146,9 +146,9 @@ public class AiService {
         report.setContent("");
         report.setStatus(DEGRADED);
         try {
-            AiModelClient.Result result = modelClient.selectSuggestion(summaryJson, allowedIds);
-            AiContentGuard.Suggestion suggestion = AiContentGuard.parseSelection(result.content(), allowedIds, objectMapper);
-            report.setContent(AiContentGuard.storageValue(suggestion));
+            AiModelClient.Result result = modelClient.selectSuggestion(summaryJson, allowed);
+            AiContentGuard.Selection selection = AiContentGuard.parseSelection(result.content(), allowed, objectMapper);
+            report.setContent(AiContentGuard.storageValue(selection));
             if (result.mode() != null) {
                 report.setModelName(modelNameFor(result.mode()));
             }
@@ -249,7 +249,7 @@ public class AiService {
                 if (summary != null && report.getPeriodStart().equals(summary.periodStart())
                         && report.getPeriodEnd().equals(summary.periodEnd()) && periodDays(report) == summary.periodDays()
                         && summary.training() != null && summary.intake() != null && summary.weight() != null) {
-                    AiContentGuard.Suggestion selection = AiContentGuard.storedSelection(report.getContent(), summary);
+                    AiContentGuard.Selection selection = AiContentGuard.storedSelection(report.getContent(), summary);
                     if (selection != null) {
                         return new Presentation(SUCCESS, AiReportContent.render(summary, selection), SUCCESS_NOTICE);
                     }

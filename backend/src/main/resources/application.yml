@@ -101,7 +101,7 @@ app:
     max-summary-bytes: 8192
     min-valid-days: 3
     temperature: 0.0
-    num-predict: 64
+    num-predict: 128
     # 云端 API 模式（OpenAI Chat Completions 兼容，默认阿里云百炼 DashScope）；密钥只从服务端环境变量 AI_API_KEY 读取
     api:
       base-url: ${AI_API_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}

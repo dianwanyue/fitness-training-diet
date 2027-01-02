@@ -8,7 +8,7 @@ import {
   dateRange,
   isBusinessDate,
 } from "../lib/domain.js";
-const { data, mode, loadRange, getStats } = useData();
+const { data, loadRange, getStats } = useData();
 const date = ref(today());
 const loading = ref(false), error = ref("");
 const week = ref({ weightAverage: null, weightDays: 0, dietDays: 0 });
@@ -63,7 +63,7 @@ const fmt = (n) => Number(n).toFixed(0);
       >
     </div>
   </div>
-  <p class="caption">{{ mode === "demo" ? "本地演示数据，不会发送到后端。" : "真实服务记录与统计。" }}</p>
+  <p class="caption">记录与统计来自服务端，按业务日期展示。</p>
   <p v-if="loading" role="status">正在加载所选日期…</p>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
   <section class="hero card">

@@ -15,13 +15,9 @@ const created = { id: 10, periodDays: 7, status: "SUCCESS", content: "【数据�
 function fixture(t, overrides = {}) {
   const calls = [];
   const store = {
-    data: ref({}), user: ref({ username: "fixture" }), mode: ref("remote"), aiPendingPeriod: ref(null),
+    data: ref({}), user: ref({ username: "fixture" }), aiPendingPeriod: ref(null),
     aiConsent: async () => ({ granted: true }), grantAiConsent: async () => ({ granted: true }),
     revokeAiConsent: async () => ({ granted: false }), deleteAiReport: async () => null,
-    aiSettings: async () => ({ mode: "LOCAL", apiConfigured: true, localModel: "qwen3:test",
-      localModelName: "Qwen3 Test", apiModel: "qwen-plus", apiModelName: "Qwen Plus" }),
-    switchAiMode: async (mode) => ({ mode: String(mode).toUpperCase(), apiConfigured: true,
-      localModel: "qwen3:test", localModelName: "Qwen3 Test", apiModel: "qwen-plus", apiModelName: "Qwen Plus" }),
     generateAiReport: async (days) => { calls.push(["generate", days]); return created; },
     listAiReports: async (page) => { calls.push(["history", page]); return { list: [oldReport], page, total: 12 }; },
     getAiReport: async (id) => { calls.push(["open", id]); return id === oldReport.id ? oldReport : { ...created, summaryJson: { validDays: 3 } }; },
@@ -162,33 +158,4 @@ test("页面卸载后不读取旧 G4 详情，重新进入时看见待完成状�
   assert.equal(nextView.report.value, null);
   assert.equal(calls.filter(([type]) => type === "history").length, historyReads + 1);
   assert.ok(!calls.some(([type]) => type === "open"));
-});
-
-test("管理员可热切换本地模型与阿里云 API 模式，普通用户只读", async (t) => {
-  let settings = { mode: "LOCAL", apiConfigured: true, localModel: "qwen3:test", localModelName: "Qwen3 Test",
-    apiModel: "qwen-plus", apiModelName: "Qwen Plus" };
-  const { mount } = fixture(t, {
-    user: ref({ username: "root", role: "ADMIN" }),
-    aiSettings: async () => settings,
-    switchAiMode: async (mode) => {
-      settings = { ...settings, mode: String(mode).toUpperCase(), switchedBy: "root", switchedAt: "2026-12-29 23:10:00" };
-      return settings;
-    },
-  });
-  const view = mount();
-  await view.initialize();
-  assert.equal(view.canSwitchMode.value, true);
-  assert.equal(view.activeMode.value, "LOCAL");
-  await view.switchMode("API");
-  assert.equal(view.activeMode.value, "API");
-  assert.equal(view.aiSettings.value.switchedBy, "root");
-  assert.match(view.message.value, /已热切换到阿里云 API 模式/);
-  await view.switchMode("LOCAL");
-  assert.equal(view.activeMode.value, "LOCAL");
-  assert.match(view.message.value, /已热切换到本地模型模式/);
-
-  const plain = fixture(t, { user: ref({ username: "alice", role: "USER" }) });
-  const plainView = plain.mount();
-  await plainView.initialize();
-  assert.equal(plainView.canSwitchMode.value, false);
 });

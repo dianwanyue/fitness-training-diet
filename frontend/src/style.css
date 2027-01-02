@@ -210,7 +210,7 @@ small,
 .topbar a {
   font-weight: 600;
 }
-.demo-strip {
+.connection-strip {
   font-size: 11px;
   letter-spacing: 0.2px;
   background: #f4eddb;
@@ -634,7 +634,7 @@ progress::-webkit-progress-value {
     padding: 28px 24px;
   }
   .topbar,
-  .demo-strip {
+  .connection-strip {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -658,7 +658,7 @@ progress::-webkit-progress-value {
     height: calc(54px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) 20px 0;
   }
-  .demo-strip {
+  .connection-strip {
     padding: 9px 20px;
     font-size: 10px;
   }

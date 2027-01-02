@@ -13,8 +13,11 @@ async function register(page, username) {
   await page.getByLabel("密码", { exact: true }).fill(password);
   await page.getByLabel("确认密码").fill(password);
   await page.getByRole("button", { name: "注册并登录", exact: true }).click();
+  // 新用户注册后先进入健身目标引导，选择目标并绑定入门训练计划后进入主界面
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("先定一个小目标");
+  await page.getByRole("button", { name: /选择「增肌」并生成计划/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(username);
-  await expect(page.getByText("真实后端模式 · JWT 认证 · 数据由服务器保存", { exact: true })).toBeVisible();
+  await expect(page.getByText("已连接服务器 · 记录由服务器保存", { exact: true })).toBeVisible();
 }
 async function session(page) {
   return page.evaluate(() => JSON.parse(sessionStorage.getItem("ftdms.remote.v1.session")));
@@ -58,7 +61,6 @@ test.describe("real backend integration", () => {
     expect(records[0].snapshotKcal).toBeCloseTo(Number(food.kcalPer100g) * 2, 2);
     await page.reload();
     await expect(page.getByText("200 g", { exact: false })).toBeVisible();
-    expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("ftdms.demo.v1.data.")))).toEqual([]);
 
     await nav(page, "/body");
     await expect(page.getByRole("button", { name: "保存体重", exact: true })).toBeEnabled();
@@ -216,7 +218,7 @@ test.describe("real backend integration", () => {
     expect((await api(page, `/plans?from=${date}&to=${date}`)).data[0].status).toBe("COMPLETED");
   });
 
-  test("invalid JWT clears private state and returns to real login without demo fallback", async ({ page }) => {
+  test("invalid JWT clears private state and returns to login", async ({ page }) => {
     await register(page, uniqueName("c"));
     await page.evaluate(() => {
       const value = JSON.parse(sessionStorage.getItem("ftdms.remote.v1.session"));
@@ -227,7 +229,6 @@ test.describe("real backend integration", () => {
     await expect(page.getByRole("button", { name: "注册并登录", exact: true })).toBeVisible();
     await expect(page.getByRole("alert")).toContainText(/登录|令牌|认证/);
     expect(await session(page)).toBeNull();
-    expect(await page.evaluate(() => sessionStorage.getItem("ftdms.connection.v1.mode"))).not.toBe("demo");
   });
 
   test("HTTP-200 business errors and network failure keep drafts and never create local records", async ({ page }) => {
@@ -248,7 +249,6 @@ test.describe("real backend integration", () => {
     await page.getByRole("button", { name: "添加到早餐" }).click();
     await expect(page.getByRole("alert")).toContainText("无法连接后端");
     await expect(page.getByLabel("实际摄入（g）")).toHaveValue("123");
-    expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("ftdms.demo.v1.data.")))).toEqual([]);
     await page.unroute("**/api/v1/diets");
     await page.getByRole("button", { name: "添加到早餐" }).click();
     await expect(page.getByRole("status")).toContainText("饮食记录已保存");

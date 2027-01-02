@@ -6,14 +6,19 @@ import com.g13.ftdms.dto.CatalogDtos;
 import com.g13.ftdms.security.UserPrincipal;
 import com.g13.ftdms.service.FoodService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 食物库接口（接口族 D1–D2）。
+ * 食物库接口（D1–D2 查询 + D8–D10 个人自定义食物）。
  */
 @RestController
 @RequestMapping("/api/v1/foods")
@@ -58,5 +63,30 @@ public class FoodController {
     public ApiResponse<CatalogDtos.FoodDetail> detail(@AuthenticationPrincipal UserPrincipal me,
                                                      @PathVariable Long id) {
         return ApiResponse.ok(foodService.detail(me.id(), id));
+    }
+
+    /** D8 新增个人自定义食物（仅本人可见可用） */
+    @PostMapping
+    public ApiResponse<CatalogDtos.FoodDetail> createCustom(
+            @AuthenticationPrincipal UserPrincipal me,
+            @Valid @RequestBody CatalogDtos.PersonalFoodRequest request) {
+        return ApiResponse.ok(foodService.createCustom(me.id(), request));
+    }
+
+    /** D9 修改本人自定义食物 */
+    @PutMapping("/{id}")
+    public ApiResponse<CatalogDtos.FoodDetail> updateCustom(
+            @AuthenticationPrincipal UserPrincipal me,
+            @PathVariable Long id,
+            @Valid @RequestBody CatalogDtos.PersonalFoodRequest request) {
+        return ApiResponse.ok(foodService.updateCustom(me.id(), id, request));
+    }
+
+    /** D10 删除（停用）本人自定义食物 */
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> deleteCustom(@AuthenticationPrincipal UserPrincipal me,
+                                          @PathVariable Long id) {
+        foodService.deleteCustom(me.id(), id);
+        return ApiResponse.ok();
     }
 }

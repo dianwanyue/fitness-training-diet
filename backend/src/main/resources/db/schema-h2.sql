@@ -40,6 +40,16 @@ CREATE TABLE IF NOT EXISTS daily_goal (
 CREATE UNIQUE INDEX IF NOT EXISTS uk_goal_user_date ON daily_goal (user_id, effective_date);
 CREATE INDEX IF NOT EXISTS idx_goal_date ON daily_goal (effective_date);
 
+CREATE TABLE IF NOT EXISTS user_fitness_profile (
+    user_id    BIGINT      NOT NULL,
+    goal       VARCHAR(24) NOT NULL,
+    preset_key VARCHAR(64) NOT NULL,
+    bound_at   TIMESTAMP   NOT NULL,
+    updated_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_fitness_goal ON user_fitness_profile (goal);
+
 CREATE TABLE IF NOT EXISTS exercise (
     id           BIGINT       NOT NULL AUTO_INCREMENT,
     name         VARCHAR(100) NOT NULL,

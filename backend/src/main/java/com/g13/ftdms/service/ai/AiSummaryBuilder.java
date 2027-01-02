@@ -76,7 +76,7 @@ public class AiSummaryBuilder {
         StatsDtos.IntakeAverage avg = intakeStats.avg();
 
         AiSummary.Profile summaryProfile = new AiSummary.Profile(
-                profile.gender(), age, profile.heightCm(), weightStats.last());
+                profile.gender(), age, profile.heightCm(), weightStats.last(), profile.fitnessGoal());
         AiSummary.Goal summaryGoal = toGoal(intakeStats.target());
         AiSummary.Training training = new AiSummary.Training(
                 workoutStats.plannedCount(), workoutStats.completedCount(), workoutStats.cancelledCount(),
@@ -94,7 +94,7 @@ public class AiSummaryBuilder {
         List<String> notices = new ArrayList<>();
         notices.add("缺失记录的日期不计入任何均值，也不按零值处理");
         notices.add("训练完成率的分母已剔除已取消计划");
-        notices.add("摘要仅含统计值与基础档案，不含姓名、手机号与用户名");
+        notices.add("摘要仅含统计值、基础档案与健身目标，不含姓名、手机号与用户名");
 
         return new AiSummary(periodDays, from, to, validDates.size(), summaryProfile,
                 summaryGoal, training, intake, weight, notices);

@@ -3,7 +3,7 @@ import { ref, computed, watch } from "vue";
 import { useData } from "../lib/useData.js";
 import { today, dateRange, isBusinessDate } from "../lib/domain.js";
 import TrendChart from "../components/TrendChart.vue";
-const { mode, getStats } = useData();
+const { getStats } = useData();
 const result = ref(null), loading = ref(false), error = ref("");
 let requestVersion = 0;
 const days = ref(7),
@@ -162,7 +162,7 @@ watch([start, end], async () => {
         未取消计划。无计划不计算完成率；临时训练单独计数。营养为录入时的快照估算，均值只使用有效记录日。
       </p>
       <span class="badge"
-        >{{ mode === "demo" ? "本地演示统计，不代表真实服务数据。" : "服务端统计；体重区间均值按服务端返回的有效记录点计算。" }}</span
+        >服务端统计；体重区间均值按服务端返回的有效记录点计算。</span
       >
     </section></template
   >

@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from "vue";
 import { useData } from "../lib/useData.js";
 import { today, dateRange, isBusinessDate, uid } from "../lib/domain.js";
 
-const { data, user, busy, error, mode, exercises, loadRange, savePlan: persistPlan, setPlanStatus, saveWorkout: persistWorkout } = useData();
+const { data, user, busy, error, exercises, loadRange, savePlan: persistPlan, setPlanStatus, saveWorkout: persistWorkout } = useData();
 const loading = ref(false);
 let loadVersion = 0;
 const selectedDate = ref(today());
@@ -101,7 +101,7 @@ function validDate(value) {
 function requireDate() {
   if (!validDate(selectedDate.value)) throw new Error("请选择有效的训练日期。");
   const max = new Date(Date.parse(`${today()}T00:00:00Z`) + 7 * 86400000).toISOString().slice(0, 10);
-  if (mode.value === "remote" && (selectedDate.value < dateRange(today(), 366)[0] || selectedDate.value > max))
+  if (selectedDate.value < dateRange(today(), 366)[0] || selectedDate.value > max)
     throw new Error("真实记录仅支持近一年至未来 7 天的日期；实际训练不能晚于今天。");
   return selectedDate.value;
 }
@@ -369,7 +369,7 @@ watch([selectedDate, historyScope], async () => {
 
     <p v-if="visibleError" class="error" role="alert">{{ visibleError }}</p>
     <p v-if="success" class="success" role="status">{{ success }}</p>
-    <p class="caption">{{ mode === "demo" ? "本地演示数据，不会发送到后端。" : "真实服务数据；保存后重新查询。" }}</p>
+    <p class="caption">训练计划与记录来自服务端；保存后会重新读取确认。</p>
     <p v-if="loading" role="status" class="muted">正在加载训练记录…</p>
     <p v-if="!user" class="empty">请先登录账户，再记录你的训练日记。</p>
 
